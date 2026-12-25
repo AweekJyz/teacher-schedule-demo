@@ -227,74 +227,192 @@ body {
 }
 
 /* Week View */
-.week-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 12px;
+.cal-toolbar .cal-nav.week-nav {
+  flex-wrap: nowrap;
+  gap: 6px;
+  max-width: 100%;
 }
-
-.day-column {
-  background: var(--card-bg);
+.cal-toolbar .week-nav .cal-title {
+  font-size: 15px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cal-toolbar .week-nav .cal-nav-btn { flex: none; font-size: 21px; }
+.cal-toolbar .week-nav .btn { padding: 7px 10px; white-space: nowrap; }
+.week-planner {
   border-radius: var(--radius);
+  background: var(--card-bg);
   box-shadow: var(--shadow);
   overflow: hidden;
 }
-
-.day-column.today {
-  box-shadow: 0 0 0 2px var(--primary), var(--shadow);
+.student-schedule-card .week-planner {
+  border: 1px solid var(--border);
+  box-shadow: none;
 }
-
-.day-header {
-  padding: 10px 8px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
+.week-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
   border-bottom: 1px solid var(--border);
 }
-
-.day-column.today .day-header {
-  background: var(--primary-light);
-  color: var(--primary-dark);
+.week-summary strong { color: var(--text); font-size: 14px; }
+.week-scroll-hint { display: none; color: var(--text-secondary); margin-left: auto; font-size: 11px; }
+.week-scroll {
+  --week-axis: 55px;
+  --week-lane: 88px;
+  --hour-height: 66px;
+  overflow: auto;
+  max-height: 78vh;
+  max-height: max(340px, calc(100dvh - 155px));
+  scroll-padding: 70px 0 12px var(--week-axis);
+  scrollbar-color: #b6c5d7 transparent;
 }
-
-.day-classes {
-  padding: 8px;
-  min-height: 120px;
+.week-scroll:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.week-grid.week-time-grid {
+  display: grid;
+  position: relative;
+  gap: 0;
+  min-width: calc(var(--week-axis) + var(--week-lane) * var(--total-lanes));
+  grid-template-columns: var(--week-axis) var(--day-columns);
+  grid-template-rows: auto calc(var(--hour-height) * var(--week-hours));
+  padding-bottom: 12px;
+  isolation: isolate;
+  font-variant-numeric: tabular-nums;
 }
-
-.week-class-item {
-  background: var(--bg);
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  margin-bottom: 6px;
-  font-size: 12px;
-  border-left: 3px solid var(--primary);
-}
-
-.week-class-item .wc-time {
-  font-weight: 700;
-  color: var(--text);
-  font-size: 13px;
-}
-
-.week-class-item .wc-student {
-  color: var(--text-secondary);
-  margin-top: 2px;
-}
-
-.week-class-item .wc-subject {
-  display: inline-block;
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 10px;
-  margin-top: 2px;
-}
-
-.empty-day {
-  color: var(--text-light);
-  font-size: 12px;
+.week-corner, .week-day-heading {
+  z-index: 3;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
   text-align: center;
-  padding: 20px 0;
+  padding: 6px 4px;
+}
+.week-day-heading {
+  min-width: 0;
+  border-left: 1px solid var(--border);
+}
+.week-day-label {
+  position: sticky;
+  left: var(--week-axis);
+  right: 0;
+  width: max-content;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.week-day-label strong {
+  display: inline-grid;
+  place-items: center;
+  font-size: 16px;
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+}
+.week-day-heading.is-today { background: var(--primary-light); color: var(--primary-dark); }
+.week-day-heading.is-today .week-day-label strong { color: #fff; background: var(--primary-dark); }
+.week-corner {
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  left: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.week-axis {
+  z-index: 2;
+  position: sticky;
+  left: 0;
+  background: #fff;
+  font-size: 11px;
+  color: var(--text-secondary);
+  box-shadow: 0 10px #fff;
+}
+.week-axis time {
+  position: absolute;
+  text-align: right;
+  right: 8px;
+  transform: translateY(-50%);
+  line-height: 1.15;
+}
+.week-axis time:first-child { transform: translateY(1px); }
+.week-day {
+  position: relative;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--border);
+  background-image: linear-gradient(to bottom, var(--border) 1px, transparent 1px, transparent 50%, #eff1f5 50%, #eff1f5 calc(50% + 1px), transparent calc(50% + 1px));
+  background-size: 100% var(--hour-height);
+}
+.week-day.is-weekend { background-color: #fafbfd; }
+.week-day.is-today { background-color: #f5f9ff; }
+.week-event {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1px;
+  padding: 4px 5px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.36;
+  text-align: left;
+  overflow: hidden;
+  border: none;
+  border-radius: 6px;
+  border-left: 3px solid var(--event-accent);
+  box-shadow: inset 0 0 0 1px #ffffffb0;
+  background: var(--event-bg);
+  color: var(--event-text);
+  cursor: pointer;
+  container-type: inline-size;
+}
+.week-event span { flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.week-event .week-name { font-size: 13px; font-weight: 700; }
+.week-event .week-event-time { font-weight: 500; }
+.week-event:hover, .week-event:focus-visible { outline: 2px solid var(--event-accent); outline-offset: -2px; }
+.week-event.short { justify-content: center; gap: 0; padding-block: 0; }
+.week-event.short .week-meta { display: none; }
+.week-event.short .week-name { font-size: 12px; }
+.week-event.short .week-event-time { font-size: 10px; }
+.week-event.tiny .week-event-time { display: none; }
+@container (max-width: 69px) {
+  .week-event-time .week-event-end { display: none; }
+}
+.week-classes-list { margin-top: 16px; min-width: 0; }
+.week-classes-list summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-size: 14px; font-weight: 600; }
+@media (max-width: 739px) {
+  .week-scroll {
+    --week-axis: 46px;
+    --week-lane: clamp(94px, 29vw, 128px);
+    --hour-height: 88px;
+    max-height: max(340px, 75dvh);
+  }
+  .week-axis time { right: 6px; }
+  .week-summary { gap: 4px 10px; padding: 9px 10px; font-size: 12px; }
+  .week-scroll-hint { display: inline; }
+  .cal-toolbar .cal-nav.week-nav { width: 100%; justify-content: space-between; }
+  .week-event.short .week-name { font-size: 13px; }
+  .week-event.short .week-event-time { font-size: 11px; }
+}
+@media (max-width: 420px) {
+  .cal-toolbar .cal-nav.week-nav { gap: 3px; }
+  .cal-toolbar .week-nav .cal-title { font-size: 12px; white-space: normal; line-height: 1.35; }
+  .week-nav .week-range { white-space: nowrap; }
+  .cal-toolbar .week-nav .btn { padding: 6px; }
+}
+@media print {
+  .week-scroll { --week-lane: 0px; --hour-height: 52px; max-height: none; overflow: visible; }
+  .week-event { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .week-corner, .week-day-heading, .week-axis { position: relative; }
 }
 
 /* Student View */
@@ -306,6 +424,11 @@ body {
 }
 
 .student-chip {
+  font-family: inherit;
+  color: var(--text);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-height: 44px;
   padding: 8px 16px;
   border-radius: 20px;
   background: var(--card-bg);
@@ -316,15 +439,106 @@ body {
   transition: all 0.2s;
 }
 
-.student-chip:hover {
-  border-color: var(--primary);
-}
 
-.student-chip.active {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
+.student-chip::before,
+.student-color-value::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  vertical-align: middle;
+  margin: 0 7px 2px 0;
+  border-radius: 50%;
+  background: var(--swatch);
 }
+.student-chip:hover { border-color: var(--swatch); }
+.student-chip.active {
+  color: var(--chip-text);
+  background: var(--chip-bg);
+  border-color: var(--swatch);
+  font-weight: 700;
+}
+.student-color-field { margin: -5px 0 12px; }
+.student-color-hint { font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.student-color-picker {
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+}
+.student-color-picker summary,
+.student-color-auto {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.student-color-picker summary::-webkit-details-marker { display: none; }
+.student-color-value { margin-left: auto; font-weight: 500; color: var(--text); }
+.student-color-picker summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  margin: 0 3px 4px;
+  transform: rotate(45deg);
+}
+.student-color-picker[open] summary::after { transform: rotate(225deg); margin-block: 4px 0; }
+.student-color-auto { border-top: 1px solid var(--border); font-weight: 500; }
+.student-color-auto input { width: 16px; height: 16px; accent-color: var(--primary); }
+.student-color-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+@media (max-width: 375px) {
+  .student-color-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.student-color-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.student-color-option:hover { background: var(--bg); }
+.student-color-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.student-color-option span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.student-color-option input:checked + span {
+  outline: 2px solid var(--swatch);
+  outline-offset: 2px;
+}
+.student-color-option input:checked + span::after {
+  content: '✓';
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+.student-color-option input:focus-visible + span {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.student-color-picker .student-color-hint { margin: 6px 0 12px; }
 
 .student-schedule-card {
   background: var(--card-bg);
@@ -337,6 +551,39 @@ body {
   padding: 24px;
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: #fff;
+}
+
+.schedule-name-row, .agenda-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.schedule-name-row .sch-student {
+  min-width: 0;
+  flex: 1 1 100px;
+  overflow-wrap: anywhere;
+}
+.schedule-header .student-add-class {
+  flex-shrink: 0;
+  min-height: 44px;
+  background: #fff;
+  color: var(--primary-dark);
+  border: none;
+  font-weight: 700;
+  padding: 8px 14px;
+}
+.schedule-header .student-add-class:hover { background: #f0f5ff; }
+.agenda-heading { margin-bottom: 8px; }
+.day-agenda .agenda-heading h3 { margin: 0; }
+.study-billing { font-size: 12px; font-weight: 500; color: #97450b; display: inline-block; }
+@media (max-width: 540px) {
+  .student-schedule-card .schedule-header { padding: 16px; }
+  .schedule-header .schedule-name-row .sch-student { font-size: 20px; }
+  .student-selector { gap: 6px; margin-bottom: 12px; }
+  .student-chip { padding: 6px 12px; }
+  .agenda-heading .btn { min-height: 42px; }
 }
 
 .schedule-header .sch-teacher {
@@ -465,6 +712,62 @@ body {
 .btn-sm {
   padding: 4px 10px;
   font-size: 13px;
+}
+
+/* 课程管理：课程与学生分别展示，入口始终并排。 */
+.edit-launchpad, .edit-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.edit-launchpad .btn {
+  justify-content: center;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: var(--radius);
+}
+.edit-view .section-header { flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.edit-view .card-title { margin: 0; }
+.edit-view .edit-count { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+.edit-view .btn { min-height: 36px; justify-content: center; }
+.edit-view .edit-launchpad .btn { min-height: 60px; }
+.edit-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.edit-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.edit-filters select.filter-applied { background: var(--primary-light); border-color: var(--primary); }
+.edit-view .list-item { gap: 8px; padding: 12px; }
+.edit-view .list-item-info { min-width: 0; overflow-wrap: anywhere; }
+.edit-view .li-title { display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; }
+.edit-view .subject-badge { margin: 0; max-width: 100%; }
+.edit-view .list-item-actions { flex-wrap: wrap; gap: 5px; }
+.edit-view .list-item:last-child { margin-bottom: 0; }
+.edit-view .edit-reset { margin-bottom: 12px; }
+.edit-view .move-history { margin-top: 12px; }
+.edit-view summary { cursor: pointer; }
+.edit-view summary.card-title { display: list-item; }
+.edit-empty { padding: 24px 6px; text-align: center; font-size: 14px; color: var(--text-secondary); }
+
+@media screen and (max-width: 719px) {
+  .edit-view .card { padding: 12px; }
+  .edit-view .list-item { flex-direction: column; align-items: stretch; padding: 10px; }
+  .edit-view .list-item-actions .btn { flex: 1 0 auto; padding-inline: 7px; }
+  .edit-launchpad, .edit-filters { gap: 7px; margin-bottom: 10px; }
+  .edit-launchpad .btn { font-size: 15px; padding: 7px; }
+  .edit-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 719px), screen and (any-pointer: coarse) {
+  .edit-view .btn, .edit-view summary, .edit-filters select { min-height: 44px; }
+  .edit-filters select { font-size: 16px; }
 }
 
 /* List items */
@@ -818,6 +1121,96 @@ body {
   color: #fff;
 }
 
+
+#classModePicker {
+  display: flex;
+  width: 100%;
+}
+
+#classModePicker button {
+  flex: 1;
+  min-height: 44px;
+}
+
+#modalClassForm [hidden] {
+  display: none !important;
+}
+
+#modalClassForm .form-group,
+#modalClassForm .class-units input {
+  min-width: 0;
+}
+
+#modalClassForm .class-units {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#modalClassForm .class-units input {
+  flex: 1;
+}
+
+.class-form-hint {
+  line-height: 1.55;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+#modalStudyPlan {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+}
+
+#modalStudyFee {
+  margin-top: 8px;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+#modalClassForm .form-row {
+  flex-flow: row wrap;
+  gap: 0 10px;
+}
+#modalClassForm .form-row .form-group { flex: 1 1 138px; }
+#modalClassForm .lesson-time .form-group { flex-basis: 118px; }
+#modalClassForm .lesson-time :is(input, select) { min-width: 0; padding-inline: 8px; }
+#modalClassForm .form-group { margin-bottom: 13px; }
+.modal:has(#modalClassForm) { scroll-padding: 12px 0 76px; }
+#modalClassForm .modal-actions {
+  position: sticky;
+  bottom: -28px;
+  padding: 10px 0 12px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+  z-index: 1;
+}
+#modalClassForm .modal-actions .btn { min-height: 44px; min-width: 84px; }
+.quick-date { margin-bottom: 13px; }
+.quick-date summary {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  min-height: 44px;
+}
+.quick-date summary::after { content: '改日期'; float: right; color: var(--primary-dark); font-weight: 600; }
+.quick-date[open] summary::after { content: '收起'; }
+.quick-date[open] summary { margin-bottom: 6px; }
+@media (max-width: 540px) {
+  .modal:has(#modalClassForm) { padding: 16px; }
+  #modalClassForm .form-group :is(input:not([type=checkbox],[type=radio]), select) { font-size: 16px; min-height: 44px; }
+  #modalClassForm .modal-actions { bottom: -16px; padding-bottom: 12px; }
+  #modalClassForm .modal-actions .btn { flex: 1; }
+  #modalClassForm .type-toggle button { min-height: 42px; }
+}
+
 .subject-options,
 .care-options {
   display: flex;
@@ -871,6 +1264,19 @@ body {
   justify-content: space-between;
   margin-bottom: 8px;
 }
+
+.once-cal-header .cal-nav-btn {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--primary-dark);
+  font-size: 22px;
+  cursor: pointer;
+  min-width: 42px;
+  min-height: 42px;
+}
+.once-cal-grid .once-cal-day { min-width: 0; font: inherit; color: inherit; }
+.once-cal-grid button.once-cal-day .ocd-num, .once-cal-grid button.once-cal-day .ocd-tag { display: block; }
 
 .once-cal-title {
   font-weight: 700;
@@ -1087,70 +1493,62 @@ body {
 .switch input:checked + .slider:before { transform: translateX(20px); }
 
 /* Income View */
-.income-hero {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
-  padding: 28px 24px;
-  border: none;
+.income-report { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.income-report .card-title { margin:0; font-size:17px; }
+.ledger-line,.ledger-person,.ledger-legend,.ledger-details summary { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ledger-person { flex:1 1 110px; gap:6px; font-size:16px; }
+.ledger-person i, .ledger-legend span::before { display:inline-block; content:""; width:10px; height:10px; border-radius:50%; }
+.ledger-line,.ledger-details summary { justify-content:space-between; }
+.ledger-nav { margin:0; font-size:14px; }
+.ledger-line select { border:1px solid var(--border); background:var(--card-bg); color:var(--text); border-radius:9px; padding:9px; font:inherit; max-width:100%; min-height:42px; }
+.ledger-kpis, .ledger-columns { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:16px 0; }
+.ledger-columns { grid-template-columns:repeat(3,minmax(0,1fr)); margin:12px 0; }
+.ledger-stat,.ledger-col { display:grid; align-content:start; gap:5px; min-width:0; padding:14px; border-radius:12px; background:#f5f7fa; }
+.ledger-stat:first-child { background:#e9f3ff; color:#174f90; }
+.ledger-stat:last-child, .ledger-total { background:#eaf7f3; color:#146655; }
+.ledger-stat b { font-size:clamp(17px,2.3vw,25px); }
+.ledger-col b { font-size:18px; }
+.ledger-stat span,.ledger-col span,.ledger-person span,.ledger-note,.ledger-details summary,.ledger-legend { font-size:13px; }
+.ledger-col small,.ledger-stat small,.ledger-person span,.ledger-event small,.ledger-note { display:block; color:#53657b; }
+.ledger-legend { gap:8px 24px; }
+.ledger-legend span::before { margin-right:6px; }
+.ledger-legend b { margin-left:4px; }
+.ledger-bar { display:flex; height:8px; border-radius:10px; overflow:hidden; background:#e9eef6; margin-bottom:12px; }
+.ledger-legend span:first-child::before,.ledger-bar i:first-child { background:#397cc0; }
+.ledger-legend span:nth-child(2)::before,.ledger-bar i:nth-child(2) { background:#daa152; }
+.ledger-legend span:last-child::before,.ledger-bar i:last-child { background:#7765c2; }
+.ledger-note { margin:10px 0; line-height:1.65; }
+.ledger-alert { color:#9a4600; }
+.student-ledger { padding:14px 0 3px; border-top:1px solid var(--border); }
+.ledger-details summary { list-style:none; cursor:pointer; min-height:40px; color:var(--text-secondary); }
+.ledger-details summary::-webkit-details-marker {display:none}
+.ledger-details summary span { color:var(--primary-dark); font-weight:600; }
+.ledger-details summary span::after { content:' ＋'; }
+.ledger-details[open] summary span::after { content:' −'; }
+.ledger-detail-body { font-size:13px; line-height:1.65; padding:8px 0 15px; }
+.ledger-detail-body p { padding:3px 0; }
+.ledger-event { display:grid; grid-template-columns:auto 1fr auto; gap:10px; border-top:1px solid var(--border); align-items:center; padding:8px 0; }
+.ledger-event time { color:#53657b; }
+.bill-day { margin:10px 0; }
+.income-report .daily-income-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr)); }
+.income-report .di-amount { font-size:15px; }
+.modal h3 { overflow-wrap:anywhere; }
+body:has(#modalOverlay.show) .toast { visibility:hidden; }
+@media(max-width:700px) {
+  .income-report .card { padding:14px; }
+  .ledger-kpis {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+  .ledger-columns {gap:4px;}
+  .ledger-stat,.ledger-col {padding:10px 7px;}
+  .ledger-col span,.ledger-col small {font-size:12px;}
+  .ledger-col b { font-size:15px; }
+  .ledger-nav { width:100%; }
+  .ledger-nav .cal-nav { width:100%; justify-content:space-between; }
+  .ledger-event time { max-width:48px; }
+  .ledger-details summary {min-height:44px;}
 }
-.income-hero-month {
-  font-size: 16px;
-  font-weight: 500;
-  opacity: 0.9;
-  margin-bottom: 20px;
-}
-.income-hero-row {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.income-hero-item {
-  flex: 1;
-  min-width: 140px;
-  background: rgba(255,255,255,0.12);
-  border-radius: 12px;
-  padding: 16px;
-  text-align: center;
-}
-.income-hero-label {
-  font-size: 13px;
-  opacity: 0.85;
-  margin-bottom: 6px;
-}
-.income-hero-value {
-  font-size: 28px;
-  font-weight: 800;
-  margin-bottom: 4px;
-}
-.income-hero-sub {
-  font-size: 12px;
-  opacity: 0.7;
-}
-.income-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  margin-top: 12px;
-}
-.income-table th {
-  text-align: left;
-  padding: 10px 8px;
-  background: var(--bg);
-  color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.income-table td {
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-.income-table tr:hover {
-  background: var(--bg);
-}
-.income-student-name {
-  font-weight: 600;
+@media(max-width:410px) {
+  .ledger-columns {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ledger-total {grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;}
 }
 .daily-income-grid {
   display: flex;
@@ -1341,8 +1739,6 @@ body {
 .schedule-pagination { justify-content: center; margin-top: 12px; }
 .schedule-meta { margin: 8px 0; color: var(--text-secondary); font-size: 13px; }
 .schedule-table-scroll { overflow-x: auto; }
-.schedule-class-button { width: 100%; border: 0; border-left: 3px solid; text-align: left; cursor: pointer; font: inherit; font-size: 12px; }
-.schedule-class-button .wc-time, .schedule-class-button .wc-student { display: block; }
 .agenda-month { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .agenda-month .cal-day { min-width: 0; min-height: 80px; border: 0; padding: 5px; text-align: left; }
 .agenda-month button.cal-day { cursor: pointer; align-items: stretch; }
@@ -1402,14 +1798,6 @@ body {
   .cal-day { min-height: 70px; }
 }
 @media (max-width: 768px) {
-  .week-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .day-column {
-    margin-bottom: 8px;
-  }
-
   .income-table {
     font-size: 12px;
   }
@@ -1858,6 +2246,33 @@ body.exporting .confirm-overlay { z-index: 3000; }
   padding: 5px 7px;
   white-space: nowrap;
 }
+.exam-week,.exam-chip { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border:0; background:#ffebdf; color:#9b3f11; line-height:1.5; font-family:inherit; font-weight:600; font-size:11px; border-radius:5px; padding:3px 5px; margin:2px 0; max-width:100%; }
+.exam-week {width:100%;cursor:pointer;white-space:normal;overflow-wrap:anywhere;}
+.exam-item {display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:14px 0;overflow-wrap:anywhere;font-size:14px;line-height:1.55;}
+.exam-item > div:first-child {flex:1 1 220px;}
+.exam-item time,.exam-item small {display:block;font-size:13px;color:#53657b;}
+.exam-item small {font-size:12px;margin-top:3px;}
+.exam-item a {color:var(--primary-dark);}
+.day-agenda .exam-item,.exam-today .exam-item {background:#fff3e8;border:0;border-left:3px solid #d47430;border-radius:7px;padding:10px 12px;margin-bottom:8px;color:#86350d;}
+.exam-actions,.exam-filters {display:flex;flex-wrap:wrap;gap:8px;}
+.exam-filters {margin:12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.exam-filters select {background:white;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:14px;min-height:42px;min-width:0;color:var(--text);padding:8px;}
+.exam-import summary {cursor:pointer;font-size:14px;color:var(--primary-dark);padding:8px 0;}
+.exam-list h3 {font-size:16px;margin-bottom:10px;}
+.exam-pending {display:flex;align-items:center;gap:7px;min-height:40px;}
+#examForm .form-group {min-width:0;}
+#examForm .form-row {gap:0 12px;}
+.schedule-toolbar .cal-view-toggle {max-width:100%;flex-wrap:wrap;}
+@media(max-width:768px){
+  .exam-filters {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .exam-chip {padding:1px 3px;line-height:1.35;align-self:center;}
+  .exam-chip .exam-long {display:none;}
+  .exam-chip::before {content:'考';}
+  .schedule-toolbar .cal-view-toggle {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;}
+  .schedule-toolbar .cal-view-toggle button {padding:7px 2px;font-size:13px;min-width:0;min-height:44px;white-space:nowrap;}
+  .exam-actions .btn {min-height:44px;}
+}
+
 </style>
 </head>
 <body>
@@ -1870,7 +2285,7 @@ body.exporting .confirm-overlay { z-index: 3000; }
   <div class="tab-bar">
     <button data-tab="today" class="active">📅 今日课程</button>
     <button data-tab="week">🗓️ 课表</button>
-    <button data-tab="edit">✏️ 课程编辑</button>
+    <button data-tab="edit">✏️ 课程管理</button>
     <button data-tab="student">👨‍🎓 学生课表</button>
     <button data-tab="income">💰 收入统计</button>
     <button data-tab="packages">📦 课包消课</button>
@@ -1965,11 +2380,13 @@ function makeDemoData() {
         eveningCare: { lunch: true, dinner: false } },
       { id: 'demo-student-b', name: '示例学生 B', grade: '高一', courseType: '1v1', hourlyRate: 880 },
       { id: 'demo-student-c', name: '示例学生 C', grade: '初三', courseType: '1v3', hourlyRate: 400,
-        eveningCare: { lunch: true, dinner: true } }
+        eveningCare: { lunch: true, dinner: true, billingDay: 15 },
+        monthlyReceipts: { [date(0).slice(0, 7)]: { study: 330000, note: '示例 · 晚自习月费，含午托和晚饭' } } }
     ],
     classes: [
       weekly('demo-math', 'demo-student-a', '数学', 0, '09:00', 90),
-      weekly('demo-study', 'demo-student-a', '数学', 2, '18:30', 45, { mode: 'homework', creditUnits: 0.5 }),
+      weekly('demo-study', 'demo-student-a', '数学', 2, '18:30', 45, { mode: 'homework', billingMode: 'credits', creditUnits: 0.5 }),
+      weekly('demo-monthly-study', 'demo-student-c', '晚自习', 0, '19:00', 90, { mode: 'homework', billingMode: 'monthly', creditUnits: 0 }),
       weekly('demo-geography', 'demo-student-b', '地理', 1, '14:00', 60,
         { skipDates: [{ date: date(1), reason: '调课' }] }),
       weekly('demo-physics', 'demo-student-c', '物理', 0, '16:30', 90),
@@ -2165,6 +2582,133 @@ function getStudent(id) {
   return state.students.find(s => s.id === id);
 }
 
+
+// 只保存老师手选的颜色名。没有设置的老学生按编号自动分色，不改动存档。
+const STUDENT_PALETTES = [
+  ['blue',   '海蓝', '#E3F0FF', '#154787', '#2674CF'],
+  ['teal',   '青绿', '#D9F5EF', '#0A584C', '#028777'],
+  ['violet', '紫罗兰', '#EEE8FF', '#503292', '#7450C9'],
+  ['orange', '橘橙', '#FFEDD9', '#8D400E', '#D15C0B'],
+  ['pink',   '玫红', '#FFE5EF', '#92214C', '#CE376F'],
+  ['cyan',   '湖蓝', '#DDF6FB', '#07566A', '#07879E'],
+  ['green',  '草绿', '#E4F5DD', '#265B24', '#3F8A2B'],
+  ['red',    '珊瑚红', '#FFE5E2', '#8D2727', '#D1413E'],
+  ['indigo', '靛蓝', '#E5E8FF', '#303F92', '#4955CB'],
+  ['gold',   '琥珀黄', '#FFF2C9', '#775101', '#B47B00'],
+  ['plum',   '兰紫', '#F9E4FC', '#782985', '#AB42BC'],
+  ['olive',  '橄榄绿', '#F0F3D7', '#505B10', '#75831F'],
+  ['brown',  '栗棕', '#F6E7DD', '#713A21', '#9D5B37'],
+  ['slate',  '青灰', '#E5EDF3', '#344A63', '#546E87'],
+  ['mint',   '薄荷绿', '#D9F5E6', '#11543B', '#158253'],
+  ['berry',  '莓紫', '#FBE3F0', '#7F235F', '#B32A79']
+].map(([key, name, bg, text, border]) => ({ key, name, bg, text, border }));
+
+function savedStudentPalette(student) {
+  return STUDENT_PALETTES.find(p => p.key === student?.calendarColor);
+}
+
+// 超过预设数量后按黄金角继续分色，生成的色值不写入档案。
+function extraStudentPalette(index) {
+  const hue = (index * 137.508 + 27) % 360;
+  function hex(saturation, lightness) {
+    const amplitude = saturation * Math.min(lightness, 1 - lightness);
+    return '#' + [0, 8, 4].map(offset => {
+      const k = (offset + hue / 30) % 12;
+      const channel = lightness - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(channel * 255).toString(16).padStart(2, '0');
+    }).join('');
+  }
+  return {
+    key: 'auto-' + index, name: '配色 ' + (index + STUDENT_PALETTES.length + 1),
+    bg: hex(0.7, 0.93), text: hex(0.68, 0.23), border: hex(0.68, 0.38)
+  };
+}
+
+// 用全体学生分色，切换月份、筛选或调课不会改变配色。手选颜色优先。
+function studentColorMap(resetId) {
+  const assigned = new Map();
+  const used = new Set();
+  for (const s of state.students) {
+    const color = s.id !== resetId && savedStudentPalette(s);
+    if (color) {
+      assigned.set(s.id, color);
+      used.add(color.key);
+    }
+  }
+  for (const s of state.students) {
+    if (assigned.has(s.id)) continue;
+    if (used.size >= STUDENT_PALETTES.length) {
+      const extra = extraStudentPalette(used.size - STUDENT_PALETTES.length);
+      assigned.set(s.id, extra);
+      used.add(extra.key);
+      continue;
+    }
+    let seed = 0;
+    for (const c of String(s.id)) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+    let index = seed % STUDENT_PALETTES.length;
+    while (used.has(STUDENT_PALETTES[index].key)) {
+      index = (index + 1) % STUDENT_PALETTES.length;
+    }
+    const color = STUDENT_PALETTES[index];
+    assigned.set(s.id, color);
+    used.add(color.key);
+  }
+  return assigned;
+}
+
+function studentPalette(studentId) {
+  return studentColorMap().get(studentId) || STUDENT_PALETTES[0];
+}
+
+function renderStudentColorPicker(student, creating = false) {
+  if (!student && !creating) return '<span class="student-color-hint">选好学生后可设置课表颜色</span>';
+  const manual = savedStudentPalette(student);
+  const auto = student ? studentColorMap(student.id).get(student.id) : null;
+  const current = manual || auto;
+  const choices = STUDENT_PALETTES.map(p => {
+    const taken = state.students.some(s => s !== student && savedStudentPalette(s) === p);
+    const label = p.name + (taken ? '（已有学生选用）' : '');
+    return `<label class="student-color-option" title="${label}" style="--swatch:${p.border}">
+      <input type="radio" name="studentColor" value="${p.key}" aria-label="${label}" ${p === manual ? 'checked' : ''}>
+      <span aria-hidden="true"></span>
+    </label>`;
+  }).join('');
+  return `<details class="student-color-picker" data-owner="${courseText(student?.id)}" onchange="previewStudentColor(this)">
+    <summary>课表颜色<span class="student-color-value" style="--swatch:${current?.border || 'var(--border)'}">${manual ? manual.name : auto ? '自动 · ' + auto.name : '自动分配'}</span></summary>
+    <div role="radiogroup" aria-label="学生课表颜色">
+      <label class="student-color-auto">
+        <input type="radio" name="studentColor" value="auto" ${!manual ? 'checked' : ''}>
+        自动分配${auto ? ' · ' + auto.name : ''}
+      </label>
+      <div class="student-color-grid">${choices}</div>
+    </div>
+    <div class="student-color-hint">保存后，该学生的所有课程都会使用这个颜色。</div>
+  </details>`;
+}
+
+function previewStudentColor(picker) {
+  const value = picker.querySelector('input:checked')?.value;
+  const manual = STUDENT_PALETTES.find(p => p.key === value);
+  const id = picker.dataset.owner;
+  const auto = id && studentColorMap(id).get(id);
+  const label = picker.querySelector('.student-color-value');
+  label.textContent = manual ? manual.name : auto ? '自动 · ' + auto.name : '自动分配';
+  label.style.setProperty('--swatch', (manual || auto)?.border || 'var(--border)');
+  const shared = manual && state.students.some(s => s.id !== id && savedStudentPalette(s) === manual);
+  picker.querySelector('.student-color-hint').textContent = shared
+    ? '其他学生也选用了这个颜色。保存后两人的排课将共用此色。'
+    : '保存后，该学生的所有课程都会使用这个颜色。';
+}
+
+function saveStudentColor(student) {
+  const value = document.querySelector('#modalContent input[name="studentColor"]:checked')?.value;
+  if (value === 'auto') {
+    if (savedStudentPalette(student)) delete student.calendarColor;
+  } else if (STUDENT_PALETTES.some(p => p.key === value)) {
+    student.calendarColor = value;
+  }
+}
+
 function getStudentName(id) {
   const s = getStudent(id);
   return s ? s.name : '未知学生';
@@ -2326,14 +2870,23 @@ function isTutoringClass(cls) {
   return !cls || cls.mode !== 'homework';
 }
 
-// 一节课消耗多少课时（节）：默认 1 节；作业/自习默认 0.5 节
+function isMonthlyStudy(cls) {
+  return cls?.mode === 'homework' && cls.billingMode === 'monthly';
+}
+
+function studyBillingLabel(cls) {
+  return isMonthlyStudy(cls) ? '单独月付' : `扣 ${formatUnits(getClassCreditUnits(cls))} 课时`;
+}
+
+// 旧作业课沿用原课时，未设置时默认半节。月付晚托按学生计费。
 function getClassCreditUnits(cls) {
   if (!cls) return 1;
-  if (cls.creditUnits != null && !isNaN(cls.creditUnits)) return Number(cls.creditUnits);
+  if (isMonthlyStudy(cls)) return 0;
+  if (cls.creditUnits != null && Number.isFinite(Number(cls.creditUnits))) return Number(cls.creditUnits);
   return cls.mode === 'homework' ? 0.5 : 1;
 }
 
-// 课时数显示（支持 0.5，去掉多余小数位）
+// 课时数显示（支持 0.25，去掉多余小数位）
 function formatUnits(n) {
   const v = Math.round((Number(n) || 0) * 100) / 100;
   return Number.isInteger(v) ? String(v) : String(v);
@@ -2409,7 +2962,15 @@ function getWeekDateStrs(offset = 0) {
   });
 }
 
+function scheduleSubject(cls) {
+  const subject = String(cls.subject || '').trim();
+  if (cls.mode !== 'homework') return subject;
+  if (!subject || ['写作业', '作业', '作业/自习', '作业自习', '自习'].includes(subject.replace(/\s/g, ''))) return '晚自习';
+  return subject.includes('晚自习') ? subject : '晚自习 · ' + subject;
+}
+
 const SUBJECT_COLORS = {
+  '晚自习': { bg: '#F0EDFF', text: '#5142A4', border: '#8573D5' },
   '数学': { bg: '#E3F2FD', text: '#1565C0', border: '#64B5F6' },
   '英语': { bg: '#F3E5F5', text: '#7B1FA2', border: '#BA68C8' },
   '物理': { bg: '#E8F5E9', text: '#2E7D32', border: '#66BB6A' },
@@ -2486,6 +3047,11 @@ function checkConflicts() {
 // ========== Rendering ==========
 function render() {
   const main = document.getElementById('mainContent');
+  const oldWeek = main.querySelector?.('.week-scroll');
+  const weekPosition = oldWeek && {
+    week: oldWeek.dataset.week, student: oldWeek.dataset.student,
+    top: oldWeek.scrollTop, left: oldWeek.scrollLeft
+  };
   document.getElementById('termBadge').textContent = state.term.name || '课表';
   const titleEl = document.getElementById('appTitle');
   if (titleEl) titleEl.textContent = getConfig().productName;
@@ -2505,6 +3071,7 @@ function render() {
     case 'edit': main.innerHTML = renderEdit(); break;
     case 'settings': main.innerHTML = renderSettings(); break;
   }
+  positionWeekGrid(main, weekPosition);
 }
 
 function renderToday() {
@@ -2530,9 +3097,11 @@ function renderToday() {
     </div>
   `;
 
+  html += '<div class="exam-today">' + examsAt(getTodayStr(), examRecords()).map(e => examInfo(e,true)).join('') + '</div>';
+
   if (todayConflicts.length > 0) {
     const maxN = getMaxGroupSize();
-    html += `<div class="conflict-warning">⚠️ 今天有 ${todayConflicts.map(x => x.studentCount).join('、')} 人的时段，超过了 1v${maxN} 的同堂上限，请到「课程编辑」调整</div>`;
+    html += `<div class="conflict-warning">⚠️ 今天有 ${todayConflicts.map(x => x.studentCount).join('、')} 人的时段，超过了 1v${maxN} 的同堂上限，请到「课程管理」调整</div>`;
   }
 
   if (todayClasses.length === 0) {
@@ -2553,7 +3122,7 @@ function renderToday() {
         ? `<span class="subject-badge" style="background:#E8F5E9;color:#2E7D32">1v${concurrent} 同堂</span>`
         : '';
       const modeTag = c.mode === 'homework'
-        ? `<span class="subject-badge" style="background:#FFF3E0;color:#E65100">✍️ 作业/自习</span>`
+        ? `<span class="subject-badge" style="background:#FFF3E0;color:#E65100">${studyBillingLabel(c)}</span>`
         : '';
       html += `
         <div class="class-card" style="border-left-color: ${sc.border}">
@@ -2563,7 +3132,7 @@ function renderToday() {
           </div>
           <div class="class-info">
             <span class="student-name">${student ? student.name : '未知'}</span>
-            <span class="subject-badge" style="background:${sc.bg};color:${sc.text}">${c.subject}</span>
+            <span class="subject-badge" style="background:${sc.bg};color:${sc.text}">${courseText(scheduleSubject(c))}</span>
             ${c.type === 'once' ? `<span class="subject-badge" style="background:#E3F2FD;color:#1565C0">${isMovedCourse(c) ? '调课' : '单次加课'}</span>` : ''}
             ${modeTag}${concurrTag}
             ${c.notes ? `<div class="class-meta">${c.notes}</div>` : `<div class="class-meta">${student && student.parentName ? student.parentName : ''}${student && student.phone ? ' · ' + student.phone : ''}</div>`}
@@ -2590,6 +3159,7 @@ function openScheduleView(mode) {
 function changeScheduleWeek(delta) {
   weekOffset = delta ? weekOffset + delta : 0;
   render();
+  if (!delta) positionWeekGrid(document.getElementById('mainContent'));
 }
 
 function renderCalendarNav() {
@@ -2601,84 +3171,403 @@ function renderCalendarNav() {
   </div>`;
 }
 
+
+// 校历中的公开安排与本机录入分开，不在浏览时写入学生数据。
+const EXAM_SCHOOLS = ['福州十九中', '福州屏东中学', '福州一中', '福州市'];
+const EXAM_TYPES = ['月考', '单元考', '期中考', '期末考', '质检', '联考', '其他'];
+const EXAM_PUBLIC = [
+  { id:'city9-2014-04-16', school:'福州市', grade:'初三', type:'质检', subject:'数学、语文', start:'2014-04-16', end:'2014-04-16', source:'福州十九中转载福州新闻网 · 市质检开考报道', url:'https://www.fz19.com.cn/sys-nd/899.html' },
+  ...[
+    ['2023-05-16','2023-05-18','https://jyj.fuzhou.gov.cn/zwgk/cswz/fzygzz/zbwj/202304/t20230407_4581524.htm'],
+    ['2024-05-08','2024-05-10','https://jyj.fuzhou.gov.cn/zwgk/cswz/fzygzz/zbwj/202404/t20240416_4809613.htm'],
+    ['2025-05-07','2025-05-09','https://www.fuzhou.gov.cn/zgfzzt/jy/zdjy/202504/t20250421_5008001.htm'],
+    ['2026-05-06','2026-05-08','https://jyj.fuzhou.gov.cn/zwgk/cswz/fzygzz/tzgg/202604/t20260424_5313612.htm']
+  ].flatMap(([start,end,url]) => [
+    { id: 'city9-'+start, school:'福州市', grade:'初三', type:'质检', subject:'', start, end, source:'福州市教育局 · 市质检日程', url },
+    { id: 'city8-'+end, school:'福州市', grade:'初二', type:'质检', subject:'地理、生物', start:end, end, time:'下午', source:'福州市教育局 · 市质检日程', url }
+  ]),
+  { id:'city9-2025-01', school:'福州市', grade:'初三', type:'质检', subject:'', start:'2025-01-20', end:'2025-01-22', source:'福州本地宝 · 一检日程', url:'https://fz.bendibao.com/edu/2025126/76762.shtm' },
+  { id:'city9-2026-01', school:'福州市', grade:'初三', type:'质检', subject:'', start:'2026-01-26', end:'2026-01-28', source:'海峡都市报 · 一检日程', url:'https://www.hxdsb.com/html/content/jy/e41c786c570048f2b562974137a27c4b.shtml' },
+  ...[
+    ['2023-11-07','2023-11-10','期中考'],
+    ['2024-01-29','2024-01-31','期末考'],
+    ['2024-04-23','2024-04-26','期中考'],
+    ['2024-06-26','2024-06-29','期末考']
+  ].map(([start,end,type]) => ({id:'term-'+start, school:'福州市', grade:'初中', type, subject:'', start, end, source:'福州市教育局 · 校历考试时段，非校内具体科目日期', url:'https://jyj.fuzhou.gov.cn/zfxxgkzl/gkml/ywgz/zdjy/202306/t20230615_4621454.htm'})),
+  { id:'fz1-t8-20231225', school:'福州一中', grade:'高三', type:'联考', subject:'数学', start:'2023-12-25', end:'2023-12-25', time:'15:00–17:00', source:'T8 联考数学试卷', url:'https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202312/20231227022853_2mFdIz.pdf#page=1' },
+
+];
+let examFilters = { school:'', year:'', type:'', grade:'' };
+const examSchool = school => {
+  const name = String(school || '').replace(/\s+/g,'').replace(/^福建省/,'');
+  if (/^(福州(市)?)?(第?十九中(学)?|19中)$/.test(name)) return '福州十九中';
+  if (/^(福州(市)?)?屏东(中学)?(屏北校区|本部)?$/.test(name)) return '福州屏东中学';
+  if (/^(福建省)?(福州(市)?)?(第?一中(学)?|1中)$/.test(name)) return '福州一中';
+  return name;
+};
+function examGrade(value) {
+  return ({七年级:'初一', 八年级:'初二', 九年级:'初三'})[value] || value;
+}
+function validExamDate(value) {
+  return typeof value === 'string' && /^(19|20|21)\d\d-\d\d-\d\d$/.test(value) && scheduleDateKey(new Date(value + 'T00:00:00')) === value;
+}
+function validExam(e) {
+  return e && typeof e.school === 'string' && !!e.school.trim() && typeof e.type === 'string' && e.type.trim() &&
+    validExamDate(e.start) && validExamDate(e.end) && e.start <= e.end && e.end <= shiftPackageDate(e.start,30)
+    && ['school','grade','type','subject','time','source'].every(key => e[key] == null || typeof e[key] === 'string' && e[key].length <= 240);
+}
+function examRecords() {
+  const hidden = new Set(Array.isArray(state.hiddenExams) ? state.hiddenExams : []);
+  const local = Array.isArray(state.examEvents) ? state.examEvents : [];
+  const rows = new Map(EXAM_PUBLIC.filter(e => !hidden.has(e.id)).map(e => [e.id,e]));
+  for (const e of local) if (validExam(e) && typeof e.id === 'string') rows.set(e.id,e);
+  return [...rows.values()].sort((a,b) => a.start.localeCompare(b.start) || a.school.localeCompare(b.school));
+}
+function studentExams(id) {
+  const student = id && getStudent(id);
+  if (!student) return examRecords();
+  return examRecords().filter(e => {
+    if (e.school !== '福州市' && examSchool(student.school) !== examSchool(e.school)) return false;
+    if (!e.grade || e.grade === '全校') return true;
+    if (e.grade === '初中') return /^初/.test(examGrade(student.grade));
+    return examGrade(student.grade) === examGrade(e.grade);
+  });
+}
+function examsAt(date, exams) {
+  return exams.filter(e => e.start <= date && e.end >= date);
+}
+function examTitle(e, short = false) {
+  const school = short ? e.school.replace('福州市','市').replace('福州','').replace('屏东中学','屏东') : e.school;
+  return [school, e.grade, e.subject, e.type].filter(Boolean).join(short ? '' : ' · ') + (e.tentative ? '（暂定）' : '');
+}
+function examPeriod(e) {
+  return e.start + (e.end === e.start ? '' : ' 至 ' + e.end) + (e.time ? ' ' + e.time : '');
+}
+function weekExamLabels(date, studentId) {
+  const rows = examsAt(date, studentExams(studentId));
+  if (!rows.length) return '';
+  return `<button type="button" class="exam-week" onclick="jumpExamDay('${date}')" title="${courseText(rows.map(e=>examTitle(e)).join('、'))}">${courseText(examTitle(rows[0], true))}${rows.length > 1 ? ' +' + (rows.length - 1) : ''}</button>`;
+}
+function jumpExamDay(date) {
+  calendarSelectedDate = date;
+  calendarYear = Number(date.slice(0,4));
+  calendarMonth = Number(date.slice(5,7))-1;
+  if (currentTab === 'student') studentViewMode = 'calendar';
+  else { currentTab = 'week'; scheduleViewMode = 'month'; }
+  render();
+  document.querySelector('.day-agenda')?.scrollIntoView({block:'nearest'});
+}
+function examSource(e) {
+  const text = courseText(e.source || '手动录入');
+  return EXAM_PUBLIC.includes(e) && e.url ? `<a href="${courseText(e.url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>` : text;
+}
+function examInfo(e, link = false, edit = false) {
+  return `<div class="exam-item">
+    <div><b>${courseText(examTitle(e))}</b><time>${courseText(examPeriod(e))}</time><small>${examSource(e)}</small></div>
+    <div class="exam-actions">
+      ${link ? `<button class="btn btn-outline btn-sm" onclick="jumpExamDay('${e.start}')">看课表</button>` : ''}
+      ${edit ? `<button class="btn btn-outline btn-sm" data-id="${courseText(e.id)}" onclick="openExamEditor(this.dataset.id)">编辑</button>` : ''}
+    </div>
+  </div>`;
+}
+function renderExamHistory() {
+  const all = examRecords();
+  const years = [...new Set(all.flatMap(e => [e.start.slice(0,4),e.end.slice(0,4)]))].sort().reverse();
+  const choices = (key, name, opts) => `<select aria-label="${name}" onchange="examFilters['${key}']=this.value; render()">
+    <option value="">全部${name}</option>${[...new Set(opts.filter(Boolean))].map(v=>`<option value="${courseText(v)}" ${examFilters[key]===v ? 'selected' : ''}>${courseText(v)}</option>`).join('')}</select>`;
+  const filtered = all.filter(e => (!examFilters.school || examSchool(e.school) === examFilters.school || e.school==='福州市')
+    && (!examFilters.year || e.start.slice(0,4) <= examFilters.year && e.end.slice(0,4) >= examFilters.year)
+    && (!examFilters.type || examFilters.type === e.type)
+    && (!examFilters.grade || examFilters.grade === e.grade || e.grade === '初中' && examFilters.grade.startsWith('初')));
+  const today = getTodayStr();
+  const next = filtered.filter(e=>e.end>=today);
+  const past = filtered.filter(e=>e.end<today).reverse();
+  const group = (title, events) => `<section class="card exam-list"><h3>${title} · ${events.length}</h3>
+    ${events.map(e=>examInfo(e,true,true)).join('') || '<p class="ledger-note">没有符合条件的考试安排</p>'}</section>`;
+  return `<div class="card">
+    <div class="ledger-line"><h2 class="card-title">考试校历</h2><div class="exam-actions">
+      <button class="btn btn-primary btn-sm" onclick="openExamEditor()">＋ 添加考试</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('examFile').click()">导入考试</button>
+      <input type="file" id="examFile" hidden accept=".csv,.json,.tsv" onchange="importExams(this)">
+    </div></div>
+    <div class="exam-filters">${choices('school','学校',[...EXAM_SCHOOLS,...all.map(e=>examSchool(e.school))])}
+    ${choices('grade','年级',[...GRADE_ORDER,...all.map(e=>e.grade)])}
+    ${choices('type','考试类型',[...EXAM_TYPES,...all.map(e=>e.type)])}${choices('year','年份',years)}</div>
+    <p class="ledger-note">选学校后仍会显示福州市统一安排。校内考试按通知录入，未确认的日期请标为暂定。考试提醒不会自动停课。</p>
+    <details class="exam-import"><summary>如何导入考试安排</summary>
+    <p class="ledger-note">可用 Excel 填写模板，另存为 CSV UTF-8，也支持 TSV 或 JSON 数组。日期格式为 YYYY-MM-DD，单日考试的结束日期可留空。导入前会预览，只保存在当前浏览器。</p>
+    <button class="btn btn-outline btn-sm" onclick="downloadExamTemplate()">下载 CSV 模板</button></details>
+  </div>${group('即将考试',next)}${group('往年及已结束',past)}`;
+}
+
+function openExamEditor(id = '', date = '') {
+  const item = id && examRecords().find(e => e.id === id);
+  if (id && !item) return;
+  const e = item || {school:'',grade:'初二',type:'月考',subject:'数学',start:date || getTodayStr(),end:'',tentative:true};
+  const text = (name,label,value,list='') => `<div class="form-group"><label for="exam-${name}">${label}</label>
+    <input type="text" id="exam-${name}" name="${name}" value="${courseText(value)}" maxlength="120" ${['type','school'].includes(name)?'required':''} ${list ? `list="exam-list-${name}"`:''}>
+    ${list ? `<datalist id="exam-list-${name}">${list.map(x=>`<option value="${courseText(x)}"></option>`).join('')}</datalist>` : ''}</div>`;
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `<h3>${id?'编辑':'添加'}考试</h3><form id="examForm">
+    ${text('school','学校或地区 *',e.school, EXAM_SCHOOLS)}
+    <div class="form-row">${text('grade','年级',e.grade,GRADE_ORDER)}${text('type','考试类型 *',e.type,EXAM_TYPES)}</div>
+    <div class="form-row">${text('subject','科目（可选）',e.subject)}${text('time','时段（可选）',e.time)}</div>
+    <div class="form-row">
+      <div class="form-group"><label for="exam-start">开始日期 *</label><input id="exam-start" type="date" name="start" required value="${e.start}"></div>
+      <div class="form-group"><label for="exam-end">结束日期（可选）</label><input id="exam-end" type="date" name="end" value="${e.end === e.start ? '' : e.end}"></div>
+    </div>
+    ${text('source','来源或备注',EXAM_PUBLIC.includes(e) ? e.source + '（手动修订）' : e.source)}
+    <label class="exam-pending"><input name="tentative" type="checkbox" ${e.tentative?'checked':''}> 日期暂定</label>
+    <div class="modal-actions">${id?'<button id="removeExam" type="button" class="btn btn-danger">删除</button>':''}
+      <button type="button" class="btn btn-outline" onclick="closeModal()">取消</button><button type="submit" class="btn btn-primary">保存考试</button>
+    </div></form>`;
+  if (id) document.getElementById('removeExam').onclick = () => showConfirm('从当前校历删除这项考试安排？', () => {
+    if (Array.isArray(state.examEvents)) state.examEvents = state.examEvents.filter(x => x?.id !== id);
+    if (EXAM_PUBLIC.some(x=>x.id === id)) state.hiddenExams = [...new Set([...(state.hiddenExams || []),id])];
+    saveState(); closeModal(); render();
+  },true);
+  document.getElementById('examForm').onsubmit = event => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const record = cleanExamRecord(Object.fromEntries(form));
+    if (!validExam(record)) { showAlert('请填写学校和考试类型，并核对日期。单次考试可跨 1 至 31 天。'); return; }
+    if (examRecords().some(x => x.id !== id && examKey(x) === examKey(record))) {showAlert('相同的考试安排已经存在'); return;}
+    record.id = id || genId('exam');
+    const previous = Array.isArray(state.examEvents) ? state.examEvents : [];
+    state.examEvents = [...previous.filter(x=>x.id!==record.id),record];
+    saveState(); closeModal();
+    examFilters = {school:'',year:'',type:'',grade:''};
+    render(); showToast('考试已保存');
+  };
+  document.getElementById('modalOverlay').classList.add('show');
+  modal.scrollTop = 0;
+}
+
+const EXAM_FIELDS = ['school', 'grade', 'type', 'subject', 'start', 'end', 'time', 'tentative', 'source'];
+const EXAM_HEADER = ['学校','年级','考试类型','科目','开始日期','结束日期','时段','暂定','来源'];
+function examKey(e) {
+  return JSON.stringify([examSchool(e.school), examGrade(e.grade || ''), e.type, e.subject || '', e.start, e.end, e.time || '']);
+}
+function cleanExamRecord(row) {
+  const data = {};
+  EXAM_FIELDS.forEach((key,i) => data[key] = String(row[key] ?? row[EXAM_HEADER[i]] ?? '').trim());
+  data.tentative = /^(是|暂定|true|1|on)$/i.test(data.tentative);
+  data.end ||= data.start;
+  data.grade = examGrade(data.grade);
+  return data;
+}
+function parseExamSheet(text, delimiter) {
+  const rows = [];
+  let cells = [], field = '', quoted = false;
+  for (let i=0; i<text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (quoted && text[i+1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && c === delimiter) { cells.push(field); field = ''; }
+    else if (!quoted && (c === '\n' || c === '\r')) {
+      cells.push(field);
+      if (cells.some(x=>x.trim())) rows.push(cells);
+      cells = []; field = '';
+    } else field += c;
+  }
+  if (quoted) throw Error('引号不完整');
+  if (field || cells.length) rows.push([...cells,field]);
+  const header = rows.shift()?.map(key=>key.trim()) || [];
+  if (!['学校','开始日期','考试类型'].every(key=>header.includes(key))) throw Error('请使用校历模板的表头');
+  return rows.map(cells => {
+    if (cells.length > header.length) throw Error('列数不一致');
+    return Object.fromEntries(header.map((key,i) => [key,cells[i] || '']));
+  });
+}
+function downloadExamTemplate() {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['\uFEFF'+EXAM_HEADER.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  link.download = '考试校历模板.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+async function importExams(input) {
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return;
+  let exams, duplicates = 0;
+  try {
+    if (file.size > 1024*1024) throw Error('文件请控制在 1 MB 以内');
+    const text = (await file.text()).replace(/^\uFEFF/,'').trim();
+    const rows = /\.json$/i.test(file.name) ? JSON.parse(text) : parseExamSheet(text,/\.tsv$/i.test(file.name) ? '\t' : ',');
+    if (!Array.isArray(rows) || !rows.length || rows.length > 500) throw Error('每次可导入 1 至 500 项');
+    const seen = new Set(examRecords().map(examKey));
+    exams = [];
+    rows.forEach((row,i) => {
+      const e = cleanExamRecord(row || {});
+      if (!validExam(e)) throw Error(`第 ${i+1} 条记录的学校、考试类型或日期有误，日期请用 YYYY-MM-DD，结束日期最多跨 31 天`);
+      if (seen.has(examKey(e))) {duplicates++; return;}
+      seen.add(examKey(e));
+      exams.push({...e,id:genId('exam')});
+    });
+  } catch(error) {
+    showAlert('未导入。'+courseText(error instanceof SyntaxError ? '请检查 JSON 格式' : error.message));
+    return;
+  }
+  if (!exams.length) {showAlert('校历里已有这些考试，无需重复导入。'); return;}
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `<h3>预览 ${exams.length} 项考试</h3><p class="ledger-note">已跳过 ${duplicates} 项重复安排。确认后只会新增考试。</p>
+    ${exams.map(e=>examInfo(e)).join('')}
+    <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button>
+    <button class="btn btn-primary" id="confirmExamImport">确认导入</button></div>`;
+  document.getElementById('confirmExamImport').onclick = () => {
+    const previous = state.examEvents;
+    state.examEvents = [...(Array.isArray(previous) ? previous : []), ...exams];
+    try { saveState(); } catch { state.examEvents = previous; showAlert('本地保存失败，请检查浏览器空间。'); return; }
+    examFilters = {school:'',year:'',type:'',grade:''};
+    closeModal(); render(); showToast(`已添加 ${exams.length} 项考试`);
+  };
+  document.getElementById('modalOverlay').classList.add('show');
+  modal.scrollTop = 0;
+}
+
 function renderSchedule() {
-  const modes = { week: '周课表', month: '月课表', all: '全部排课' };
+  const modes = { week: '周课表', month: '月课表', all: '全部排课', exams: '考试校历' };
   const weekDates = getWeekDateStrs(weekOffset);
-  const nav = scheduleViewMode === 'month' ? renderCalendarNav() : scheduleViewMode === 'week' ? `<div class="cal-nav">
-    <button class="cal-nav-btn" aria-label="上一周" onclick="changeScheduleWeek(-1)">‹</button>
-    <div class="cal-title">${weekDates[0]} 至 ${weekDates[6]}</div>
-    <button class="cal-nav-btn" aria-label="下一周" onclick="changeScheduleWeek(1)">›</button>
-    <button class="btn btn-outline btn-sm" onclick="changeScheduleWeek(0)">本周</button>
-  </div>` : '';
+  const nav = scheduleViewMode === 'month' ? renderCalendarNav() : scheduleViewMode === 'week' ? renderWeekNav(weekDates) : '';
   const toolbar = `<div class="card schedule-toolbar cal-toolbar no-print"><div class="cal-view-toggle">
     ${Object.entries(modes).map(([mode, label]) => `<button class="${mode === scheduleViewMode ? 'active' : ''}" onclick="openScheduleView('${mode}')">${label}</button>`).join('')}
     </div>${nav}</div>`;
   if (scheduleViewMode === 'month') return toolbar + `<div class="card">${renderStudentCalendar(state.classes, true)}</div>`;
+  if (scheduleViewMode === 'exams') return toolbar + renderExamHistory();
   if (scheduleViewMode === 'all') return toolbar + renderAllSchedules();
   return toolbar + renderWeek(weekDates);
 }
 
-function renderWeek(weekDates) {
-  const today = getTodayStr();
-  const weekClasses = weekDates.map(date => state.classes.filter(c => isClassOnDate(c, date))
-    .sort((a, b) => a.startTime.localeCompare(b.startTime)));
-  const conflicts = weekClasses.reduce((count, classes, i) => count + classes.filter(c =>
-    getConcurrentStudentCount(c, weekDates[i]) > getMaxGroupSize()).length, 0);
+function renderWeekNav(weekDates) {
+  const first = weekDates[0], last = weekDates[6];
+  const shortDate = date => date.slice(5).replace('-', '/');
+  const year = first.slice(0, 4) === last.slice(0, 4)
+    ? first.slice(0, 4) : `${first.slice(0, 4)}–${last.slice(0, 4)}`;
+  const label = `${year}年 <span class="week-range">${shortDate(first)}–${shortDate(last)}</span>`;
+  return `<div class="cal-nav week-nav">
+    <button type="button" class="cal-nav-btn" aria-label="上一周" onclick="changeScheduleWeek(-1)">‹</button>
+    <div class="cal-title" aria-live="polite">${label}</div>
+    <button type="button" class="cal-nav-btn" aria-label="下一周" onclick="changeScheduleWeek(1)">›</button>
+    <button type="button" class="btn btn-outline btn-sm" onclick="changeScheduleWeek(0)">本周</button>
+  </div>`;
+}
 
-  let html = '';
-
-  if (conflicts > 0) {
-    html += `<div class="conflict-warning">该周有 ${conflicts} 节课涉及同堂人数超限，请调整（作业/自习不限）</div>`;
+// 以半开区间排并行列。前后相接的课可用同一列，每组相交课独立分配宽度。
+function layoutWeekDay(classes, date) {
+  const events = classes.filter(cls => isClassOnDate(cls, date)).map(cls => {
+    const [h, m] = cls.startTime.split(':').map(Number);
+    const start = h * 60 + m;
+    return { cls, start, end: start + Number(cls.duration) };
+  }).sort((a, b) => a.start - b.start || b.end - a.end);
+  let laneEnds = [], groupEnd = 0, groupStart = 0, maxLanes = 1;
+  function finishGroup(until) {
+    for (let i = groupStart; i < until; i++) events[i].lanes = laneEnds.length;
+    maxLanes = Math.max(maxLanes, laneEnds.length);
   }
-
-  // Summary
-  const activeClasses = weekClasses.flat();
-  const totalClasses = activeClasses.length;
-  const totalMinutes = activeClasses.reduce((sum, c) => sum + c.duration, 0);
-  html += `
-    <div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-      <div><strong style="font-size:18px">${totalClasses}</strong> <span style="color:var(--text-secondary);font-size:13px">节课/周</span></div>
-      <div><strong style="font-size:18px">${formatDuration(totalMinutes)}</strong> <span style="color:var(--text-secondary);font-size:13px">总时长/周</span></div>
-      <div><strong style="font-size:18px">${state.students.length}</strong> <span style="color:var(--text-secondary);font-size:13px">位学生</span></div>
-    </div>
-  `;
-
-  html += '<div class="week-grid">';
-
-  for (let day = 1; day <= 7; day++) {
-    const dayDateStr = weekDates[day - 1];
-    const dayClasses = weekClasses[day - 1];
-
-    const dayHoliday = getHolidayInfo(dayDateStr);
-    html += `
-      <div class="day-column ${dayDateStr === today ? 'today' : ''}">
-        <div class="day-header">${DAY_NAMES[day]} ${formatDateShort(dayDateStr)}${dayDateStr === today ? ' · 今天' : ''}${dayHoliday ? `<span class="day-holiday-tag ${dayHoliday.type}">${dayHoliday.type === 'workday' ? '班' : dayHoliday.name}</span>` : ''}</div>
-        <div class="day-classes">
-    `;
-
-    if (dayClasses.length === 0) {
-      html += `<div class="empty-day">无课</div>`;
-    } else {
-      dayClasses.forEach(c => {
-        const sc = getSubjectColor(c.subject);
-        const endTime = getEndTime(c.startTime, c.duration);
-        const onceTag = c.type === 'once' ? `<span style="font-size:10px;padding:1px 5px;border-radius:8px;background:#E3F2FD;color:#1565C0;margin-left:4px">${isMovedCourse(c) ? '调课' : '单次'}</span>` : '';
-        const hwTag = c.mode === 'homework' ? `<span style="font-size:10px;padding:1px 5px;border-radius:8px;background:#FFF3E0;color:#E65100;margin-left:4px">作业</span>` : '';
-        html += `
-          <button class="week-class-item schedule-class-button" style="border-left-color: ${sc.border}" onclick="showExportActions('${c.id}','${dayDateStr}')">
-            <span class="wc-time">${c.startTime}-${endTime}${onceTag}${hwTag}</span>
-            <span class="wc-student">${getStudentName(c.studentId)}</span>
-            <span class="wc-subject" style="background:${sc.bg};color:${sc.text}">${c.subject}</span>
-          </button>
-        `;
-      });
+  events.forEach((event, index) => {
+    if (event.start >= groupEnd) {
+      finishGroup(index);
+      groupStart = index;
+      laneEnds = [];
     }
+    const free = laneEnds.findIndex(end => end <= event.start);
+    event.lane = free < 0 ? laneEnds.length : free;
+    laneEnds[event.lane] = event.end;
+    groupEnd = Math.max(groupEnd, event.end);
+  });
+  finishGroup(events.length);
+  return { date, events, maxLanes };
+}
 
-    html += `</div></div>`;
+function renderWeekEvent(event, date, origin, minutes, studentId, colors) {
+  const { cls, start, end, lane, lanes } = event;
+  const color = colors.get(cls.studentId) || STUDENT_PALETTES[0];
+  const who = getStudentName(cls.studentId);
+  const subject = scheduleSubject(cls);
+  const endTime = getEndTime(cls.startTime, cls.duration);
+  const tags = [];
+  if (cls.type === 'once') tags.push(isMovedCourse(cls) ? '调课' : '单次');
+  if (cls.mode === 'homework') tags.push(studyBillingLabel(cls));
+  const name = studentId ? subject : (cls.duration < 60 ? `${who} · ${subject}` : who);
+  const meta = studentId ? tags : [subject, ...tags];
+  const label = courseText([date, `${cls.startTime}–${endTime}`, who, subject, ...tags].join(' · '));
+  return `<button type="button" class="week-event${cls.duration < 60 ? ' short' : ''}${cls.duration < 30 ? ' tiny' : ''}"
+    data-date="${date}" data-class-id="${courseText(cls.id)}" title="${label}" aria-label="${label}"
+    style="top:${(start - origin) * 100 / minutes}%;height:${(end - start) * 100 / minutes}%;
+      left:calc(${lane * 100 / lanes}% + 1px);width:calc(${100 / lanes}% - 2px);
+      --event-accent:${color.border};--event-bg:${color.bg};--event-text:${color.text}"
+    onclick="showExportActions(this.dataset.classId, this.dataset.date)">
+    <span class="week-name">${courseText(name)}</span>
+    <span class="week-event-time">${cls.startTime}<span class="week-event-end">–${endTime}</span></span>
+    ${meta.length ? `<span class="week-meta">${courseText(meta.join(' · '))}</span>` : ''}
+  </button>`;
+}
+
+function renderWeek(weekDates, classes = state.classes, studentId = '') {
+  const today = getTodayStr();
+  const colors = studentColorMap();
+  const days = weekDates.map(date => layoutWeekDay(classes, date));
+  const events = days.flatMap(day => day.events);
+  const startHour = events.reduce((hour, e) => Math.min(hour, Math.floor(e.start / 60)), 8);
+  const endHour = events.reduce((hour, e) => Math.max(hour, Math.ceil(e.end / 60)), 21);
+  const hours = endHour - startHour;
+  const lanes = days.reduce((total, day) => total + day.maxLanes, 0);
+  const columns = days.map(day => `minmax(calc(var(--week-lane) * ${day.maxLanes}), 1fr)`).join(' ');
+  const conflicts = days.reduce((count, day) => count + day.events.filter(({ cls }) =>
+    getConcurrentStudentCount(cls, day.date) > getMaxGroupSize()).length, 0);
+  const totalMinutes = events.reduce((sum, event) => sum + event.end - event.start, 0);
+  const studentCount = new Set(events.map(e => e.cls.studentId)).size;
+  const summary = events.length ? `<span><strong>${events.length}</strong> 节课</span>
+      <span>共 <strong>${formatDuration(totalMinutes)}</strong></span>
+      ${studentId ? '' : `<span><strong>${studentCount}</strong> 位学生</span>`}`
+    : (studentId && !classes.length ? '还没有排课，点上方「＋ 添加课」安排第一节课。' : '这周暂无排课');
+  return `${conflicts ? `<div class="conflict-warning">该周有 ${conflicts} 节课涉及同堂人数超限，请调整（晚自习不限）</div>` : ''}
+  <section class="week-planner" aria-label="周课表">
+    <div class="week-summary">${summary}<span class="week-scroll-hint no-print">左右滑动</span></div>
+    <div class="week-scroll" tabindex="0" role="region" aria-label="${weekDates[0]} 至 ${weekDates[6]} 的课表"
+        data-week="${weekDates[0]}" data-student="${courseText(studentId)}">
+      <div class="week-grid week-time-grid" style="--day-columns:${columns};--total-lanes:${lanes};--week-hours:${hours}">
+        <div class="week-corner">时间</div>
+        ${days.map(({ date }, i) => {
+          const holiday = getHolidayInfo(date);
+          return `<div class="week-day-heading${date === today ? ' is-today' : ''}" data-date="${date}">
+            <div class="week-day-label" aria-label="${date} ${DAY_NAMES[i + 1]}">
+              ${date === today ? '今天' : DAY_NAMES[i + 1]} <strong>${Number(date.slice(-2))}</strong>
+            </div>
+            ${holiday ? `<span class="day-holiday-tag ${holiday.type}">${holiday.type === 'workday' ? '班' : holiday.name}</span>` : ''}
+            ${weekExamLabels(date, studentId)}
+          </div>`;
+        }).join('')}
+        <div class="week-axis" aria-hidden="true">
+          ${Array.from({length: hours + 1}, (_, i) =>
+            `<time style="top:${i * 100 / hours}%">${String(startHour + i).padStart(2, '0')}:00</time>`).join('')}
+        </div>
+        ${days.map(({ date, events }, i) =>
+          `<div class="week-day${i >= 5 ? ' is-weekend' : ''}${date === today ? ' is-today' : ''}" data-date="${date}">
+            ${events.map(event => renderWeekEvent(event, date, startHour * 60, hours * 60, studentId, colors)).join('')}
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function positionWeekGrid(main, previous) {
+  const grid = main.querySelector?.('.week-scroll');
+  if (!grid) return;
+  if (previous && grid.dataset.week === previous.week && grid.dataset.student === previous.student) {
+    grid.scrollLeft = previous.left;
+    grid.scrollTop = previous.top;
+    return;
   }
-
-  html += '</div>';
-  return html;
+  grid.scrollTop = 0;
+  if (grid.scrollWidth <= grid.clientWidth) return;
+  const day = grid.querySelector('.week-day.is-today') || grid.querySelector('.week-event')?.parentElement;
+  if (!day) return;
+  const axisWidth = grid.querySelector('.week-axis').offsetWidth;
+  const room = Math.max(0, grid.clientWidth - axisWidth - day.offsetWidth);
+  grid.scrollLeft = day.offsetLeft - axisWidth - room / 2;
 }
 
 function applyAllScheduleFilter(event) {
@@ -2718,7 +3607,7 @@ function renderAllSchedules() {
   const visibleRows = rows.slice(allSchedulePage * pageSize, (allSchedulePage + 1) * pageSize);
   const packages = state.packages.filter(p => !filter.studentId || p.studentId === filter.studentId);
   return `<div class="card">
-    <div class="section-header"><div class="card-title">全部排课</div><button class="btn btn-primary btn-sm" onclick="openClassModal()">添加课程</button></div>
+    <div class="section-header"><div class="card-title">全部排课</div><button class="btn btn-primary btn-sm" onclick="openClassModal(undefined, { studentId: allScheduleFilter?.studentId })">添加课程</button></div>
     <form class="schedule-filter" onsubmit="applyAllScheduleFilter(event)">
       <label>学生 <select name="studentId"><option value="">全部学生</option>${state.students.map(s => `<option value="${courseText(s.id)}" ${s.id === filter.studentId ? 'selected' : ''}>${courseText(s.name)}</option>`).join('')}</select></label>
       <label>开始日期 <input type="date" name="fromDate" required value="${filter.from}"></label>
@@ -2729,7 +3618,7 @@ function renderAllSchedules() {
     <p class="schedule-meta">${rows.length} 节已排课程${classes.some(c => c.type !== 'once' && !c.endDate) ? ' · 无截止日的固定课列至所选结束日期' : ''}</p>
     ${visibleRows.length ? visibleRows.map(({ cls, date }) => `<div class="list-item"><div class="list-item-info">
       <div class="li-title">${date} ${cls.startTime}–${getEndTime(cls.startTime, cls.duration)}</div>
-      <div class="li-subtitle">${courseText(getStudentName(cls.studentId))} · ${courseText(cls.subject)}${isMovedCourse(cls) ? ' · 调课' : ''}</div>
+      <div class="li-subtitle">${courseText(getStudentName(cls.studentId))} · ${courseText(scheduleSubject(cls))}${cls.mode === 'homework' ? ' · ' + studyBillingLabel(cls) : ''}${isMovedCourse(cls) ? ' · 调课' : ''}</div>
     </div><button class="btn btn-outline btn-sm" onclick="showExportActions('${cls.id}','${date}')">管理</button></div>`).join('') : '<div class="empty-state">所选日期内没有课程</div>'}
     ${pageCount > 1 ? `<div class="schedule-pagination"><button class="btn btn-outline btn-sm" onclick="changeAllSchedulePage(-1)" ${allSchedulePage === 0 ? 'disabled' : ''}>上一页</button>
       <span>${allSchedulePage + 1} / ${pageCount}</span><button class="btn btn-outline btn-sm" onclick="changeAllSchedulePage(1)" ${allSchedulePage + 1 === pageCount ? 'disabled' : ''}>下一页</button></div>` : ''}
@@ -2738,18 +3627,30 @@ function renderAllSchedules() {
     <button class="btn btn-outline btn-sm" onclick="openPackageSchedule('${p.id}')">查看排课</button></div>`).join('')}</div>` : ''}`;
 }
 
+function addStudentClass() {
+  if (!getStudent(selectedStudentId)) return;
+  const date = studentViewMode === 'calendar' ? calendarSelectedDate : shiftPackageDate(getTodayStr(), 7 * weekOffset);
+  openClassModal(undefined, { studentId: selectedStudentId, date });
+}
+
 function renderStudent() {
+  if (!state.students.length) {
+    return `<div class="card no-student-selected"><p>添加学生后，就能在这里直接排课。</p>
+      <button type="button" class="btn btn-primary" onclick="openStudentModal()">＋ 添加学生</button></div>`;
+  }
   let html = '';
 
   // Student selector
   html += '<div class="student-selector">';
+  const chips = studentColorMap();
   state.students.forEach(s => {
-    html += `<div class="student-chip ${selectedStudentId === s.id ? 'active' : ''}" onclick="selectStudent('${s.id}')">${s.name}</div>`;
+    const color = chips.get(s.id);
+    html += `<button type="button" style="--swatch:${color.border};--chip-bg:${color.bg};--chip-text:${color.text}" class="student-chip ${selectedStudentId === s.id ? 'active' : ''}" aria-pressed="${selectedStudentId === s.id}" data-student-id="${courseText(s.id)}" onclick="selectStudent(this.dataset.studentId)">${courseText(s.name)}</button>`;
   });
   html += '</div>';
 
   if (!selectedStudentId) {
-    html += `<div class="no-student-selected">👆 请选择一位学生查看课表</div>`;
+    html += `<div class="no-student-selected">选择学生，查看课表或添加课程</div>`;
     return html;
   }
 
@@ -2767,36 +3668,39 @@ function renderStudent() {
     <div class="student-schedule-card" id="printArea">
       <div class="schedule-header">
         <div class="sch-teacher">${state.teacher.name ? state.teacher.name + ' 老师' : '课表安排'}</div>
-        <div class="sch-student">${student.name}${student.grade ? ` · ${student.grade}` : ''}</div>
+        <div class="schedule-name-row">
+          <div class="sch-student">${courseText(student.name)}${student.grade ? ` · ${courseText(student.grade)}` : ''}</div>
+          <button type="button" class="btn student-add-class no-print" onclick="addStudentClass()" aria-label="给${courseText(student.name)}添加课">＋ 添加课</button>
+        </div>
         <div class="sch-term">${state.term.name} · ${formatDate(state.term.startDate)} 至 ${formatDate(state.term.endDate)}</div>
         ${student.parentName ? `<div class="sch-contact">家长：${student.parentName}${student.phone ? ' · ' + student.phone : ''}</div>` : ''}
       </div>
       <div style="padding: 20px;">
   `;
 
-  if (studentClasses.length === 0) {
-    html += `<div class="empty-state"><div class="emoji">📭</div><div class="text">该学生暂无课程安排</div></div>`;
-  } else {
-    // View toggle
-    html += `
-      <div class="cal-toolbar no-print">
-        <div class="cal-view-toggle">
-          <button class="${studentViewMode === 'table' ? 'active' : ''}" onclick="setStudentViewMode('table')">📋 周课表</button>
-          <button class="${studentViewMode === 'calendar' ? 'active' : ''}" onclick="setStudentViewMode('calendar')">📅 月课表</button>
-        </div>
-        ${studentViewMode === 'calendar' ? renderCalendarNav() : ''}
+  // View toggle
+  html += `
+    <div class="cal-toolbar no-print">
+      <div class="cal-view-toggle">
+        <button class="${studentViewMode === 'table' ? 'active' : ''}" onclick="setStudentViewMode('table')">📋 周课表</button>
+        <button class="${studentViewMode === 'calendar' ? 'active' : ''}" onclick="setStudentViewMode('calendar')">📅 月课表</button>
       </div>
-    `;
+      ${studentViewMode === 'calendar' ? renderCalendarNav() : renderWeekNav(getWeekDateStrs(weekOffset))}
+    </div>
+  `;
 
-    if (studentViewMode === 'calendar') {
-      html += renderStudentCalendar(studentClasses);
-    } else {
-      html += renderStudentTable(studentClasses);
+  if (studentViewMode === 'calendar') {
+    html += renderStudentCalendar(studentClasses);
+  } else {
+    html += renderWeek(getWeekDateStrs(weekOffset), studentClasses, student.id);
+    if (studentClasses.length) {
+      html += `<details class="week-classes-list"><summary>全部课程清单 · ${studentClasses.length} 条</summary>
+        ${renderStudentTable(studentClasses)}</details>`;
     }
+  }
 
-    if (student.notes) {
-      html += `<div style="margin-top:8px;padding:12px 16px;background:#FFF8E1;border-radius:8px;font-size:13px;color:#856404">📝 ${student.notes}</div>`;
-    }
+  if (student.notes) {
+    html += `<div style="margin-top:8px;padding:12px 16px;background:#FFF8E1;border-radius:8px;font-size:13px;color:#856404">📝 ${student.notes}</div>`;
   }
 
   html += `
@@ -2845,7 +3749,7 @@ function renderStudentTable(studentClasses) {
       <tr>
         <td class="day-cell">${isOnce ? '单次' : DAY_NAMES[c.dayOfWeek]}</td>
         <td class="time-cell">${c.startTime} - ${endTime}</td>
-        <td><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${c.subject}</span>${c.mode === 'homework' ? ' <span style="font-size:11px;color:#E65100">作业/自习</span>' : ''}</td>
+        <td><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${courseText(scheduleSubject(c))}</span>${c.mode === 'homework' ? ` <span class="study-billing">${studyBillingLabel(c)}</span>` : ''}</td>
         <td>${formatDuration(c.duration)}</td>
         <td style="font-size:13px;color:var(--text-secondary)">${dateRange}</td>
         <td style="color:var(--text-secondary);font-size:13px">${c.notes || '—'}</td>
@@ -2866,6 +3770,7 @@ function renderStudentTable(studentClasses) {
 
 // ========== Student Calendar View ==========
 function renderStudentCalendar(studentClasses, showStudent = false) {
+  const calendarColors = studentColorMap();
   const year = calendarYear;
   const month = calendarMonth; // 0-indexed
 
@@ -2877,6 +3782,7 @@ function renderStudentCalendar(studentClasses, showStudent = false) {
 
   const todayStr = getTodayStr();
   const monthKey = scheduleDateKey(firstDay).slice(0, 7);
+  const monthExams = studentExams(showStudent ? null : selectedStudentId);
 
   // Build a map: dateStr -> array of classes on that date
   // For each day in the month, check which student classes fall on that day-of-week
@@ -2927,19 +3833,21 @@ function renderStudentCalendar(studentClasses, showStudent = false) {
     const classes = classMap[dateStr] || [];
     const holiday = getHolidayInfo(dateStr);
     const selected = dateStr === calendarSelectedDate;
+    const exams = examsAt(dateStr, monthExams);
 
     html += `<button type="button" class="cal-day ${isToday ? 'today' : ''} ${selected ? 'agenda-selected' : ''}" data-agenda-date="${dateStr}"
-      aria-label="${formatDate(dateStr)}，${classes.length} 节课" aria-pressed="${selected}" onclick="chooseCalendarDay('${dateStr}')">`;
+      aria-label="${formatDate(dateStr)}，${classes.length} 节课 ${courseText(exams.map(e => examTitle(e)).join('、'))}" aria-pressed="${selected}" onclick="chooseCalendarDay('${dateStr}')">`;
     html += `<span class="cal-day-num ${holiday && holiday.type === 'holiday' ? 'is-holiday' : ''}">${d}</span>`;
     if (holiday) {
       html += holiday.type === 'workday'
         ? `<span class="cal-holiday-tag work">班</span>`
         : `<span class="cal-holiday-tag">${holiday.name}</span>`;
     }
+    if (exams.length) html += `<span class="exam-chip" title="${courseText(exams.map(e=>examTitle(e)).join('、'))}"><span class="exam-long">${courseText(examTitle(exams[0], true))}${exams.length>1?' +'+(exams.length-1):''}</span></span>`;
     html += '<span class="agenda-events">';
     classes.slice(0, 3).forEach(c => {
-      const sc = getSubjectColor(c.subject);
-      const label = showStudent ? getStudentName(c.studentId) : c.subject;
+      const sc = calendarColors.get(c.studentId) || STUDENT_PALETTES[0];
+      const label = showStudent ? getStudentName(c.studentId) : scheduleSubject(c);
       html += `<span class="cal-class-item" style="--event-dot:${sc.border};background:${sc.bg};color:${sc.text}">
         <span class="agenda-dot"></span><span class="agenda-event-label">${c.startTime} ${courseText(label)}</span></span>`;
     });
@@ -2961,15 +3869,19 @@ function renderStudentCalendar(studentClasses, showStudent = false) {
   const skipped = studentClasses.filter(c => c.type !== 'once' && c.dayOfWeek === getDowFromDateStr(day))
     .map(cls => ({ cls, entry: getSkipEntry(cls, day) })).filter(row => row.entry);
   html += `<section class="day-agenda" aria-label="当天课程">
-    <h3>${formatDate(day)} · ${DAY_NAMES[getDowFromDateStr(day)]}</h3>
+    <div class="agenda-heading">
+      <h3>${formatDate(day)} · ${DAY_NAMES[getDowFromDateStr(day)]}</h3>
+      ${showStudent ? `<button type="button" class="btn btn-outline btn-sm no-print" onclick="openExamEditor('', '${day}')">＋ 添加考试</button>` : '<button type="button" class="btn btn-outline btn-sm no-print" onclick="addStudentClass()">＋ 当天加课</button>'}
+    </div>
+    ${examsAt(day,monthExams).map(e => examInfo(e,false,true)).join('')}
     ${selectedClasses.map(c => {
-      const sc = getSubjectColor(c.subject);
-      return `<button class="day-agenda-row" style="--event-dot:${sc.border}" onclick="showExportActions('${c.id}','${day}')">
+      const sc = calendarColors.get(c.studentId) || STUDENT_PALETTES[0];
+      return `<button class="day-agenda-row" style="--event-dot:${sc.border};background:${sc.bg};color:${sc.text}" onclick="showExportActions('${c.id}','${day}')">
         <span class="day-agenda-time">${c.startTime}–${getEndTime(c.startTime, c.duration)}</span>
-        <span>${showStudent ? `${courseText(getStudentName(c.studentId))} · ` : ''}${courseText(c.subject)}${isMovedCourse(c) ? ' · 调课' : ''}</span><span class="day-agenda-edit">管理 ›</span></button>`;
+        <span>${showStudent ? `${courseText(getStudentName(c.studentId))} · ` : ''}${courseText(scheduleSubject(c))}${c.mode === 'homework' ? ' · ' + studyBillingLabel(c) : ''}${isMovedCourse(c) ? ' · 调课' : ''}</span><span class="day-agenda-edit">管理 ›</span></button>`;
     }).join('')}
-    ${skipped.map(({ cls, entry }) => `<button class="day-agenda-row day-agenda-skip" onclick="showExportActions('${cls.id}','${day}')">
-      <span class="day-agenda-time">${cls.startTime}</span><span>${showStudent ? `${courseText(getStudentName(cls.studentId))} · ` : ''}${courseText(cls.subject)} · ${courseText(entry.reason)}</span><span class="day-agenda-edit">详情 ›</span></button>`).join('')}
+    ${skipped.map(({ cls, entry }) => `<button class="day-agenda-row day-agenda-skip" style="--event-dot:${calendarColors.get(cls.studentId)?.border || 'var(--border)'}" onclick="showExportActions('${cls.id}','${day}')">
+      <span class="day-agenda-time">${cls.startTime}</span><span>${showStudent ? `${courseText(getStudentName(cls.studentId))} · ` : ''}${courseText(scheduleSubject(cls))} · ${courseText(entry.reason)}</span><span class="day-agenda-edit">详情 ›</span></button>`).join('')}
     ${selectedClasses.length || skipped.length ? '' : '<p class="schedule-meta">当天没有排课</p>'}
   </section>`;
 
@@ -3063,14 +3975,14 @@ function buildStudentProfile(student) {
     const badge = (c.startDate && todayStr < c.startDate) ? '<span class="prof-badge future">未开始</span>'
       : (c.endDate && todayStr > c.endDate) ? '<span class="prof-badge ended">已结束</span>' : '';
     const skipCount = getSkipEntries(c).length;
-    const modeTag = c.mode === 'homework' ? ' <span style="font-size:11px;color:#E65100">作业/自习</span>' : '';
+    const modeTag = c.mode === 'homework' ? ` <span class="study-billing">${studyBillingLabel(c)}</span>` : '';
     courseRows += `
       <tr>
         <td style="font-weight:600"><span class="exp-cell-label">星期</span>${DAY_NAMES[c.dayOfWeek]}${badge}</td>
         <td><span class="exp-cell-label">时间</span>${c.startTime} - ${endTime}</td>
-        <td><span class="exp-cell-label">科目</span><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${c.subject}</span>${modeTag}</td>
+        <td><span class="exp-cell-label">科目</span><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${courseText(scheduleSubject(c))}</span>${modeTag}</td>
         <td><span class="exp-cell-label">时长</span>${formatDuration(c.duration)}</td>
-        <td style="font-size:12px;color:#7a8aa0"><span class="exp-cell-label">有效期</span>${c.startDate || c.endDate ? `${c.startDate ? formatDateShort(c.startDate) : '?'} ~ ${c.endDate ? formatDateShort(c.endDate) : '?'}` : '整个学期'}${skipCount > 0 ? ` · 已冲掉${skipCount}次` : ''}${getClassCreditUnits(c) !== 1 ? ` · ${formatUnits(getClassCreditUnits(c))}节/次` : ''}</td>
+        <td style="font-size:12px;color:#7a8aa0"><span class="exp-cell-label">有效期</span>${c.startDate || c.endDate ? `${c.startDate ? formatDateShort(c.startDate) : '?'} ~ ${c.endDate ? formatDateShort(c.endDate) : '?'}` : '整个学期'}${skipCount > 0 ? ` · 已冲掉${skipCount}次` : ''}${isTutoringClass(c) && getClassCreditUnits(c) !== 1 ? ` · ${formatUnits(getClassCreditUnits(c))}节/次` : ''}</td>
         <td class="${c.notes ? 'exp-note' : ''}" style="font-size:12px;color:#7a8aa0"><span class="exp-cell-label">备注</span>${c.notes || '—'}</td>
       </tr>
     `;
@@ -3079,12 +3991,12 @@ function buildStudentProfile(student) {
     const sc = getSubjectColor(c.subject);
     const endTime = getEndTime(c.startTime, c.duration);
     const dow = getDowFromDateStr(c.date);
-    const modeTag = c.mode === 'homework' ? ' <span style="font-size:11px;color:#E65100">作业/自习</span>' : '';
+    const modeTag = c.mode === 'homework' ? ` <span class="study-billing">${studyBillingLabel(c)}</span>` : '';
     courseRows += `
       <tr>
         <td style="font-weight:600"><span class="exp-cell-label">日期</span>${formatDate(c.date)}<span class="prof-badge future">单次</span></td>
         <td><span class="exp-cell-label">时间</span>${c.startTime} - ${endTime}</td>
-        <td><span class="exp-cell-label">科目</span><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${c.subject}</span>${modeTag}</td>
+        <td><span class="exp-cell-label">科目</span><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${courseText(scheduleSubject(c))}</span>${modeTag}</td>
         <td><span class="exp-cell-label">时长</span>${formatDuration(c.duration)}</td>
         <td style="font-size:12px;color:#7a8aa0"><span class="exp-cell-label">星期</span>${DAY_NAMES[dow]}</td>
         <td class="${c.notes ? 'exp-note' : ''}" style="font-size:12px;color:#7a8aa0"><span class="exp-cell-label">备注</span>${c.notes || '—'}</td>
@@ -3127,7 +4039,7 @@ function buildStudentProfile(student) {
         <tr><th>生日</th><td>${student.birthday ? formatDate(student.birthday) : '<span class="prof-empty">待补充</span>'}${age != null ? ` <span style="font-size:12px;color:#9aa7b8">（${age} 周岁）</span>` : ''}</td><th>年级</th><td>${val(student.grade)}</td></tr>
         <tr><th>学校</th><td>${val(student.school)}</td><th>班级</th><td>${val(student.className)}</td></tr>
         <tr><th>班主任</th><td>${val(student.headTeacher)}</td><th>课程类型</th><td>${COURSE_TYPE_LABELS[student.courseType] || '1v3 小班'}</td></tr>
-        ${student.eveningCare ? `<tr><th>晚托月费</th><td colspan="3">¥${getEveningCareMonthlyFee(student.eveningCare)}/月${student.eveningCare.lunch ? ' · 含午托' : ''}${student.eveningCare.dinner ? ' · 含晚饭' : ''}</td></tr>` : ''}
+        ${student.eveningCare ? `<tr><th>晚自习月费</th><td colspan="3">¥${getEveningCareMonthlyFee(student.eveningCare)}/月 · 每月 ${billingDay(student.eveningCare)} 日缴费${student.eveningCare.lunch ? ' · 含午托' : ''}${student.eveningCare.dinner ? ' · 含晚饭' : ''}</td></tr>` : ''}
       </table>
 
       <div class="exp-section-title">📞 联系方式</div>
@@ -3366,7 +4278,7 @@ function buildStudentExport(student, startDate, endDate, includeCalendar, includ
           <tr style="cursor:pointer" onclick="showExportActions('${c.id}')" title="点击编辑 / 请假 / 删除">
             <td style="font-weight:600"><span class="exp-cell-label">星期</span>${DAY_NAMES[c.dayOfWeek]}</td>
             <td><span class="exp-cell-label">时间</span>${c.startTime} - ${endTime}</td>
-            <td><span class="exp-cell-label">科目</span><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${c.subject}</span></td>
+            <td><span class="exp-cell-label">科目</span><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${courseText(scheduleSubject(c))}</span></td>
             <td><span class="exp-cell-label">时长</span>${formatDuration(c.duration)}</td>
             <td style="font-size:12px;color:#7a8aa0"><span class="exp-cell-label">有效期</span>${dateRange}</td>
             <td class="${c.notes || skipNote ? 'exp-note' : ''}" style="font-size:12px;color:#7a8aa0"><span class="exp-cell-label">备注</span>${c.notes || '—'}${skipNote}</td>
@@ -3393,7 +4305,7 @@ function buildStudentExport(student, startDate, endDate, includeCalendar, includ
           <tr style="cursor:pointer" onclick="showExportActions('${c.id}')" title="点击编辑 / 删除">
             <td style="font-weight:600"><span class="exp-cell-label">日期</span>${formatDate(c.date)}（${DAY_NAMES[dow]}）</td>
             <td><span class="exp-cell-label">时间</span>${c.startTime} - ${endTime}</td>
-            <td><span class="exp-cell-label">科目</span><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${c.subject}</span></td>
+            <td><span class="exp-cell-label">科目</span><span class="subject-cell" style="background:${sc.bg};color:${sc.text}">${courseText(scheduleSubject(c))}</span></td>
             <td><span class="exp-cell-label">时长</span>${formatDuration(c.duration)}</td>
             <td class="exp-note" style="font-size:12px;color:#7a8aa0"><span class="exp-cell-label">备注</span>${c.notes || '—'}</td>
           </tr>
@@ -3407,7 +4319,7 @@ function buildStudentExport(student, startDate, endDate, includeCalendar, includ
     recurring.forEach(c => {
       getSkipEntries(c).forEach(e => {
         if (e.date >= startDate && e.date <= endDate) {
-          skips.push({ date: e.date, subject: c.subject, time: c.startTime, reason: e.reason });
+          skips.push({ date: e.date, subject: scheduleSubject(c), time: c.startTime, reason: e.reason });
         }
       });
     });
@@ -3474,8 +4386,8 @@ function buildExportMonth(y, m, startDate, endDate, classes, isFirst) {
 
     if (!out) {
       dayClasses.forEach(c => {
-        const sc = getSubjectColor(c.subject);
-        html += `<div class="exp-class clickable" style="background:${sc.bg};color:${sc.text}" onclick="showExportActions('${c.id}','${ds}')" title="点击编辑 / 请假 / 删除"><span class="exp-class-time">${c.startTime}</span>${c.subject}</div>`;
+        const sc = studentPalette(c.studentId);
+        html += `<div class="exp-class clickable" style="background:${sc.bg};color:${sc.text}" onclick="showExportActions('${c.id}','${ds}')" title="点击编辑 / 请假 / 删除"><span class="exp-class-time">${c.startTime}</span>${courseText(scheduleSubject(c))}</div>`;
       });
       if (skipEntry) html += `<div class="exp-skip-tag clickable" onclick="showExportActions('${skippedCls.id}','${ds}')" title="点击修改">${skipEntry.reason} ✕</div>`;
     }
@@ -3510,8 +4422,8 @@ function showExportActions(classId, dateStr) {
 
   let html = `
     <div class="expa-box">
-      <div class="expa-title">${courseText(cls.subject)} · ${cls.startTime}-${endTime}</div>
-      <div class="expa-sub">${student ? courseText(student.name) + ' · ' : ''}${when}</div>
+      <div class="expa-title">${courseText(scheduleSubject(cls))} · ${cls.startTime}-${endTime}</div>
+      <div class="expa-sub">${student ? courseText(student.name) + ' · ' : ''}${when}${cls.mode === 'homework' ? ' · ' + studyBillingLabel(cls) : ''}</div>
       ${history.length ? `<div class="move-history">${history.map(renderMoveRecord).join('')}</div>` : ''}
   `;
 
@@ -3579,7 +4491,7 @@ function openRescheduleModal(classId, dateStr = '') {
   closeExportAction();
   document.getElementById('modalContent').innerHTML = `
     <h3>调课</h3>
-    <p class="schedule-meta">${courseText(getStudentName(cls.studentId))} · ${courseText(cls.subject)} · ${cls.startTime}–${getEndTime(cls.startTime, cls.duration)}${cls.type === 'once' ? '' : ` · ${DAY_NAMES[cls.dayOfWeek]}固定课`}</p>
+    <p class="schedule-meta">${courseText(getStudentName(cls.studentId))} · ${courseText(scheduleSubject(cls))} · ${cls.startTime}–${getEndTime(cls.startTime, cls.duration)}${cls.type === 'once' ? '' : ` · ${DAY_NAMES[cls.dayOfWeek]}固定课`}</p>
     <form onsubmit="saveReschedule(event, '${cls.id}')">
       <div class="form-group"><label for="rescheduleFrom">原上课日期</label>
         <input id="rescheduleFrom" name="fromDate" type="date" required value="${source}" ${selectedSource ? 'readonly' : ''}></div>
@@ -3608,7 +4520,7 @@ function saveReschedule(event, classId) {
   }
   if (findRescheduledOccurrence(cls, from.date)) { showAlert('该课次已调课，请在调后的课程上操作'); return; }
   if (from.date === to.date && from.startTime === to.startTime) { showAlert('请选择新的日期或时间'); return; }
-  if (from.date !== to.date && (state.packages || []).some(pkg => pkg.studentId === cls.studentId &&
+  if (!isMonthlyStudy(cls) && from.date !== to.date && (state.packages || []).some(pkg => pkg.studentId === cls.studentId &&
     getPkgConsumptions(pkg).some(record => record.date === from.date && !record.classId && record.source !== 'manual'))) {
     showAlert('原日期有旧版按日期登记的消课。请先在消课记录中核对，将该笔记录对应到具体课次，再保存调课。');
     return;
@@ -3628,7 +4540,7 @@ function saveReschedule(event, classId) {
   }
   (state.reschedules ||= []).push({
     classId: target.id, sourceClassId: cls.id, studentName: getStudentName(cls.studentId),
-    subject: cls.subject, from, to, reason: reason.value.trim()
+    subject: scheduleSubject(cls), from, to, reason: reason.value.trim()
   });
   saveState();
   closeModal();
@@ -3665,7 +4577,7 @@ function deleteExportClass(classId) {
   const cls = state.classes.find(c => c.id === classId);
   if (!cls) return;
   closeExportAction();
-  showConfirm(`确定要删除这门课吗？\n\n${getStudentName(cls.studentId)} · ${cls.subject}\n\n删除后不可恢复。`, () => {
+  showConfirm(`确定要删除这门课吗？\n\n${courseText(getStudentName(cls.studentId))} · ${courseText(scheduleSubject(cls))}\n\n删除后不可恢复。`, () => {
     state.classes = state.classes.filter(c => c.id !== classId);
     saveState();
     render();
@@ -3743,383 +4655,251 @@ async function exportAsImage() {
 }
 
 // ========== Income View ==========
-function countClassOccurrences(c, fromDate, toDate) {
-  // 单次课：指定日期落在范围内则计 1 次
-  if (c.type === 'once') {
-    if (!c.date) return 0;
-    const fs = `${fromDate.getFullYear()}-${String(fromDate.getMonth()+1).padStart(2,'0')}-${String(fromDate.getDate()).padStart(2,'0')}`;
-    const ts = `${toDate.getFullYear()}-${String(toDate.getMonth()+1).padStart(2,'0')}-${String(toDate.getDate()).padStart(2,'0')}`;
-    return (c.date >= fs && c.date <= ts) ? 1 : 0;
+// 按自然月展示，跨月晚自习按完整缴费周期分摊。所有金额先化为分。
+let incomeMonth = '';
+let incomeStudent = '';
+function billingDay(plan) {
+  const day = Number(plan?.billingDay);
+  return Number.isInteger(day) && day >= 1 && day <= 31 ? day : 1;
+}
+
+function billingDayField(id, plan) {
+  return `<div class="bill-day">
+    <label for="${id}">每月缴费日</label>
+    <select id="${id}">${Array.from({ length: 31 }, (_, i) => `<option value="${i+1}" ${billingDay(plan) === i+1 ? 'selected' : ''}>每月 ${i+1} 日</option>`).join('')}</select>
+    <div class="class-form-hint">从当天计费，到下次缴费前一天。遇到短月按月末算。</div>
+  </div>`;
+}
+
+function studyCycle(date, plan) {
+  const [year, month] = date.split('-').map(Number);
+  const day = billingDay(plan);
+  function boundary(offset) {
+    const last = new Date(year, month + offset, 0);
+    last.setDate(Math.min(day, last.getDate()));
+    return scheduleDateKey(last);
   }
-  // Count how many times class c (recurring on dayOfWeek) occurs between fromDate and toDate
-  // within the class's own date range
-  const start = c.startDate ? new Date(c.startDate) : null;
-  const end = c.endDate ? new Date(c.endDate) : null;
-  const rangeStart = new Date(Math.max(fromDate.getTime(), start ? start.getTime() : -Infinity));
-  const rangeEnd = new Date(Math.min(toDate.getTime(), end ? end.getTime() : Infinity));
-  if (rangeStart > rangeEnd) return 0;
-  let count = 0;
-  const d = new Date(rangeStart);
-  d.setHours(0, 0, 0, 0);
-  while (d <= rangeEnd) {
-    let dow = d.getDay();
-    if (dow === 0) dow = 7;
-    if (dow === c.dayOfWeek) count++;
-    d.setDate(d.getDate() + 1);
-  }
-  // 扣除被冲掉（请假/节假日）的日期
-  const skipEntries = getSkipEntries(c);
-  if (skipEntries.length > 0) {
-    const fmt = (dt) => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
-    const fs = fmt(rangeStart);
-    const ts = fmt(rangeEnd);
-    skipEntries.forEach(e => {
-      if (e.date >= fs && e.date <= ts && getDowFromDateStr(e.date) === c.dayOfWeek) count--;
-    });
-  }
-  return count;
+  const offset = date < boundary(0) ? -1 : 0;
+  return { start: boundary(offset), end: shiftPackageDate(boundary(offset + 1), -1) };
+}
+
+function toCents(value) {
+  const cents = Math.round((Number(value) + Number.EPSILON) * 100);
+  return Number.isSafeInteger(cents) && cents >= 0 ? cents : 0;
+}
+function money(cents) {
+  return '¥' + (cents / 100).toLocaleString('zh-CN', {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2});
+}
+
+function incomeReport(month = getTodayStr().slice(0, 7), today = getTodayStr()) {
+  const [year, number] = month.split('-').map(Number);
+  const start = month + '-01';
+  const end = scheduleDateKey(new Date(year, number, 0));
+  const byStudent = new Map(state.students.map(s => [s.id, []]));
+  for (const cls of state.classes) byStudent.get(cls.studentId)?.push(cls);
+  const days = Array.from({length: 7}, (_, i) => ({weekday: i + 1, count: 0, amount: 0}));
+  const totals = { amount: 0, elapsed: 0, today: 0, tutoring: 0, credits: 0, monthly: 0, count: 0, done: 0, todayCount: 0, paidTutoring: 0, paidStudy: 0, recorded: 0 };
+  const students = state.students.map(student => {
+    const plan = student.eveningCare;
+    const courses = byStudent.get(student.id);
+    const rate = toCents(getStudentRate(student));
+    const cycles = new Map();
+    const monthly = courses.filter(isMonthlyStudy);
+    if (monthly.length) {
+      // 左右两边都展开到周期边界，避免跨月课次漏算或重复计费。
+      const first = studyCycle(start, plan).start;
+      const last = studyCycle(end, plan).end;
+      for (const event of listScheduledOccurrences(monthly, first, last)) {
+        const period = studyCycle(event.date, plan);
+        if (!cycles.has(period.start)) cycles.set(period.start, { ...period, fee: toCents(getEveningCareMonthlyFee(plan)), count: 0, amounts: new Map() });
+        const cycle = cycles.get(period.start);
+        cycle.amounts.set(packageOccurrenceKey(event.cls.id, event.date), cycle.count++);
+      }
+    }
+    const receipt = student.monthlyReceipts?.[month] || {};
+    const paid = key => Number.isSafeInteger(receipt[key]) && receipt[key] >= 0 ? receipt[key] : null;
+    const row = { student, rate, lessons: [], cycles: [...cycles.values()], tutoring: 0, credits: 0, monthly: 0, amount: 0, elapsed: 0, done: 0, minutes: 0,
+      paidTutoring: paid('tutoring'), paidStudy: paid('study'), note: typeof receipt.note === 'string' ? receipt.note : '' };
+    row.recorded = row.paidTutoring !== null || row.paidStudy !== null;
+    row.bought = (state.packages || []).filter(p => p.studentId === student.id && p.purchaseDate?.slice(0,7) === month)
+      .reduce((sum, p) => sum + toCents(getPackagePrice(p)), 0);
+    row.billed = row.cycles.filter(c => c.start >= start && c.start <= end).reduce((sum, c) => sum + c.fee, 0);
+    for (const {cls, date, units} of listScheduledOccurrences(courses, start, end)) {
+      const kind = isMonthlyStudy(cls) ? 'monthly' : isTutoringClass(cls) ? 'tutoring' : 'credits';
+      let cents = kind === 'credits' ? Math.round(rate * units) : rate;
+      let cycle;
+      if (kind === 'monthly') {
+        cycle = cycles.get(studyCycle(date, plan).start);
+        const index = cycle.amounts.get(packageOccurrenceKey(cls.id, date));
+        // 除不尽的尾分按日期顺序补入前几次，整期合计精确等于月费。
+        cents = Math.floor(cycle.fee / cycle.count) + Number(index < cycle.fee % cycle.count);
+      }
+      const lesson = { cls, date, kind, cents, units, cycle, elapsed: date <= today };
+      row.lessons.push(lesson);
+      row[kind] += cents;
+      row.amount += cents;
+      row.minutes += cls.duration;
+      if (lesson.elapsed) { row.elapsed += cents; row.done++; }
+      if (date === today) { totals.today += cents; totals.todayCount++; }
+      const day = days[getDowFromDateStr(date) - 1];
+      day.count++;
+      day.amount += cents;
+    }
+    for (const key of ['amount','elapsed','done','tutoring','credits','monthly','paidTutoring','paidStudy']) totals[key] += row[key] ?? 0;
+    totals.count += row.lessons.length;
+    totals.recorded += Number(row.recorded);
+    return row;
+  });
+  const work = until => until < start ? 0 : getActualWorkMinutes(new Date(start + 'T00:00:00'), new Date(until + 'T00:00:00'));
+  return { start, end, month, today, students, totals, days, minutes: work(end), elapsedMinutes: work(today < end ? today : end) };
+}
+
+function changeIncomeMonth(delta) {
+  const [y, m] = (incomeMonth || getTodayStr().slice(0,7)).split('-').map(Number);
+  incomeMonth = delta ? scheduleDateKey(new Date(y, m-1+delta, 1)).slice(0,7) : '';
+  render();
+}
+
+function editReceipt(id) {
+  const report = incomeReport(incomeMonth || getTodayStr().slice(0, 7));
+  const row = report.students.find(r => r.student.id === id);
+  if (!row) return;
+  const modal = document.getElementById('modalContent');
+  const field = (key, label, amount) => `<div class="form-group"><label for="payment-${key}">${label}（元）</label>
+    <input type="number" step="0.01" min="0" max="999999999" inputmode="decimal" id="payment-${key}" name="${key}" value="${amount == null ? '' : amount / 100}" placeholder="未登记"></div>`;
+  modal.innerHTML = `<h3>登记实收 · ${courseText(row.student.name)}</h3>
+    <p class="ledger-note">${report.month} 实际收到的月度合计，含预收款。留空表示未登记，填 0 表示已核对未收款。</p>
+    <form id="receiptForm">
+      ${field('tutoring','上课实收',row.paidTutoring)}
+      ${field('study','晚自习实收',row.paidStudy)}
+      <p class="ledger-note">本月登记的课包应付 ${money(row.bought)}，本月起算的晚自习月费 ${money(row.billed)}。请按到账情况填写。</p>
+      <div class="form-group"><label for="payment-note">备注</label><input id="payment-note" name="note" maxlength="240" placeholder="例如转账日期或分次付款情况" value="${courseText(row.note)}"></div>
+      <div class="modal-actions"><button class="btn btn-outline" type="button" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" type="submit">保存实收</button></div>
+    </form>`;
+  document.getElementById('receiptForm').onsubmit = event => {
+    event.preventDefault();
+    const fields = event.currentTarget.elements;
+    const record = { note: fields.note.value.trim() };
+    for (const key of ['tutoring','study']) if (fields[key].value !== '') record[key] = toCents(fields[key].value);
+    const student = row.student;
+    const save = () => {
+      const receipts = { ...student.monthlyReceipts };
+      if (record.tutoring != null || record.study != null || record.note) receipts[report.month] = record;
+      else delete receipts[report.month];
+      student.monthlyReceipts = receipts;
+      saveState();
+      closeModal();
+      render();
+      showToast('实收记录已更新');
+    };
+    if (row.recorded && (row.paidTutoring !== null && record.tutoring == null || row.paidStudy !== null && record.study == null)) {
+      showConfirm('有一项已登记的实收被清空。确认更新本月记录吗？', save);
+    } else save();
+  };
+  document.getElementById('modalOverlay').classList.add('show');
+  modal.scrollTop = 0;
+}
+
+function renderIncomeStudent(row, colors = studentColorMap()) {
+  const {student, lessons} = row;
+  const paid = amount => amount == null ? '未登记' : money(amount);
+  const study = lessons.filter(item => item.kind !== 'tutoring');
+  const regular = lessons.filter(item => item.kind === 'tutoring');
+  const credit = study.filter(item => item.kind === 'credits');
+  const color = colors.get(student.id) || STUDENT_PALETTES[0];
+  const column = (name, items, amount, cash) => `<div class="ledger-col">
+    <span>${name} · ${items.filter(x => x.elapsed).length}/${items.length} 次</span>
+    <b>${money(amount)}</b><small>实收 ${paid(cash)}</small></div>`;
+  const missing = !student.eveningCare && row.cycles.length > 0;
+  return `<article class="student-ledger" data-ledger-student="${courseText(student.id)}">
+    <div class="ledger-line">
+      <div class="ledger-person"><i style="background:${color.border}"></i><strong>${courseText(student.name)}</strong><span>${courseText(student.grade)} · ${lessons.length ? `已排 ${lessons.length} 次` : '暂无排课'}</span></div>
+      <button class="btn btn-outline btn-sm" data-id="${courseText(student.id)}" onclick="editReceipt(this.dataset.id)">${row.recorded ? '编辑实收' : '登记实收'}</button>
+    </div>
+    <div class="ledger-columns">
+      ${column('上课',regular,row.tutoring,row.paidTutoring)}
+      ${column('晚自习',study,row.monthly + row.credits,row.paidStudy)}
+      <div class="ledger-col ledger-total"><span>全月合计</span><b>${money(row.amount)}</b><small>实收 ${row.recorded ? money((row.paidTutoring || 0) + (row.paidStudy || 0)) : '未登记'}</small></div>
+    </div>
+    ${missing ? '<p class="ledger-note ledger-alert">月费方案未设置，相关晚自习金额暂未计入。请在学生档案核对。</p>' : ''}
+    ${row.note ? `<p class="ledger-note">收款备注 · ${courseText(row.note)}</p>` : ''}
+    <details class="ledger-details">
+      <summary>${lessons.length ? `截至今日 ${money(row.elapsed)} · ${row.done} 次` : '费用明细'}<span>查看明细</span></summary>
+      <div class="ledger-detail-body">
+        <p>上课 ${regular.length} 次 × ${money(row.rate)}　${money(row.tutoring)}</p>
+        ${credit.length ? `<p>晚自习扣课时 ${credit.length} 次 · 共 ${formatUnits(credit.reduce((n, e) => n + e.units, 0))} 课时　${money(row.credits)}</p>` : ''}
+        ${row.cycles.map(cycle => `<p>晚自习 · ${cycle.start} 至 ${cycle.end}<br>${student.eveningCare ? `${money(cycle.fee)} ÷ ${cycle.count} 次 ≈ ${money(Math.round(cycle.fee / cycle.count))}/次` : '月费待设置'} · 当月分摊 ${money(study.filter(x => x.cycle === cycle).reduce((s,x) => s + x.cents, 0))}</p>`).join('')}
+        ${row.bought ? `<p>本月购课包应付 ${money(row.bought)} · 预收款不重复计入排课收入</p>` : ''}
+        <p>全月时长 ${formatDuration(row.minutes)}${row.minutes ? ' · 平均每小时 ' + money(Math.round(row.amount * 60 / row.minutes)) : ''}</p>
+        ${lessons.map(({cls,date,cents,kind,elapsed,units}) => `<div class="ledger-event">
+          <time>${date.slice(5)} ${cls.startTime}</time>
+          <div>${courseText(scheduleSubject(cls))}<small>${kind === 'monthly' ? '月费分摊' : kind === 'credits' ? '扣 ' + formatUnits(units) + ' 课时' : '按次'} · ${formatDuration(cls.duration)}${elapsed ? '' : ' · 待上'}</small></div>
+          <b>${kind === 'monthly' && missing ? '待核对' : money(cents)}</b></div>`).join('')}
+      </div>
+    </details>
+  </article>`;
 }
 
 function renderIncome() {
-  const now = new Date();
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  // Today's income (日薪)
-  const todayDow = getTodayDayOfWeek();
-  const todayClasses = state.classes.filter(c => c.dayOfWeek === todayDow && isClassActiveToday(c));
-  let todayIncome = 0;
-  todayClasses.forEach(c => {
-    const student = getStudent(c.studentId);
-    const rate = getStudentRate(student);
-    todayIncome += rate;
-  });
-
-  // This month's date range
-  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-  const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-  monthEnd.setHours(23, 59, 59, 999);
-
-  // Monthly income (月薪) = all class occurrences this month
-  // Actual income (实薪) = class occurrences from month start to today
-  let monthlyIncome = 0;
-  let actualIncome = 0;
-
-  // Helper: get class status
-  function getClassStatus(c) {
-    if (!c.startDate && !c.endDate) return 'active';
-    const todayStr = getTodayStr();
-    if (c.startDate && todayStr < c.startDate) return 'future';
-    if (c.endDate && todayStr > c.endDate) return 'expired';
-    return 'active';
-  }
-
-  // Per-student breakdown — include ALL students, even those without active classes
-  const studentBreakdown = [];
-  state.students.forEach(s => {
-    const allClasses = state.classes.filter(c => c.studentId === s.id);
-    const activeClasses = allClasses.filter(c => isClassActiveToday(c));
-    const rate = getStudentRate(s);
-    let monthCount = 0;
-    let actualCount = 0;
-    let monthHours = 0;
-    let actualHours = 0;
-    // Use ALL classes for income calculation (not just active ones)
-    // countClassOccurrences respects each class's own date range
-    allClasses.forEach(c => {
-      const mc = countClassOccurrences(c, monthStart, monthEnd);
-      const ac = countClassOccurrences(c, monthStart, today);
-      const hoursPerClass = c.duration / 60;
-      monthCount += mc;
-      actualCount += ac;
-      monthHours += mc * hoursPerClass;
-      actualHours += ac * hoursPerClass;
-    });
-    // Class fee is per-class (per session), NOT per-hour
-    const monthEarn = monthCount * rate;
-    const actualEarn = actualCount * rate;
-    // Derived hourly rate = total income / total hours
-    const derivedHourly = monthHours > 0 ? monthEarn / monthHours : 0;
-    monthlyIncome += monthEarn;
-    actualIncome += actualEarn;
-
-    // Determine status
-    let status = 'active';
-    let statusText = '';
-    if (allClasses.length === 0) {
-      status = 'no-class';
-      statusText = '暂无课程';
-    } else if (activeClasses.length === 0) {
-      // Has classes but none active
-      const hasFuture = allClasses.some(c => getClassStatus(c) === 'future');
-      const hasExpired = allClasses.some(c => getClassStatus(c) === 'expired');
-      if (hasFuture && !hasExpired) { status = 'future'; statusText = '课程未开始'; }
-      else if (hasExpired && !hasFuture) { status = 'expired'; statusText = '课程已结束'; }
-      else { status = 'inactive'; statusText = '课程不在有效期'; }
-    }
-
-    studentBreakdown.push({
-      student: s,
-      rate,
-      monthCount,
-      actualCount,
-      monthHours,
-      actualHours,
-      monthEarn,
-      actualEarn,
-      derivedHourly,
-      status,
-      statusText,
-      classCount: allClasses.length
-    });
-  });
-
-  // Per-day breakdown (this month) — include ALL classes
-  const dailyIncome = {};
-  state.classes.forEach(c => {
-    const student = getStudent(c.studentId);
-    const rate = getStudentRate(student);
-    const perClassEarn = rate;
-    const dowName = DAY_NAMES[c.dayOfWeek];
-    if (!dailyIncome[dowName]) {
-      dailyIncome[dowName] = { dow: c.dayOfWeek, count: 0, income: 0 };
-    }
-    const mc = countClassOccurrences(c, monthStart, monthEnd);
-    dailyIncome[dowName].count += mc;
-    dailyIncome[dowName].income += mc * perClassEarn;
-  });
-  const dailyList = Object.values(dailyIncome).sort((a, b) => a.dow - b.dow);
-
-  // Per-class detail — include ALL classes with status
-  const classDetails = [];
-  state.classes.forEach(c => {
-    const student = getStudent(c.studentId);
-    const rate = getStudentRate(student);
-    const perClassEarn = rate;
-    const mc = countClassOccurrences(c, monthStart, monthEnd);
-    const ac = countClassOccurrences(c, monthStart, today);
-    classDetails.push({
-      student,
-      rate,
-      classInfo: c,
-      perClassEarn,
-      monthCount: mc,
-      actualCount: ac,
-      monthEarn: mc * perClassEarn,
-      actualEarn: ac * perClassEarn,
-      status: getClassStatus(c)
-    });
-  });
-  classDetails.sort((a, b) => a.classInfo.dayOfWeek - b.classInfo.dayOfWeek || a.classInfo.startTime.localeCompare(b.classInfo.startTime));
-
-  const monthName = `${now.getFullYear()}年${now.getMonth() + 1}月`;
-  const todayDateStr = `${now.getMonth() + 1}月${now.getDate()}日`;
-
-  // Average daily income
-  const elapsedDays = now.getDate();
-  const avgDaily = elapsedDays > 0 ? actualIncome / elapsedDays : 0;
-
-  // Derived hourly rate (时薪) = total income / total hours
-  const totalMonthHours = studentBreakdown.reduce((sum, s) => sum + s.monthHours, 0);
-  const totalActualHours = studentBreakdown.reduce((sum, s) => sum + s.actualHours, 0);
-  // 实际占用时长按「时段去重」统计：1v2/1v3 同堂或作业多人同时，不会被重复计时
-  const actualWorkHours = getActualWorkMinutes(monthStart, today) / 60;
-  const monthWorkHours = getActualWorkMinutes(monthStart, monthEnd) / 60;
-  const avgHourly = actualWorkHours > 0 ? actualIncome / actualWorkHours : (monthWorkHours > 0 ? monthlyIncome / monthWorkHours : 0);
-
-  // Count statuses — "有课" means has any classes at all
-  const studentsWithClasses = studentBreakdown.filter(s => s.classCount > 0).length;
-  const futureStudents = studentBreakdown.filter(s => s.status === 'future').length;
-  const expiredStudents = studentBreakdown.filter(s => s.status === 'expired' || s.status === 'inactive').length;
-
-  let html = `
-    <div style="padding:10px 16px;background:var(--bg);border-radius:8px;font-size:13px;color:var(--text-secondary);margin-bottom:16px">
-      📅 统计基准：${todayDateStr} · 预计收入包含所有已排课学生（含未开始课程），实薪仅统计已完成课次
-    </div>
-    <div class="card income-hero">
-      <div class="income-hero-month">${monthName} 收入概览</div>
-      <div class="income-hero-row">
-        <div class="income-hero-item">
-          <div class="income-hero-label">今日收入（日薪）</div>
-          <div class="income-hero-value" style="color:var(--primary)">¥${todayIncome.toFixed(0)}</div>
-          <div class="income-hero-sub">${todayDateStr} · ${todayClasses.length} 节课</div>
-        </div>
-        <div class="income-hero-item">
-          <div class="income-hero-label">本月预计（月薪）</div>
-          <div class="income-hero-value" style="color:var(--success)">¥${monthlyIncome.toFixed(0)}</div>
-          <div class="income-hero-sub">全月课程总收入</div>
-        </div>
-        <div class="income-hero-item">
-          <div class="income-hero-label">已得收入（实薪）</div>
-          <div class="income-hero-value" style="color:#E65100">¥${actualIncome.toFixed(0)}</div>
-          <div class="income-hero-sub">截至 ${todayDateStr} 已完成</div>
-        </div>
-      </div>
-    </div>
-
+  const report = incomeReport(incomeMonth || getTodayStr().slice(0, 7));
+  const {totals: t, month, students, days, today, start, end} = report;
+  const colors = studentColorMap();
+  const active = students.filter(r => r.lessons.length).length;
+  const inMonth = today >= start && today <= end;
+  const spent = today < start ? 0 : Number((inMonth ? today : end).slice(-2));
+  const rate = report.elapsedMinutes ? Math.round(t.elapsed * 60 / report.elapsedMinutes) : 0;
+  if (!getStudent(incomeStudent)) incomeStudent = '';
+  const visible = students.filter(r => !incomeStudent || incomeStudent === r.student.id)
+    .sort((a,b) => b.amount - a.amount || Number(b.recorded) - Number(a.recorded));
+  const stat = (name, value, caption) => `<div class="ledger-stat"><span>${name}</span><b>${value}</b><small>${caption}</small></div>`;
+  const paid = t.paidStudy + t.paidTutoring;
+  return `<section class="income-report">
     <div class="card">
-      <div class="card-title">📊 收入分析</div>
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-value">¥${avgHourly.toFixed(0)}</div>
-          <div class="stat-label">平均时薪（元/小时）</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">¥${avgDaily.toFixed(0)}</div>
-          <div class="stat-label">本月日均收入</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">¥${(monthlyIncome - actualIncome).toFixed(0)}</div>
-          <div class="stat-label">本月剩余预计</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">${studentsWithClasses}<span style="font-size:14px;color:var(--text-light)">/${studentBreakdown.length}</span></div>
-          <div class="stat-label">有课学生数</div>
-        </div>
+      <div class="ledger-line">
+        <h2 class="card-title">收入概览</h2>
+        <div class="cal-toolbar ledger-nav"><div class="cal-nav">
+        <button class="cal-nav-btn" aria-label="上月收入" onclick="changeIncomeMonth(-1)">‹</button>
+        <strong>${month.slice(0,4)} 年 ${Number(month.slice(-2))} 月</strong>
+        <button class="cal-nav-btn" aria-label="下月收入" onclick="changeIncomeMonth(1)">›</button>
+        <button class="btn btn-outline btn-sm" onclick="changeIncomeMonth(0)">本月</button></div></div>
       </div>
-      ${futureStudents > 0 ? `<div style="margin-top:12px;padding:10px 16px;background:#E3F2FD;border-radius:8px;font-size:13px;color:#1565C0">ℹ️ 有 ${futureStudents} 名学生的课程尚未开始，预计收入已包含其本月排课。</div>` : ''}
-      ${expiredStudents > 0 ? `<div style="margin-top:8px;padding:10px 16px;background:#FFF3E0;border-radius:8px;font-size:13px;color:#E65100">⚠️ 有 ${expiredStudents} 名学生的课程已结束，本月无排课收入。</div>` : ''}
+      <div class="ledger-kpis">
+        ${stat('全月预计收入',money(t.amount),`${active} 名学生 · ${t.count} 次`)}
+        ${stat('截至今日预计',money(t.elapsed),`已排至今 ${t.done} 次`)}
+        ${inMonth ? stat('今日预计',money(t.today),`今天 ${t.todayCount} 次`) : stat('剩余预计',money(t.amount-t.elapsed),`待上 ${t.count-t.done} 次`)}
+        ${stat('当月登记实收',t.recorded ? money(paid) : '未登记',`${t.recorded} 名学生已登记`)}
+      </div>
+      <div class="ledger-bar" aria-hidden="true">${[t.tutoring,t.credits,t.monthly].map(n => `<i style="width:${100*n/(t.amount || 1)}%"></i>`).join('')}</div>
+      <div class="ledger-legend">
+        <span>上课 <b>${money(t.tutoring)}</b></span>
+        <span>晚自习扣课时 <b>${money(t.credits)}</b></span>
+        <span>晚自习月付 <b>${money(t.monthly)}</b></span>
+      </div>
+      ${t.recorded ? `<p class="ledger-note">登记实收合计　上课 ${money(t.paidTutoring)}　晚自习 ${money(t.paidStudy)}</p>` : ''}
     </div>
-
     <div class="card">
-      <div class="card-title">👨‍🎓 学生收入明细</div>
-  `;
-
-  if (studentBreakdown.length === 0) {
-    html += `<div class="empty-state"><div class="text">暂无学生数据</div></div>`;
-  } else {
-    html += `
-      <table class="income-table">
-        <thead>
-          <tr>
-            <th>学生</th>
-            <th>年级</th>
-            <th>课时费</th>
-            <th>时薪</th>
-            <th>本月课次</th>
-            <th>本月时长</th>
-            <th>本月预计</th>
-            <th>已完成</th>
-          </tr>
-        </thead>
-        <tbody>
-    `;
-    studentBreakdown.forEach(item => {
-      const statusBadge = item.status === 'active'
-        ? ''
-        : item.status === 'future'
-          ? `<span style="font-size:11px;font-weight:500;color:#1565C0;background:#E3F2FD;padding:2px 8px;border-radius:10px;margin-left:4px">${item.statusText}</span>`
-          : item.status === 'no-class'
-            ? `<span style="font-size:11px;font-weight:500;color:var(--text-light);background:var(--bg);padding:2px 8px;border-radius:10px;margin-left:4px">${item.statusText}</span>`
-            : `<span style="font-size:11px;font-weight:500;color:#E65100;background:#FFF3E0;padding:2px 8px;border-radius:10px;margin-left:4px">${item.statusText}</span>`;
-      const dimStyle = (item.status === 'expired' || item.status === 'inactive' || item.status === 'no-class') ? ' style="opacity:0.6"' : '';
-      html += `
-        <tr${dimStyle}>
-          <td class="income-student-name">${item.student.name}${statusBadge}</td>
-          <td>${item.student.grade || '—'}</td>
-          <td><span style="color:#E65100;font-weight:600">¥${item.rate}/节</span></td>
-          <td>${item.derivedHourly > 0 ? `<span style="color:var(--primary);font-weight:600">¥${item.derivedHourly.toFixed(0)}/h</span>` : '—'}</td>
-          <td>${item.monthCount} 节</td>
-          <td>${item.monthHours.toFixed(1)} h</td>
-          <td style="font-weight:600;color:var(--success)">¥${item.monthEarn.toFixed(0)}</td>
-          <td style="font-weight:600;color:#E65100">¥${item.actualEarn.toFixed(0)}</td>
-        </tr>
-      `;
-    });
-    html += `
-        <tr style="border-top:2px solid var(--border);font-weight:700">
-          <td colspan="6" style="text-align:right">合计</td>
-          <td style="color:var(--success)">¥${monthlyIncome.toFixed(0)}</td>
-          <td style="color:#E65100">¥${actualIncome.toFixed(0)}</td>
-        </tr>
-      </tbody>
-    </table>`;
-  }
-
-  html += `</div>`;
-
-  // Per-day breakdown
-  if (dailyList.length > 0) {
-    html += `
-      <div class="card">
-        <div class="card-title">📅 按星期分布</div>
-        <div class="daily-income-grid">
-    `;
-    dailyList.forEach(d => {
-      const isToday = d.dow === todayDow;
-      html += `
-        <div class="daily-income-card ${isToday ? 'is-today' : ''}">
-          <div class="di-name">${DAY_NAMES[d.dow]}</div>
-          <div class="di-count">${d.count} 节课</div>
-          <div class="di-amount">¥${d.income.toFixed(0)}</div>
-        </div>
-      `;
-    });
-    html += `</div></div>`;
-  }
-
-  // Per-class detail
-  if (classDetails.length > 0) {
-    html += `
-      <div class="card">
-        <div class="card-title">📋 课程收入明细</div>
-        <table class="income-table">
-          <thead>
-            <tr>
-              <th>学生</th>
-              <th>时间</th>
-              <th>科目</th>
-              <th>时长</th>
-              <th>单次课时费</th>
-              <th>本月课次</th>
-              <th>本月预计</th>
-              <th>已完成</th>
-            </tr>
-          </thead>
-          <tbody>
-    `;
-    classDetails.forEach(item => {
-      const sc = getSubjectColor(item.classInfo.subject);
-      const endTime = getEndTime(item.classInfo.startTime, item.classInfo.duration);
-      const statusBadge = item.status === 'active' ? '' :
-        item.status === 'future' ? `<span style="font-size:11px;color:#1565C0;background:#E3F2FD;padding:2px 6px;border-radius:8px;margin-left:4px">未开始</span>` :
-        item.status === 'expired' ? `<span style="font-size:11px;color:#999;background:var(--bg);padding:2px 6px;border-radius:8px;margin-left:4px">已结束</span>` : '';
-      html += `
-        <tr${item.status !== 'active' ? ' style="opacity:0.6"' : ''}>
-          <td>${item.student ? item.student.name : '—'}${statusBadge}</td>
-          <td>${item.classInfo.type === 'once' ? `单次 ${item.classInfo.date || ''}` : DAY_NAMES[item.classInfo.dayOfWeek]} ${item.classInfo.startTime}-${endTime}</td>
-          <td><span class="subject-badge" style="background:${sc.bg};color:${sc.text}">${item.classInfo.subject}</span></td>
-          <td>${formatDuration(item.classInfo.duration)}</td>
-          <td>¥${item.perClassEarn.toFixed(0)}</td>
-          <td>${item.monthCount}</td>
-          <td style="color:var(--success);font-weight:600">¥${item.monthEarn.toFixed(0)}</td>
-          <td style="color:#E65100;font-weight:600">¥${item.actualEarn.toFixed(0)}</td>
-        </tr>
-      `;
-    });
-    html += `</tbody></table></div>`;
-  }
-
-  // Tips
-  html += `
-    <div class="card" style="background:var(--primary-light);border:none">
-      <div style="font-size:13px;color:var(--text-secondary);line-height:1.8">
-        💡 <strong>计算说明：</strong><br>
-        • <strong>课时费</strong>：每节课的费用（元/次），按价格表自动推荐（1v3：初二360/初三400/高一440/高二480/高三520；1v1：720~1000），可在学生信息中单独修改<br>
-        • <strong>课包</strong>：家长购买的课时（买十送一），在「📦 课包消课」登记和消课，<strong>按课时消</strong>（1 节 / 0.5 节），剩余课时自动推算能排到什么时候<br>
-        • <strong>日薪</strong>：今天所有有效课程的课时费总和<br>
-        • <strong>月薪（预计收入）</strong>：本月所有已排课学生的课程收入（含尚未开始的课程）<br>
-        • <strong>实薪（已得收入）</strong>：从本月1号到今天已完成课程的收入<br>
-        • <strong>时薪</strong>：总收入 ÷ 实际占用时长（同一时段 1v2 / 1v3 同堂或多人写作业只算一次时长，不重复计时）<br>
-        • 单次收入 = 课时费（每节课的固定费用，与时长无关）<br>
-        • 📌 所有已排课的学生均计入预计收入，无论课程是否已开始
+      <div class="ledger-line"><h2 class="card-title">学生收入明细</h2>
+        <select aria-label="筛选收入学生" onchange="incomeStudent=this.value; render()">
+          <option value="">全部学生</option>${students.map(({student:s}) => `<option value="${courseText(s.id)}" ${s.id === incomeStudent ? 'selected' : ''}>${courseText(s.name)}</option>`).join('')}
+        </select>
       </div>
+      <p class="ledger-note">次数为截至今天与全月的有效排课，已扣除请假和取消。实收按到账月登记，空白项不参与合计。</p>
+      ${visible.map(row => renderIncomeStudent(row, colors)).join('') || '<div class="empty-state">暂无学生</div>'}
     </div>
-  `;
-
-  return html;
+    <div class="card">
+      <h2 class="card-title">工时与星期分布</h2>
+      <div class="ledger-kpis">
+      ${stat('全月工时',formatDuration(report.minutes),'重叠时段只计一次')}
+      ${stat('截至今日时薪',money(rate),'按已排至今的工时')}
+      ${stat('截至今日日均',money(spent ? Math.round(t.elapsed / spent) : 0),'按自然日折算')}
+      ${stat('剩余预计',money(t.amount - t.elapsed),`待上 ${t.count-t.done} 次`)}</div>
+      <div class="daily-income-grid">${days.map(d => `<div class="daily-income-card ${inMonth && d.weekday === getTodayDayOfWeek() ? 'is-today' : ''}">
+        <div class="di-name">${DAY_NAMES[d.weekday]}</div><div class="di-count">${d.count} 次</div><div class="di-amount">${money(d.amount)}</div></div>`).join('')}</div>
+      <p class="ledger-note">上课按学生单次价格计算，扣课时晚自习按课时数折算。月付按缴费周期的有效晚自习次数平摊，尾差按日期顺序补分。跨月只计入落在本月的课次。金额按当前方案估算，课表变化时重算。已登记的实收单独保留。</p>
+    </div>
+  </section>`;
 }
-
 // ========== 课包 / 消课 ==========
 // 课包上应用的活动对象列表（兼容旧的 discount90 字段）
 function getPkgActivities(pkg) {
@@ -4179,6 +4959,11 @@ function getPkgConsumptions(pkg) {
 // 已消课时（可能带 0.5）
 function getPackageConsumed(pkg) {
   return getPkgConsumptions(pkg).reduce((sum, x) => sum + (Number(x.units) || 0), 0);
+}
+
+// 全部排课视图也复用日期展开逻辑，课包在展开前筛掉月付和零课时的课程。
+function getStudentPackageClasses(studentId) {
+  return state.classes.filter(cls => cls.studentId === studentId && getClassCreditUnits(cls) > 0);
 }
 
 function shiftPackageDate(date, days) {
@@ -4295,7 +5080,7 @@ function projectPackageEnd(pkg) {
   const result = { type: 'usedUp', date: null, remaining, occurrences: [], scheduledUnits: 0, unplannedUnits: 0 };
   if (remaining <= 0.0001) return result;
   const start = [getTodayStr(), pkg.purchaseDate || ''].sort().pop();
-  const classes = state.classes.filter(cls => cls.studentId === pkg.studentId && getClassCreditUnits(cls) > 0);
+  const classes = getStudentPackageClasses(pkg.studentId);
   const actual = collectPackageProjection(iteratePackageOccurrences(classes, start), remaining, packageCreditCoverage(pkg));
   if (actual.unplannedUnits <= 0.0001) {
     return { ...result, ...actual, type: 'exact', date: actual.occurrences.at(-1).date };
@@ -4341,7 +5126,7 @@ function openPackageSchedule(pkgId) {
   const pkg = state.packages.find(p => p.id === pkgId);
   if (!pkg) return;
   const proj = projectPackageEnd(pkg);
-  const classes = state.classes.filter(cls => cls.studentId === pkg.studentId);
+  const classes = getStudentPackageClasses(pkg.studentId);
   const start = getPackageScheduleStart(pkg, classes);
   const fixed = classes.filter(cls => cls.type === 'once' || cls.endDate);
   const recurring = classes.filter(cls => cls.type !== 'once' && !cls.endDate);
@@ -4382,7 +5167,7 @@ function packageScheduleRow({ cls, date, units, appliedUnits }, status) {
   return `
     <div class="package-schedule-row">
       <div><strong>${formatDate(date)} ${DAY_NAMES[getDowFromDateStr(date)]}</strong><br>
-      <span>${courseText(time)} ${courseText(cls.subject)}</span></div>
+      <span>${courseText(time)} ${courseText(scheduleSubject(cls))}</span></div>
       <span>${status} · ${formatUnits(units)} 节${applied}</span>
     </div>
   `;
@@ -4396,7 +5181,7 @@ function renderPackages() {
         <button class="btn btn-primary btn-sm" onclick="openPackageModal()">➕ 登记课包</button>
       </div>
       <div style="font-size:13px;color:var(--text-secondary)">
-        课包 = 家长购买的课时（买十送一等）。<strong>按课时消课</strong>：完整一节课消 1 节，晚上作业/自习可消 0.5 节；剩余课时按当前排课自动推算能排到什么时候。
+        课包 = 家长购买的课时（买十送一等）。<strong>按课时消课</strong>：晚自习可选择扣课时，默认每次扣 0.5 节。选择单独月付后，课包只按其他扣课课程推算结束日。
       </div>
     </div>
   `;
@@ -4437,6 +5222,7 @@ function renderPackages() {
   `;
 
   // 按学生分组展示
+  const monthlyClassIds = new Set(state.classes.filter(isMonthlyStudy).map(cls => cls.id));
   const studentIds = [...new Set(pkgs.map(p => p.studentId))];
   studentIds.forEach(sid => {
     const student = getStudent(sid);
@@ -4451,6 +5237,8 @@ function renderPackages() {
       const remaining = Math.round((total - consumed) * 100) / 100;
       const pct = total > 0 ? Math.min(100, Math.round(consumed / total * 100)) : 0;
       const proj = projectPackageEnd(pkg);
+      const previousStudyUnits = getPkgConsumptions(pkg).reduce((sum, entry) =>
+        sum + (monthlyClassIds.has(entry.classId) ? entry.units : 0), 0);
       // 已上过但还没登记消课的课时（按每节课的课时数累计）
       const isRecorded = packageCreditCoverage(pkg);
       const unrecorded = getConsumeCandidateDates(pkg).reduce((sum, item) =>
@@ -4495,6 +5283,7 @@ function renderPackages() {
             </div>
           </div>
           <div style="margin-top:8px;font-size:13px;color:var(--text-secondary)">📅 ${packageProjectionText(proj)}</div>
+          ${previousStudyUnits > 0 ? `<p class="package-schedule-summary">历史消课中有 ${formatUnits(previousStudyUnits)} 课时关联目前按月付费的晚自习，可在「消课记录」核对。</p>` : ''}
           ${unrecordedTip}
           ${warning}
         </div>
@@ -4710,6 +5499,7 @@ function openConsumeModal(pkgId) {
         <label>消耗课时</label>
         <select id="consumeExtraUnits">
           <option value="1">1 节</option>
+          <option value="0.25">0.25 节</option>
           <option value="0.5">0.5 节</option>
           <option value="1.5">1.5 节</option>
           <option value="2">2 节</option>
@@ -4729,10 +5519,10 @@ function openConsumeModal(pkgId) {
 }
 
 function getConsumeCandidateDates(pkg) {
-  const classes = state.classes.filter(cls => cls.studentId === pkg.studentId);
+  const classes = getStudentPackageClasses(pkg.studentId);
   const start = getPackageScheduleStart(pkg, classes);
   return listScheduledOccurrences(classes, start, getTodayStr()).map(({ cls, date, units }) => ({
-    classId: cls.id, date, subject: cls.subject, time: cls.startTime, units,
+    classId: cls.id, date, subject: scheduleSubject(cls), time: cls.startTime, units,
     key: packageOccurrenceKey(cls.id, date), original: cls.rescheduledFrom
   }));
 }
@@ -4757,10 +5547,10 @@ function renderConsumeList() {
   const draftCoverage = packageCreditCoverage({ consumptions: consumeSelected });
   let html = '';
   if (candidates.length === 0 && extras.length === 0) {
-    html += `<div style="padding:16px;text-align:center;font-size:13px;color:var(--text-light)">购买日以来还没有排过课，可手动添加消课日期</div>`;
+    html += `<div style="padding:16px;text-align:center;font-size:13px;color:var(--text-light)">购买日以来暂无可扣课时的课程，可手动添加消课日期</div>`;
   }
   const unitOptions = (cur) => {
-    const list = [0.5, 1, 1.5, 2];
+    const list = [0.25, 0.5, 1, 1.5, 2];
     if (!list.includes(Number(cur))) list.push(Number(cur));
     return list.sort((a, b) => a - b)
       .map(u => `<option value="${u}" ${Number(u) === Number(cur) ? 'selected' : ''}>${formatUnits(u)} 节</option>`)
@@ -4786,7 +5576,10 @@ function renderConsumeList() {
     `;
   });
   extras.forEach(item => {
-    const caption = item.classId ? `${item.time || ''} ${item.subject || '课程'} · 原排课已变更`
+    const cls = item.classId && state.classes.find(c => c.id === item.classId);
+    const caption = isMonthlyStudy(cls)
+      ? `${item.time || cls.startTime} ${scheduleSubject(cls)} · 历史消课已保留，现为单独月付。取消勾选并保存可退回课时。`
+      : item.classId ? `${item.time || ''} ${item.subject || '课程'} · 原排课已变更`
       : item.source === 'manual' ? '手动补充' : '按日期登记';
     const key = courseText(item.key);
     html += `
@@ -4795,7 +5588,8 @@ function renderConsumeList() {
           <input type="checkbox" checked data-key="${key}" onchange="toggleConsumeDate(this.dataset.key, this.checked)">
           <span>${formatDate(item.date)} ${DAY_NAMES[getDowFromDateStr(item.date)]}<small>${courseText(caption)}</small></span>
         </label>
-        <select aria-label="消耗课时" data-key="${key}" onchange="setConsumeUnits(this.dataset.key, this.value)">${unitOptions(item.units)}</select>
+        ${isMonthlyStudy(cls) ? `<span>${formatUnits(item.units)} 节</span>` :
+          `<select aria-label="消耗课时" data-key="${key}" onchange="setConsumeUnits(this.dataset.key, this.value)">${unitOptions(item.units)}</select>`}
       </div>
     `;
   });
@@ -4867,7 +5661,7 @@ function deleteConsumeLesson(classId, date) {
   const posted = linked.has(key) || (origin && linked.has(packageOccurrenceKey(origin.classId, origin.date)))
     || relatedRecords.some(item => item.date === date && !item.classId && item.source !== 'manual');
   const confirmText = [
-    `删除 ${formatDate(date)} ${courseText(cls.startTime)} 的${courseText(cls.subject)}课？`,
+    `删除 ${formatDate(date)} ${courseText(cls.startTime)} 的${courseText(scheduleSubject(cls))}？`,
     cls.type === 'once' ? '删除后，该次课程将从课表移除。' : '该次课程将从课表移除，其他日期照常上课。',
     posted ? '已保存的消课记录会保留，可在这里单独核对和修改。' : '该节课尚未保存的消课勾选会取消。'
   ].join('\n\n');
@@ -4917,106 +5711,151 @@ function saveConsumeDates() {
   showToast(remaining > 0 ? `已保存，剩余 ${formatUnits(remaining)} 节课时` : '课包已全部消完');
 }
 
-function renderEdit() {
-  let html = '';
+let editPanel = 'courses';
+let editCourseFilters = {};
 
-  // Students section
-  html += `
-    <div class="card">
-      <div class="section-header">
-        <div class="card-title">👨‍🎓 学生管理</div>
-        <button class="btn btn-primary btn-sm" onclick="openStudentModal()">➕ 添加学生</button>
-      </div>
-  `;
+function switchEditPanel(panel) {
+  editPanel = panel;
+  render();
+  document.getElementById('editPanelTitle').focus({ preventScroll: true });
+}
 
-  if (state.students.length === 0) {
-    html += `<div class="empty-state"><div class="text">还没有添加学生</div></div>`;
-  } else {
-    state.students.forEach(s => {
-      const classCount = state.classes.filter(c => c.studentId === s.id).length;
-      html += `
-        <div class="list-item">
-          <div class="list-item-info">
-            <div class="li-title">${s.name}${s.grade ? `<span style="font-size:12px;font-weight:500;color:var(--text-secondary);background:var(--bg);padding:2px 8px;border-radius:10px;margin-left:8px">${s.grade}</span>` : ''}${getStudentRate(s) ? `<span style="font-size:12px;font-weight:500;color:#E65100;background:#FFF3E0;padding:2px 8px;border-radius:10px;margin-left:4px">¥${getStudentRate(s)}/节</span>` : ''}</div>
-            <div class="li-subtitle">${s.parentName || ''} ${s.phone ? '· ' + s.phone : ''} ${classCount > 0 ? '· ' + classCount + '节课/周' : ''}</div>
-          </div>
-          <div class="list-item-actions">
-            <button class="btn btn-outline btn-sm" onclick="openStudentProfile('${s.id}')">👤 档案</button>
-            <button class="btn btn-outline btn-sm" onclick="openStudentModal('${s.id}')">编辑</button>
-            <button class="btn btn-danger" onclick="deleteStudent('${s.id}')">删除</button>
-          </div>
+function changeEditFilter(select) {
+  if (select) editCourseFilters[select.name] = select.value;
+  else editCourseFilters = {};
+  render();
+  document.querySelector(`#editFilters select[name="${select?.name || 'studentId'}"]`).focus({ preventScroll: true });
+}
+
+function editFilter(name, label, options) {
+  const value = editCourseFilters[name];
+  return `<select name="${name}" aria-label="${label}" class="${value ? 'filter-applied' : ''}" onchange="changeEditFilter(this)">
+    <option value="">全部${label}</option>
+    ${options.map(([id, text]) => `<option value="${courseText(id)}" ${value === id ? 'selected' : ''}>${courseText(text)}</option>`).join('')}
+  </select>`;
+}
+
+function editAction(label, action, id, danger = false) {
+  return `<button class="btn ${danger ? 'btn-danger' : 'btn-outline'} btn-sm" data-id="${courseText(id)}" onclick="${action}(this.dataset.id)">${label}</button>`;
+}
+
+function addEditClass(studentId = editCourseFilters.studentId) {
+  openClassModal(undefined, { studentId });
+}
+
+function renderEditStudents() {
+  const counts = new Map();
+  for (const cls of state.classes) counts.set(cls.studentId, (counts.get(cls.studentId) || 0) + 1);
+  return `<div class="card">
+    <div class="section-header">
+      <h2 class="card-title" id="editPanelTitle" tabindex="-1">学生管理 <span class="edit-count">${state.students.length} 人</span></h2>
+      <button class="btn btn-primary btn-sm" onclick="openStudentModal()">添加学生</button>
+    </div>
+    ${state.students.length ? state.students.map(s => {
+      const rate = getStudentRate(s);
+      const detail = [s.grade, rate ? `¥${rate}/节` : '', s.parentName, s.phone, `${counts.get(s.id) || 0} 条排课`];
+      return `<div class="list-item">
+        <div class="list-item-info">
+          <div class="li-title">${courseText(s.name)}</div>
+          <div class="li-subtitle">${detail.filter(Boolean).map(courseText).join(' · ')}</div>
         </div>
-      `;
-    });
-  }
+        <div class="list-item-actions">
+          ${editAction('添加课程', 'addEditClass', s.id)}
+          ${editAction('档案', 'openStudentProfile', s.id)}
+          ${editAction('编辑', 'openStudentModal', s.id)}
+          ${editAction('删除', 'deleteStudent', s.id, true)}
+        </div>
+      </div>`;
+    }).join('') : '<p class="edit-empty">还没有添加学生</p>'}
+  </div>`;
+}
 
-  html += `</div>`;
+function editClassStatus(cls, today) {
+  const start = cls.type === 'once' ? cls.date : cls.startDate;
+  const end = cls.type === 'once' ? cls.date : cls.endDate;
+  if (end && end < today) return '已结束';
+  if (start && start > today) return '未开始';
+  return '进行中';
+}
 
-  // Classes section
-  html += `
-    <div class="card">
-      <div class="section-header">
-      <div class="card-title">📅 课程管理</div>
-      <div class="list-item-actions">
-        <button class="btn btn-outline btn-sm" onclick="allScheduleFilter = null; allSchedulePage = 0; openScheduleView('all')">全部排课</button>
-        <button class="btn btn-primary btn-sm" onclick="openClassModal()">➕ 添加课程</button>
+function renderEditCourse(cls, today) {
+  const once = cls.type === 'once';
+  const skipCount = once ? 0 : getSkipEntries(cls).length;
+  const subject = scheduleSubject(cls);
+  const color = getSubjectColor(subject);
+  const dateRange = cls.startDate || cls.endDate
+    ? `${cls.startDate || '不限'} 至 ${cls.endDate || '不限'}` : '';
+  const time = `${cls.startTime}–${getEndTime(cls.startTime, cls.duration)}`;
+  const label = once ? `单次 · ${cls.date || ''}` : `每周${DAY_NAMES[cls.dayOfWeek]}`;
+  const status = editClassStatus(cls, today);
+  const meta = [label, time, formatDuration(cls.duration)];
+  if (cls.mode !== 'homework') meta.push('上课');
+  meta.push(studyBillingLabel(cls));
+  if (!once && dateRange) meta.push(dateRange);
+  if (skipCount) meta.push(`已冲掉 ${skipCount} 次`);
+  if (cls.notes) meta.push(cls.notes);
+  return `<div class="list-item">
+    <div class="list-item-info">
+      <div class="li-title">
+        ${courseText(getStudentName(cls.studentId))}
+        <span class="subject-badge" style="background:${color.bg};color:${color.text}">${courseText(subject)}</span>
+        ${status !== '进行中' ? `<span class="edit-count">${status}</span>` : ''}
       </div>
-      </div>
-  `;
+      <div class="li-subtitle">${meta.map(courseText).join(' · ')}</div>
+    </div>
+    <div class="list-item-actions">
+      ${once ? '' : editAction('请假/冲课', 'openSkipModal', cls.id)}
+      ${editAction('调课', 'openRescheduleModal', cls.id)}
+      ${editAction('编辑', 'openClassModal', cls.id)}
+      ${editAction('删除', 'deleteClass', cls.id, true)}
+    </div>
+  </div>`;
+}
 
+function renderEditCourses() {
+  const today = getTodayStr();
+  if (!getStudent(editCourseFilters.studentId)) editCourseFilters.studentId = '';
+  const { studentId, type, mode, status } = editCourseFilters;
+  const visible = state.classes.filter(c =>
+    (!studentId || c.studentId === studentId) &&
+    (!type || (c.type === 'once' ? 'once' : 'recurring') === type) &&
+    (!mode || (c.mode === 'homework' ? 'homework' : 'tutoring') === mode) &&
+    (!status || editClassStatus(c, today) === status)
+  ).sort((a, b) => a.dayOfWeek - b.dayOfWeek || a.startTime.localeCompare(b.startTime));
   const conflicts = checkConflicts();
-  if (conflicts.length > 0) {
-    html += `<div class="conflict-warning">⚠️ 检测到 ${conflicts.length} 个时段超过 1v${getMaxGroupSize()} 同堂上限（作业/自习不受限制）</div>`;
-  }
+  const filtered = studentId || type || mode || status;
+  const history = state.reschedules || [];
+  return `<div class="card">
+    <div class="section-header">
+      <h2 class="card-title" id="editPanelTitle" tabindex="-1">课程管理 <span class="edit-count" aria-live="polite">${visible.length}${filtered ? ' / ' + state.classes.length : ''} 条</span></h2>
+      <button class="btn btn-outline btn-sm" onclick="allScheduleFilter = null; allSchedulePage = 0; openScheduleView('all')">全部排课</button>
+    </div>
+    <div id="editFilters" class="edit-filters">
+      ${editFilter('studentId', '学生', state.students.map(s => [s.id, s.name]))}
+      ${editFilter('type', '排课类型', [['recurring', '每周固定'], ['once', '单次加课']])}
+      ${editFilter('mode', '课程形式', [['tutoring', '上课'], ['homework', '晚自习']])}
+      ${editFilter('status', '状态', ['进行中', '未开始', '已结束'].map(label => [label, label]))}
+    </div>
+    ${filtered ? '<button class="btn btn-outline btn-sm edit-reset" onclick="changeEditFilter()">重置筛选</button>' : ''}
+    ${conflicts.length ? `<div class="conflict-warning">全部排课中有 ${conflicts.length} 个时段超过 1v${getMaxGroupSize()} 同堂上限（晚自习不受限制）</div>` : ''}
+    ${visible.length ? visible.map(c => renderEditCourse(c, today)).join('') :
+      `<p class="edit-empty">${state.classes.length ? '暂无符合筛选条件的课程' : '还没有添加课程'}</p>`}
+  </div>
+  ${history.length ? `<details class="card"><summary class="card-title">调课记录（${history.length}）</summary>
+    <div class="move-history">${[...history].reverse().map(renderMoveRecord).join('')}</div></details>` : ''}`;
+}
 
-  if (state.classes.length === 0) {
-    html += `<div class="empty-state"><div class="text">还没有添加课程</div></div>`;
-  } else {
-    // Sort by day then time
-    const sorted = [...state.classes].sort((a, b) => a.dayOfWeek - b.dayOfWeek || a.startTime.localeCompare(b.startTime));
-    sorted.forEach(c => {
-      const sc = getSubjectColor(c.subject);
-      const endTime = getEndTime(c.startTime, c.duration);
-      const isOnce = c.type === 'once';
-      const skipCount = !isOnce ? getSkipEntries(c).length : 0;
-      const whenLabel = isOnce
-        ? `单次 ${c.date || ''}`
-        : DAY_NAMES[c.dayOfWeek];
-      const dateRange = isOnce
-        ? ''
-        : c.startDate || c.endDate
-          ? `${c.startDate ? formatDateShort(c.startDate) : '?'} - ${c.endDate ? formatDateShort(c.endDate) : '?'}`
-          : '';
-      html += `
-        <div class="list-item">
-          <div class="list-item-info">
-            <div class="li-title">
-              ${whenLabel} ${c.startTime}-${endTime}
-              <span class="subject-badge" style="background:${sc.bg};color:${sc.text}">${c.subject}</span>
-              ${isOnce ? '<span class="subject-badge" style="background:#E3F2FD;color:#1565C0">单次加课</span>' : ''}
-              ${c.mode === 'homework' ? '<span class="subject-badge" style="background:#FFF3E0;color:#E65100">✍️ 作业/自习</span>' : ''}
-              ${getClassCreditUnits(c) !== 1 ? `<span class="subject-badge" style="background:#F3E5F5;color:#7B1FA2">${formatUnits(getClassCreditUnits(c))} 节/次</span>` : ''}
-              ${skipCount > 0 ? `<span class="subject-badge" style="background:#FFEBEE;color:#D32F2F">已冲掉 ${skipCount} 次</span>` : ''}
-            </div>
-            <div class="li-subtitle">${getStudentName(c.studentId)} · ${formatDuration(c.duration)}${dateRange ? ' · ' + dateRange : ''}${c.notes ? ' · ' + c.notes : ''}</div>
-          </div>
-          <div class="list-item-actions">
-            ${!isOnce ? `<button class="btn btn-outline btn-sm" onclick="openSkipModal('${c.id}')">请假/冲课</button>` : ''}
-            <button class="btn btn-outline btn-sm" onclick="openRescheduleModal('${c.id}')">调课</button>
-            <button class="btn btn-outline btn-sm" onclick="openClassModal('${c.id}')">编辑</button>
-            <button class="btn btn-danger" onclick="deleteClass('${c.id}')">删除</button>
-          </div>
-        </div>
-      `;
-    });
-  }
-
-  html += `</div>`;
-  if (state.reschedules?.length) {
-    html += `<details class="card"><summary class="card-title">调课记录（${state.reschedules.length}）</summary>
-      <div class="move-history">${[...state.reschedules].reverse().map(renderMoveRecord).join('')}</div></details>`;
-  }
-  return html;
+function renderEdit() {
+  const studentsOpen = editPanel === 'students';
+  return `<div class="edit-view">
+    <div class="edit-launchpad">
+      <button class="btn btn-primary" onclick="addEditClass()"><span aria-hidden="true">＋</span>添加课程</button>
+      <button class="btn btn-outline" onclick="switchEditPanel('${studentsOpen ? 'courses' : 'students'}')">
+        ${studentsOpen ? '‹ 返回课程管理' : '学生管理'}
+      </button>
+    </div>
+    ${studentsOpen ? renderEditStudents() : renderEditCourses()}
+  </div>`;
 }
 
 // ========== 设置：课包规格编辑 ==========
@@ -5260,16 +6099,16 @@ function renderSettings() {
       </div>
 
       <div class="settings-group">
-        <h3>晚托收费（元/月）</h3>
+        <h3>晚自习月费（元/月）</h3>
         <div class="form-row">
-          ${[['base', '晚托基础月费'], ['lunch', '午托加收'], ['dinner', '晚饭加收']].map(([key, label]) => `
+          ${[['base', '晚自习基础月费'], ['lunch', '午托加收'], ['dinner', '晚饭加收']].map(([key, label]) => `
             <div class="form-group">
               <label for="setCareRate_${key}">${label}</label>
               <input type="number" id="setCareRate_${key}" value="${careRates[key]}" min="0" step="1" required oninput="markUnsaved()">
             </div>
           `).join('')}
         </div>
-        <div style="font-size:12px;color:var(--text-light)">在学生档案中选择晚托及加项，月费按当前收费标准计算。</div>
+        <div style="font-size:12px;color:var(--text-light)">学生档案和晚自习排课共用这套月费。只有选了「单独月付」的晚自习才免扣课时。</div>
       </div>
 
       <div class="settings-group">
@@ -5293,7 +6132,7 @@ function renderSettings() {
         <div class="form-group">
           <label>同一时段最多几名学生一起上课（1vN 的 N）</label>
           <input type="number" id="setMaxGroup" value="${getMaxGroupSize()}" min="1" max="20" step="1" oninput="markUnsaved()">
-          <div style="font-size:12px;color:var(--text-light);margin-top:4px">默认 3（1v3 小班）。超过这个人数才会提示冲突；作业/自习课不受限制，可任意时间重叠。</div>
+          <div style="font-size:12px;color:var(--text-light);margin-top:4px">默认 3（1v3 小班）。超过这个人数才会提示冲突；晚自习允许多人同时参加。</div>
         </div>
       </div>
 
@@ -5337,6 +6176,7 @@ function openStudentModal(id) {
       <label>学生姓名 *</label>
       <input type="text" id="modalStudentName" value="${student ? student.name : ''}" placeholder="如：张小明">
     </div>
+    <div class="student-color-field" id="studentProfileColor">${renderStudentColorPicker(student, !student)}</div>
     <div class="form-row">
       <div class="form-group">
         <label>年级</label>
@@ -5364,12 +6204,14 @@ function openStudentModal(id) {
       <div style="font-size:12px;color:var(--text-light);margin-top:4px" id="rateHint">默认单价（元/次）：1v3 ${_hint3 || '—'}；1v1 ${_hint1 || '—'}（可在设置中自定义价格表）</div>
     </div>
     <div class="form-group">
-      <label class="care-option"><input type="checkbox" id="modalEveningCare" ${care ? 'checked' : ''} onchange="updateEveningCareQuote()"> 晚托（¥${careRates.base}/月）</label>
+      <label class="care-option"><input type="checkbox" id="modalEveningCare" ${care ? 'checked' : ''} onchange="updateEveningCareQuote()"> 晚自习单独月付（¥${careRates.base}/月）</label>
+      <div class="class-form-hint">这里设置月费方案。每次排晚自习时可选是否扣课时，修改方案不会改变已排课程的扣法。</div>
       <div id="modalEveningCareDetails" ${care ? '' : 'hidden'}>
         <div class="care-options">
           <label class="care-option"><input type="checkbox" id="modalLunchCare" ${care?.lunch ? 'checked' : ''} onchange="updateEveningCareQuote()"> 含午托（+¥${careRates.lunch}）</label>
           <label class="care-option"><input type="checkbox" id="modalDinnerCare" ${care?.dinner ? 'checked' : ''} onchange="updateEveningCareQuote()"> 含晚饭（+¥${careRates.dinner}）</label>
         </div>
+        ${billingDayField('modalCareBillDay', care)}
         <div id="modalEveningCareQuote" role="status">月费 ¥${getEveningCareMonthlyFee(care)}</div>
       </div>
     </div>
@@ -5469,7 +6311,8 @@ function getEveningCareFormOptions() {
   if (!document.getElementById('modalEveningCare').checked) return null;
   return {
     lunch: document.getElementById('modalLunchCare').checked,
-    dinner: document.getElementById('modalDinnerCare').checked
+    dinner: document.getElementById('modalDinnerCare').checked,
+    billingDay: Number(document.getElementById('modalCareBillDay').value)
   };
 }
 
@@ -5511,6 +6354,7 @@ function saveStudent(id) {
   if (id) {
     const s = getStudent(id);
     Object.assign(s, data);
+    saveStudentColor(s);
     saveState();
     closeModal();
     render();
@@ -5521,7 +6365,10 @@ function saveStudent(id) {
       if (ps) buildStudentProfileView(ps);
     }
   } else {
-    state.students.push({ id: genId('s'), ...data });
+    const student = { id: genId('s'), ...data };
+    saveStudentColor(student);
+    state.students.push(student);
+    if (currentTab === 'student') selectedStudentId = student.id;
     saveState();
     closeModal();
     render();
@@ -5545,16 +6392,23 @@ function deleteStudent(id) {
   }, true);
 }
 
-function openClassModal(id) {
+function openClassModal(id, options = {}) {
   const cls = id ? state.classes.find(c => c.id === id) : null;
+  if (id && !cls) { showAlert('未找到要编辑的课程'); return; }
   const isEdit = !!cls;
-  const isOnceClass = cls && cls.type === 'once';
+  const isOnceClass = cls?.type === 'once';
   const modal = document.getElementById('modalContent');
-  const subject = cls?.subject || '';
+  document.querySelector('.toast')?.classList.remove('show');
+  const studentId = cls ? cls.studentId : options.studentId;
+  const study = cls?.mode === 'homework';
+  const monthly = isMonthlyStudy(cls);
+  const careRates = getEveningCareRates();
+  const subject = study ? '' : (cls?.subject || '');
   const customSubject = subject && !PRIMARY_SUBJECTS.includes(subject);
+  const durations = [...new Set([30, 45, 60, 90, 100, 120, 150, 180, cls?.duration || 60])].sort((a, b) => a - b);
 
   const studentOptions = state.students.map(s =>
-    `<option value="${s.id}" ${cls && cls.studentId === s.id ? 'selected' : ''}>${s.name}</option>`
+    `<option value="${courseText(s.id)}" ${studentId === s.id ? 'selected' : ''}>${courseText(s.name)}</option>`
   ).join('');
 
   if (state.students.length === 0) {
@@ -5571,22 +6425,17 @@ function openClassModal(id) {
     return;
   }
 
-  // 单次加课日历的初始年月 + 已选日期
-  const nowDate = new Date();
-  onceCalYear = nowDate.getFullYear();
-  onceCalMonth = nowDate.getMonth();
-  // 新增时支持多选日期；编辑单次课时仅单选替换日期
-  onceMultiSelect = !isEdit;
-  onceSelectedDates = isOnceClass && cls.date ? [cls.date] : [];
-  if (isOnceClass && cls.date) {
-    const parts = cls.date.split('-');
-    onceCalYear = parseInt(parts[0]);
-    onceCalMonth = parseInt(parts[1]) - 1;
-  }
+  const presetDate = cls ? (isOnceClass ? cls.date : '') : options.date;
+  const calendarDate = presetDate ? new Date(presetDate + 'T00:00:00') : new Date();
+  if (presetDate && scheduleDateKey(calendarDate) !== presetDate) { showAlert('日期无效，请重新选择日期'); return; }
+  onceCalYear = calendarDate.getFullYear();
+  onceCalMonth = calendarDate.getMonth();
+  onceMultiSelect = !isEdit && !presetDate;
+  onceSelectedDates = presetDate ? [presetDate] : [];
 
   // Day picker: multi-select for add, single select for edit
   let dayPickerHtml;
-  if (isEdit && !isOnceClass) {
+  if (isEdit) {
     dayPickerHtml = `
       <div class="form-group">
         <label>星期 *</label>
@@ -5598,7 +6447,7 @@ function openClassModal(id) {
   } else {
     dayPickerHtml = `
       <div class="form-group">
-        <label>上课星期 * <span style="font-weight:400;color:var(--text-light)">(可多选)</span></label>
+        <label>星期 * <span style="font-weight:400;color:var(--text-light)">(可多选)</span></label>
         <div class="day-picker" id="dayPicker">
           ${DAY_NAMES.slice(1).map((name, i) => `
             <div class="day-checkbox" data-day="${i+1}" onclick="toggleDay(this)">
@@ -5619,73 +6468,34 @@ function openClassModal(id) {
 
   modal.innerHTML = `
     <h3>${isEdit ? '编辑课程' : '添加课程'}</h3>
+    <div id="modalClassForm">
     <div class="form-group">
-      <label>学生 *</label>
-      <select id="modalClassStudent">
+      <div id="classModePicker" class="type-toggle" role="group" aria-label="课程形式">
+        <button type="button" data-m="tutoring" onclick="setClassMode('tutoring')">上课</button>
+        <button type="button" data-m="homework" onclick="setClassMode('homework')">晚自习</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="modalClassStudent">学生 *</label>
+      <select id="modalClassStudent" onchange="loadClassStudyPlan(); loadClassStudentColor()">
         <option value="">请选择学生</option>
         ${studentOptions}
       </select>
     </div>
-    <div class="form-group">
-      <label>课程类型</label>
-      <div class="type-toggle">
-        <button type="button" id="typeBtnRecurring" onclick="switchClassType('recurring')">📅 每周重复</button>
-        <button type="button" id="typeBtnOnce" onclick="switchClassType('once')">⚡ 单次加课</button>
-      </div>
-      <div style="font-size:12px;color:var(--text-light);margin-top:4px">单次加课适合临时补课，可在日历上多选日期，自动识别法定节假日</div>
-    </div>
-    <div class="form-group">
-      <label>课程形式</label>
-      <div class="day-quick-select" id="classModePicker">
-        <button type="button" class="quick-btn" data-m="tutoring" onclick="setClassMode('tutoring')">📖 上课（1v1~1v${getMaxGroupSize()} 可同堂）</button>
-        <button type="button" class="quick-btn" data-m="homework" onclick="setClassMode('homework')">✍️ 作业 / 自习（可多人同时）</button>
-      </div>
-      <div style="font-size:12px;color:var(--text-light);margin-top:4px">作业/自习与其他课程时间重叠<strong>不算冲突</strong>；上课允许同堂，仅超过 1v${getMaxGroupSize()} 时提醒</div>
-    </div>
-    <div class="form-group">
-      <label>每次消耗课时（节）</label>
-      <div style="display:flex;gap:8px;align-items:center">
-        <input type="number" id="modalClassUnits" value="${cls ? getClassCreditUnits(cls) : 1}" min="0.25" step="0.25" style="flex:1">
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalClassUnits').value=1">1 节</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalClassUnits').value=0.5">0.5 节</button>
-      </div>
-      <div style="font-size:12px;color:var(--text-light);margin-top:4px">课包消课按这个课时数扣（完整一节课 = 1 节；晚上作业/自习一般 0.5 节）</div>
-    </div>
-    <div id="recurringSection">
-      ${dayPickerHtml}
-      <div class="form-row">
-        <div class="form-group">
-          <label>课程开始日期</label>
-          <input type="date" id="modalClassStartDate" value="${cls && !isOnceClass ? (cls.startDate || state.term.startDate || '') : (state.term.startDate || '')}">
-        </div>
-        <div class="form-group">
-          <label>课程结束日期</label>
-          <input type="date" id="modalClassEndDate" value="${cls && !isOnceClass ? (cls.endDate || state.term.endDate || '') : (state.term.endDate || '')}">
-        </div>
-      </div>
-    </div>
-    <div id="onceSection" style="display:none">
-      <div id="onceDateLabel" style="font-size:13px;color:var(--text-secondary);margin-bottom:8px"></div>
-      <div class="once-cal-wrap" id="onceCalWrap"></div>
-      <div class="once-cal-legend">
-        <span><span style="color:#D32F2F">●</span> 红色日期 = 法定节假日</span>
-        <span><span class="ocd-tag work">班</span> 调休补班日</span>
-        <button type="button" class="quick-btn" onclick="clearOnceDates()">清除已选</button>
-      </div>
-    </div>
-    <div class="form-row">
+    <div class="student-color-field" id="classStudentColor"></div>
+    <div class="form-row lesson-time">
       <div class="form-group">
-        <label>开始时间 *</label>
+        <label for="modalClassStart">开始时间 *</label>
         <input type="time" id="modalClassStart" value="${cls ? cls.startTime : '09:00'}">
       </div>
       <div class="form-group">
-        <label>时长（分钟）*</label>
+        <label for="modalClassDuration">时长 *</label>
         <select id="modalClassDuration">
-          ${[60, 90, 100, 120, 150, 180].map(d => `<option value="${d}" ${cls && cls.duration === d ? 'selected' : ''}>${formatDuration(d)}</option>`).join('')}
+          ${durations.map(d => `<option value="${d}" ${(cls?.duration || 60) === d ? 'selected' : ''}>${formatDuration(d)}</option>`).join('')}
         </select>
       </div>
     </div>
-    <div class="form-group">
+    <div class="form-group" id="modalTutoringSubjectGroup">
       <label id="modalClassSubjectLabel">科目 *</label>
       <div class="subject-options" role="radiogroup" aria-labelledby="modalClassSubjectLabel" aria-required="true" onchange="updateClassSubjectInput()">
         ${PRIMARY_SUBJECTS.map(name => `<label class="subject-option"><input type="radio" name="classSubject" value="${name}" ${subject === name ? 'checked' : ''}>${name}</label>`).join('')}
@@ -5693,21 +6503,98 @@ function openClassModal(id) {
       </div>
       <input type="text" id="modalClassSubject" aria-label="其他科目名称" placeholder="输入其他科目" ${customSubject ? '' : 'hidden'}>
     </div>
+    <div class="form-group" id="modalStudySubjectGroup" hidden>
+      <label for="modalStudySubject">晚自习内容（选填）</label>
+      <input type="text" id="modalStudySubject" placeholder="如：物理作业">
+    </div>
+    <div class="form-group" id="modalStudyBilling" hidden>
+      <label id="studyBillingTitle">晚自习收费方式</label>
+      <div class="care-options" role="radiogroup" aria-labelledby="studyBillingTitle" onchange="updateStudyBilling()">
+        <label class="care-option"><input type="radio" name="studyBilling" value="credits" ${monthly ? '' : 'checked'}>课包扣课时</label>
+        <label class="care-option"><input type="radio" name="studyBilling" value="monthly" ${monthly ? 'checked' : ''}>单独月付</label>
+      </div>
+      <div id="modalStudyPlan" hidden>
+        <strong>晚自习 ¥${careRates.base}/月</strong>
+        <div class="care-options" onchange="updateStudyBilling()">
+          <label class="care-option"><input type="checkbox" id="modalStudyLunch">含午托 +¥${careRates.lunch}</label>
+          <label class="care-option"><input type="checkbox" id="modalStudyDinner">含晚饭 +¥${careRates.dinner}</label>
+        </div>
+        ${billingDayField('modalStudyBillDay')}
+        <div id="modalStudyFee" role="status"></div>
+        <div class="class-form-hint">同步到学生档案，每月只计一份月费。这节晚自习不扣课时。</div>
+      </div>
+      <div id="modalStudyEnrollmentHint" class="class-form-hint" hidden>该生已有月付方案。当前选择仍会扣课时，如需使用月费请选择「单独月付」。</div>
+    </div>
+    <div class="form-group" id="modalClassUnitsGroup">
+      <label for="modalClassUnits">每次扣课时（节）</label>
+      <div class="class-units">
+        <input type="number" id="modalClassUnits" min="0" step="any" inputmode="decimal">
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalClassUnits').value=1">1 节</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalClassUnits').value=0.5">0.5 节</button>
+      </div>
+      <div class="class-form-hint" id="modalClassUnitsHint"></div>
+    </div>
     <div class="form-group">
-      <label>备注</label>
-      <input type="text" id="modalClassNotes" value="${cls ? (cls.notes || '') : ''}" placeholder="选填">
+      <label>排课方式</label>
+      <div class="type-toggle">
+        <button type="button" id="typeBtnRecurring" onclick="switchClassType('recurring')">每周重复</button>
+        <button type="button" id="typeBtnOnce" onclick="switchClassType('once')">单次加课</button>
+      </div>
+    </div>
+    <div id="recurringSection">
+      ${dayPickerHtml}
+      <div class="form-row">
+        <div class="form-group">
+          <label>课程开始日期</label>
+          <input type="date" id="modalClassStartDate" value="${cls && !isOnceClass ? (cls.startDate || '') : (state.term.startDate || '')}">
+        </div>
+        <div class="form-group">
+          <label>课程结束日期</label>
+          <input type="date" id="modalClassEndDate" value="${cls && !isOnceClass ? (cls.endDate || '') : (state.term.endDate || '')}">
+        </div>
+      </div>
+    </div>
+    <div id="onceSection" style="display:none">
+      ${!isEdit && presetDate
+        ? '<details class="quick-date"><summary><span id="onceDateLabel"></span></summary>'
+        : '<div id="onceDateLabel" style="font-size:13px;color:var(--text-secondary);margin-bottom:8px"></div>'}
+      <div class="once-cal-wrap" id="onceCalWrap"></div>
+      <div class="once-cal-legend">
+        <span><span style="color:#D32F2F">●</span> 红色日期 = 法定节假日</span>
+        <span><span class="ocd-tag work">班</span> 调休补班日</span>
+        <button type="button" class="quick-btn" onclick="clearOnceDates()">清除已选</button>
+      </div>
+      ${!isEdit && presetDate ? '</details>' : ''}
+    </div>
+    <div class="form-group">
+      <label for="modalClassNotes">备注</label>
+      <input type="text" id="modalClassNotes" placeholder="选填">
     </div>
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeModal()">取消</button>
-      <button class="btn btn-primary" onclick="saveClass('${id || ''}')">${isEdit ? '保存' : '添加'}</button>
+      <button class="btn btn-primary" id="modalClassSave">${isEdit ? '保存' : '添加'}</button>
+    </div>
     </div>
   `;
 
+  document.getElementById('modalClassSave').onclick = () => saveClass(id);
+  if (studentId && !getStudent(studentId)) document.getElementById('modalClassStudent').value = '';
+  const start = document.getElementById('modalClassStart');
+  if (!isEdit) start.dataset.autoTime = start.value;
+  start.oninput = () => { delete start.dataset.autoTime; };
+  document.getElementById('modalClassNotes').value = cls?.notes || '';
   if (customSubject) document.getElementById('modalClassSubject').value = subject;
-  modalClassType = isOnceClass ? 'once' : 'recurring';
-  switchClassType(modalClassType);
-  setClassMode(cls && cls.mode === 'homework' ? 'homework' : 'tutoring');
+  if (study && cls.subject !== '晚自习') document.getElementById('modalStudySubject').value = cls.subject || '';
+  modalClassMode = null;
+  modalUnitsByMode = { tutoring: 1, homework: 0.5 };
+  if (cls && !monthly) modalUnitsByMode[study ? 'homework' : 'tutoring'] = getClassCreditUnits(cls);
+  if (!isEdit && presetDate) setQuickClassStart(presetDate);
+  switchClassType(isOnceClass || presetDate ? 'once' : 'recurring');
+  setClassMode(study ? 'homework' : 'tutoring');
+  loadClassStudyPlan();
+  loadClassStudentColor();
   document.getElementById('modalOverlay').classList.add('show');
+  modal.scrollTop = 0;
 }
 
 function updateClassSubjectInput() {
@@ -5716,22 +6603,65 @@ function updateClassSubjectInput() {
   if (!input.hidden) input.focus();
 }
 
-// 课程形式切换：上课（可同堂）/ 作业自习（可多人重叠）
-let modalClassMode = 'tutoring';
+
+let modalClassMode;
+let modalUnitsByMode;
+
 function setClassMode(mode) {
+  const units = document.getElementById('modalClassUnits');
+  if (modalClassMode) modalUnitsByMode[modalClassMode] = units.value;
   modalClassMode = mode === 'homework' ? 'homework' : 'tutoring';
-  document.querySelectorAll('#classModePicker .quick-btn').forEach(b => {
-    const active = b.dataset.m === modalClassMode;
-    b.style.borderColor = active ? 'var(--primary)' : '';
-    b.style.color = active ? 'var(--primary)' : '';
-    b.style.background = active ? 'var(--primary-light)' : '';
+  units.value = modalUnitsByMode[modalClassMode];
+  document.querySelectorAll('#classModePicker button').forEach(button => {
+    const active = button.dataset.m === modalClassMode;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
   });
-  const unitsEl = document.getElementById('modalClassUnits');
-  if (unitsEl) {
-    const cur = parseFloat(unitsEl.value);
-    if (modalClassMode === 'homework' && (isNaN(cur) || cur === 1)) unitsEl.value = 0.5;
-    if (modalClassMode === 'tutoring' && (isNaN(cur) || cur === 0.5)) unitsEl.value = 1;
+  const study = modalClassMode === 'homework';
+  const start = document.getElementById('modalClassStart');
+  if (start.value === start.dataset.autoTime) {
+    start.value = study ? '19:00' : '09:00';
+    start.dataset.autoTime = start.value;
   }
+  document.getElementById('modalStudyBilling').hidden = !study;
+  document.getElementById('modalStudySubjectGroup').hidden = !study;
+  document.getElementById('modalTutoringSubjectGroup').hidden = study;
+  document.getElementById('modalClassUnitsHint').textContent = study
+    ? '晚自习默认扣 0.5 节，可自定义。'
+    : `上课默认扣 1 节。同一时间超过 ${getMaxGroupSize()} 名学生会提醒。`;
+  if (units.value === '0') document.getElementById('modalClassUnitsHint').textContent = '原安排每次扣 0 节。';
+  updateStudyBilling();
+}
+
+function loadClassStudentColor() {
+  const student = getStudent(document.getElementById('modalClassStudent').value);
+  document.getElementById('classStudentColor').innerHTML = renderStudentColorPicker(student);
+}
+
+function loadClassStudyPlan() {
+  const care = getStudent(document.getElementById('modalClassStudent').value)?.eveningCare;
+  document.getElementById('modalStudyLunch').checked = !!care?.lunch;
+  document.getElementById('modalStudyDinner').checked = !!care?.dinner;
+  document.getElementById('modalStudyBillDay').value = billingDay(care);
+  updateStudyBilling();
+}
+
+function classStudyPlan() {
+  if (modalClassMode !== 'homework' || !document.querySelector('input[name="studyBilling"][value="monthly"]').checked) return null;
+  return {
+    lunch: document.getElementById('modalStudyLunch').checked,
+    dinner: document.getElementById('modalStudyDinner').checked,
+    billingDay: Number(document.getElementById('modalStudyBillDay').value)
+  };
+}
+
+function updateStudyBilling() {
+  const plan = classStudyPlan();
+  const student = getStudent(document.getElementById('modalClassStudent').value);
+  document.getElementById('modalStudyPlan').hidden = !plan;
+  document.getElementById('modalClassUnitsGroup').hidden = !!plan;
+  document.getElementById('modalStudyEnrollmentHint').hidden = !!plan || !student?.eveningCare;
+  document.getElementById('modalStudyFee').textContent = plan ? `合计 ¥${getEveningCareMonthlyFee(plan)}/月` : '';
 }
 
 // ========== 单次加课日历 ==========
@@ -5744,6 +6674,8 @@ function switchClassType(type) {
   if (!rec || !once) return;
   rec.style.display = type === 'recurring' ? '' : 'none';
   once.style.display = type === 'once' ? '' : 'none';
+  if (btnR) btnR.setAttribute('aria-pressed', String(type === 'recurring'));
+  if (btnO) btnO.setAttribute('aria-pressed', String(type === 'once'));
   if (btnR) btnR.classList.toggle('active', type === 'recurring');
   if (btnO) btnO.classList.toggle('active', type === 'once');
   if (type === 'once') {
@@ -5792,11 +6724,11 @@ function renderOnceCalendar() {
     const isWorkday = holiday && holiday.type === 'workday';
     const isSelected = onceSelectedDates.includes(dateStr);
     html += `
-      <div class="once-cal-day ${isHoliday ? 'holiday' : ''} ${isSelected ? 'selected' : ''} ${dateStr === todayStr ? 'today' : ''}"
-           onclick="pickOnceDate('${dateStr}')">
-        <div class="ocd-num ${isHoliday ? 'red' : ''}">${d}</div>
-        ${isWorkday ? '<div class="ocd-tag work">班</div>' : (isHoliday ? `<div class="ocd-tag">${holiday.name}</div>` : '')}
-      </div>
+      <button type="button" class="once-cal-day ${isHoliday ? 'holiday' : ''} ${isSelected ? 'selected' : ''} ${dateStr === todayStr ? 'today' : ''}"
+           aria-pressed="${isSelected}" aria-label="${formatDate(dateStr)}" onclick="pickOnceDate('${dateStr}')">
+        <span class="ocd-num ${isHoliday ? 'red' : ''}">${d}</span>
+        ${isWorkday ? '<span class="ocd-tag work">班</span>' : (isHoliday ? `<span class="ocd-tag">${holiday.name}</span>` : '')}
+      </button>
     `;
   }
 
@@ -5811,6 +6743,13 @@ function renderOnceCalendar() {
   wrap.innerHTML = html;
 }
 
+function setQuickClassStart(date) {
+  quickSelectDays([getDowFromDateStr(date)]);
+  document.getElementById('modalClassStartDate').value = date;
+  const end = document.getElementById('modalClassEndDate');
+  if (end.value && end.value < date) end.value = date;
+}
+
 function pickOnceDate(dateStr) {
   if (onceMultiSelect) {
     // 多选模式：点击切换选中/取消
@@ -5822,8 +6761,14 @@ function pickOnceDate(dateStr) {
     }
     onceSelectedDates.sort();
   } else {
-    // 编辑模式：单选替换
+    // 编辑单次课或从学生课表加课时，新日期替换原选择。
     onceSelectedDates = [dateStr];
+    const details = document.querySelector('#onceSection .quick-date');
+    if (details) {
+      setQuickClassStart(dateStr);
+      details.open = false;
+      details.querySelector('summary').focus({ preventScroll: true });
+    }
   }
   renderOnceCalendar();
   updateOnceDateLabel();
@@ -5912,7 +6857,7 @@ function openSkipModal(id, preselectDate) {
     <h3>请假 / 冲课管理</h3>
     <div style="padding:10px 14px;background:var(--bg);border-radius:8px;font-size:13px;color:var(--text-secondary);margin-bottom:12px">
       <strong style="color:var(--text-primary)">${student ? student.name : '未知'}</strong> ·
-      每周${DAY_NAMES[cls.dayOfWeek]} ${cls.startTime}-${endTime} · ${cls.subject}
+      每周${DAY_NAMES[cls.dayOfWeek]} ${cls.startTime}-${endTime} · ${courseText(scheduleSubject(cls))}
       ${cls.startDate || cls.endDate ? `<br>课程期间：${cls.startDate || '?'} ~ ${cls.endDate || '?'}` : ''}
     </div>
     <div id="skipDateLabel" style="font-size:13px;color:var(--text-secondary);margin-bottom:8px"></div>
@@ -6113,73 +7058,98 @@ function getSelectedDays() {
     .sort((a, b) => a - b);
 }
 
+function classHasPostedCredits(cls) {
+  const records = (state.packages || []).filter(pkg => pkg.studentId === cls.studentId).flatMap(getPkgConsumptions);
+  if (cls.type === 'once' && packageLinkedCredits(records).has(packageOccurrenceKey(cls.id, cls.date))) return true;
+  return records.some(record => {
+    if (record.classId) return record.classId === cls.id;
+    return record.source !== 'manual' && isClassOnDate({ ...cls, skipDates: [] }, record.date);
+  });
+}
+
 function saveClass(id) {
+  const cls = id ? state.classes.find(c => c.id === id) : null;
+  if (id && !cls) { showAlert('课程已变更，请重新打开课表'); return; }
   const studentId = document.getElementById('modalClassStudent').value;
+  const student = getStudent(studentId);
+  if (!student) { showAlert('请选择学生'); return; }
   const startTime = document.getElementById('modalClassStart').value;
-  const selectedSubject = document.querySelector('input[name="classSubject"]:checked')?.value;
-  const subject = selectedSubject === 'custom' ? document.getElementById('modalClassSubject').value.trim() : selectedSubject;
-  const duration = parseInt(document.getElementById('modalClassDuration').value);
-  const notes = document.getElementById('modalClassNotes').value.trim();
-  const mode = modalClassMode === 'homework' ? 'homework' : 'tutoring';
-  const unitsRaw = parseFloat(document.getElementById('modalClassUnits').value);
-  const creditUnits = (!isNaN(unitsRaw) && unitsRaw > 0) ? unitsRaw : (mode === 'homework' ? 0.5 : 1);
-
-  if (!studentId) { showAlert('请选择学生'); return; }
   if (!startTime) { showAlert('请选择开始时间'); return; }
-  if (!subject) { showAlert(selectedSubject === 'custom' ? '请输入其他科目名称' : '请选择科目'); return; }
-
-  const studentName = getStudentName(studentId);
-
-  // 单次加课：按日历选择的日期（可多选，每天各生成一节课）
-  if (modalClassType === 'once') {
-    if (!onceSelectedDates || onceSelectedDates.length === 0) { showAlert('请在日历中选择上课日期'); return; }
-    const dates = [...onceSelectedDates].sort();
-    const dayOfWeek = getDowFromDateStr(dates[0]);
-    if (id) {
-      const c = state.classes.find(c => c.id === id);
-      const date = dates[0];
-      Object.assign(c, { studentId, type: 'once', date, dayOfWeek, startTime, subject, duration, notes, startDate: date, endDate: date, mode, creditUnits });
-      saveState();
-      closeModal();
-      render();
-      showToast('单次课程已更新');
-    } else {
-      dates.forEach(date => {
-        state.classes.push({ id: genId('c'), studentId, type: 'once', date, dayOfWeek: getDowFromDateStr(date), startTime, subject, duration, notes, startDate: date, endDate: date, mode, creditUnits });
-      });
-      saveState();
-      closeModal();
-      render();
-      const dateInfo = dates.length === 1 ? dates[0] : `${dates.length} 个日期（${dates[0]} 等）`;
-      showToast(`已为 ${studentName} 添加 ${dateInfo} 的单次课程`);
-    }
+  const duration = Number(document.getElementById('modalClassDuration').value);
+  const notes = document.getElementById('modalClassNotes').value.trim();
+  const mode = modalClassMode;
+  const plan = classStudyPlan();
+  const creditUnits = plan ? 0 : document.getElementById('modalClassUnits').valueAsNumber;
+  const keepLegacyZero = cls && !isMonthlyStudy(cls) && (cls.mode || 'tutoring') === mode && getClassCreditUnits(cls) === 0;
+  if (!plan && (!Number.isFinite(creditUnits) || creditUnits < 0 || (creditUnits === 0 && !keepLegacyZero))) {
+    showAlert('请填写大于 0 的课时数');
     return;
   }
 
-  const startDate = document.getElementById('modalClassStartDate').value;
-  const endDate = document.getElementById('modalClassEndDate').value;
-
-  if (id) {
-    // Edit mode: single day from dropdown
-    const dayOfWeek = parseInt(document.getElementById('modalClassDay').value);
-    const c = state.classes.find(c => c.id === id);
-    Object.assign(c, { studentId, type: 'recurring', dayOfWeek, startTime, subject, duration, notes, startDate, endDate, date: undefined, mode, creditUnits });
-    saveState();
-    closeModal();
-    render();
-    showToast('课程已更新');
+  let subject;
+  if (mode === 'homework') {
+    subject = document.getElementById('modalStudySubject').value.trim() || '晚自习';
   } else {
-    // Add mode: get selected days (multi-select)
-    const days = getSelectedDays();
-    if (days.length === 0) { showAlert('请至少选择一个上课日期'); return; }
-    days.forEach(dayOfWeek => {
-      state.classes.push({ id: genId('c'), studentId, type: 'recurring', dayOfWeek, startTime, subject, duration, notes, startDate, endDate, mode, creditUnits });
-    });
+    const selected = document.querySelector('input[name="classSubject"]:checked')?.value;
+    subject = selected === 'custom' ? document.getElementById('modalClassSubject').value.trim() : selected;
+    if (!subject) { showAlert(selected === 'custom' ? '请输入其他科目名称' : '请选择科目'); return; }
+  }
+
+  const lesson = { studentId, startTime, subject, duration, notes, mode, billingMode: plan ? 'monthly' : 'credits', creditUnits };
+  let entries;
+  if (modalClassType === 'once') {
+    if (!onceSelectedDates.length) { showAlert('请在日历中选择日期'); return; }
+    entries = [...onceSelectedDates].sort().map(date => ({
+      ...lesson, type: 'once', date, dayOfWeek: getDowFromDateStr(date), startDate: date, endDate: date
+    }));
+  } else {
+    const startDate = document.getElementById('modalClassStartDate').value;
+    const endDate = document.getElementById('modalClassEndDate').value;
+    if (startDate && endDate && endDate < startDate) { showAlert('结束日期不能早于开始日期'); return; }
+    const days = cls ? [Number(document.getElementById('modalClassDay').value)] : getSelectedDays();
+    if (!days.length) { showAlert('请至少选择一个星期'); return; }
+    entries = days.map(dayOfWeek => ({
+      ...lesson, type: 'recurring', dayOfWeek, startDate, endDate, date: undefined
+    }));
+  }
+
+  const save = () => {
+    saveStudentColor(student);
+    if (cls) Object.assign(cls, entries[0]);
+    else entries.forEach(entry => state.classes.push({ ...entry, id: genId('c') }));
+    if (plan) student.eveningCare = { ...student.eveningCare, ...plan };
+    if (currentTab === 'student') {
+      selectedStudentId = studentId;
+      if (studentViewMode === 'calendar' && entries[0].type === 'once') {
+        calendarSelectedDate = entries[0].date;
+        const date = new Date(calendarSelectedDate + 'T00:00:00');
+        calendarYear = date.getFullYear();
+        calendarMonth = date.getMonth();
+      } else if (entries[0].type === 'once') {
+        const monday = getWeekDateStrs()[0];
+        weekOffset = Math.floor((Date.parse(entries[0].date) - Date.parse(monday)) / (7 * 86400000));
+      }
+    }
     saveState();
     closeModal();
     render();
-    showToast(`已为 ${studentName} 添加 ${days.length} 节课`);
+    showToast(cls ? '课程已更新' : `已为 ${student.name} 添加 ${entries.length} 项安排`);
+  };
+
+  const notices = [];
+  const existingPlan = student.eveningCare;
+  if (plan && existingPlan && (plan.lunch !== !!existingPlan.lunch || plan.dinner !== !!existingPlan.dinner || billingDay(plan) !== billingDay(existingPlan))) {
+    notices.push(`同步更新该学生的晚自习月费方案？原为每月 ${billingDay(existingPlan)} 日交 ¥${getEveningCareMonthlyFee(existingPlan)}，调整为每月 ${billingDay(plan)} 日交 ¥${getEveningCareMonthlyFee(plan)}。排课收入会重新分摊，登记实收不变。`);
   }
+  if (cls && classHasPostedCredits(cls)) {
+    const changed = ['studentId', 'startTime', 'duration', 'subject', 'type', 'date', 'dayOfWeek', 'startDate', 'endDate']
+      .some(key => (cls[key] || '') !== (entries[0][key] || ''));
+    if (changed || (cls.mode || 'tutoring') !== mode || isMonthlyStudy(cls) !== !!plan || getClassCreditUnits(cls) !== creditUnits) {
+      notices.push('这门课已有消课记录。保存后将保留已登记的课时，请在课包消课中核对。确定保存吗？');
+    }
+  }
+  if (notices.length) showConfirm(notices.join('<br><br>'), save);
+  else save();
 }
 
 function deleteClass(id) {
@@ -6212,7 +7182,7 @@ function saveSettings() {
   for (const key of Object.keys(DEFAULT_EVENING_CARE_RATES)) {
     const input = document.getElementById(`setCareRate_${key}`);
     if (!input.checkValidity() || !Number.isSafeInteger(input.valueAsNumber)) {
-      showAlert('晚托收费请输入大于或等于 0 的整数');
+      showAlert('晚自习月费请输入大于或等于 0 的整数');
       return;
     }
     eveningCareRates[key] = input.valueAsNumber;
@@ -6288,7 +7258,7 @@ function showToast(msg) {
 }
 
 // ========== 使用说明 ==========
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.5.0';
 
 function openHelp() {
   const el = document.getElementById('helpOverlay');
@@ -6303,6 +7273,7 @@ function closeHelp() {
 
 function renderHelp() {
   const cfg = getConfig();
+  const studyRates = getEveningCareRates();
   const priceRows = GRADE_ORDER.map(g => {
     const row = cfg.prices[g] || {};
     return '<tr><td>' + g + '</td><td>' + (row['1v3'] != null ? '¥' + row['1v3'] : '—') + '</td><td>' + (row['1v1'] != null ? '¥' + row['1v1'] : '—') + '</td></tr>';
@@ -6318,8 +7289,8 @@ function renderHelp() {
     <h2>🚀 三步开始使用</h2>
     <ol>
       <li><strong>填教师信息与学期</strong>：进入「⚙️ 设置」填写姓名、联系方式，设置学期名称与起止日期。</li>
-      <li><strong>加学生 + 排课</strong>：在「✏️ 课程编辑」添加学生（选年级、1v3/1v1、课时费会自动带出），再点「➕ 添加课程」排课，可一次多选星期，也可切到「单次加课」用日历点日期加临时课。</li>
-      <li><strong>登记课包</strong>：进入「📦 课包消课」登记家长购买的课包，之后每上一节课就消一次课（作业/自习按 0.5 节），系统自动算剩余课时和能排到哪天。</li>
+      <li><strong>添加学生和排课</strong>　在「课程管理」点「学生管理」添加学生。选中「学生课表」里的姓名，点「＋ 添加课」即可为这名学生排课。月课表还可以先点日期，再点「＋ 当天加课」。</li>
+      <li><strong>登记课包</strong>　在「课包消课」登记购买的课时。上完课后勾选实际消耗的课次，就能看到剩余课时和预计用完日期。</li>
     </ol>
     <div class="help-tip">第一次用建议先看一遍「📦 课包消课」和「🖨️ 导出课表」两节，这两块是日常最常用的。</div>
 
@@ -6329,20 +7300,36 @@ function renderHelp() {
       <tbody>
         <tr><td>📅 今日课程</td><td>只看今天要上的课，含时间、学生、科目、同堂人数；每节课可直接点「请假」</td></tr>
         <tr><td>🗓️ 课表</td><td>切换周课表、月课表和全部排课。月课表点选日期可查看当天课程，点课程可编辑或调课。</td></tr>
-        <tr><td>✏️ 课程编辑</td><td>管理学生和课程，查看调课前后的日期、时间以及原因备注。</td></tr>
-        <tr><td>👨‍🎓 学生课表</td><td>查看和管理单个学生的周课表或月课表，可导出发给家长。</td></tr>
+        <tr><td>✏️ 课程管理</td><td>按学生、单次或每周重复、上课或晚自习、状态筛选。展开「调课记录」查看前后时间和原因。</td></tr>
+        <tr><td>👨‍🎓 学生课表</td><td>选学生后可以直接加课、编辑周课表或月课表，或导出课表发给家长。</td></tr>
         <tr><td>👤 学生信息表</td><td>每个学生的详细档案：生日、学校班级、喜好、薄弱项、课包剩余，可打印 / 导出长图</td></tr>
-        <tr><td>💰 收入统计</td><td>日薪 / 月薪 / 实薪、平均时薪、按学生和课程的收入明细</td></tr>
+        <tr><td>💰 收入统计</td><td>按月查看学生的上课与晚自习收入，核对每次的分摊费用，分别登记实际收款</td></tr>
         <tr><td>📦 课包消课</td><td>登记课包、按课时消课（1 节 / 0.5 节）、剩余课时、预计排到什么时候</td></tr>
         <tr><td>⚙️ 设置</td><td>教师信息、学期、价格表、课包规则、活动管理、同堂上限、恢复演示数据</td></tr>
       </tbody>
     </table>
 
-    <h2>👥 同时段多人（1vN 同堂 / 作业自习）</h2>
+    <h2>周课表、颜色与考试校历</h2>
+    <p>周课表按开始时间和时长定位。手机左右滑动看整周，同时段的课并排显示。点击课程可编辑或调课。</p>
+    <p>在添加或编辑课程时展开「课表颜色」，或在学生档案选择颜色。学生的全部课次使用同一颜色。</p>
+    <p>在「课表」选择「考试校历」，按学校、年级、考试类型或年份查询。选中月历日期可以添加考试，暂定日期可在通知确认后编辑。市级日程与校内安排分别标注。</p>
+    <h2>收入与收款</h2>
+    <p>在学生档案或单独月付的晚自习里设置缴费日。每月 15 日缴费时，一期为本月 15 日到下月 14 日，月费均摊至这一期未取消的晚自习。每个月只计算落在当月的课次。</p>
+    <p>「收入统计」可以切换月份。展开学生明细可核对每次的费用和缴费周期。点击「登记实收」填写该学生当月上课、晚自习实际交款的合计金额。修改排课不影响已登记的实收。</p>
+    <h2>上课与晚自习</h2>
+    <p>在「课程管理」点「添加课程」，先选「上课」或「晚自习」。两种安排都可以单次添加或每周重复。</p>
+    <ul>
+      <li><strong>上课</strong>　选择科目和时间，每次默认扣 1 课时。</li>
+      <li><strong>晚自习 · 课包扣课时</strong>　可以填写作业内容。默认每次扣 0.5 课时，可以改。旧版写作业课程仍按原课时处理。</li>
+      <li><strong>晚自习 · 单独月付</strong>　晚上 ¥${studyRates.base}/月，含午托 ¥${studyRates.base + studyRates.lunch}/月，晚饭另加 ¥${studyRates.dinner}/月。月费按缴费周期内的有效晚自习次数均摊，按课次日期计入收入，不消耗课包。</li>
+      <li>同一学生可以同时有这两种晚自习。修改收费方式会保留已登记的消课，需退回课时时请在「消课记录」取消对应勾选并保存。</li>
+    </ul>
+
+    <h2>👥 同时段多人上课与晚自习</h2>
     <p>晚上写作业、自习常常同时带好几个学生，所以时间重叠<strong>不算冲突</strong>：</p>
     <ul>
-      <li>添加课程时选择<strong>「✍️ 作业 / 自习」</strong>形式，这类课可以与其他课程任意时间重叠，不会提示冲突。</li>
-      <li>选择<strong>「📖 上课」</strong>形式时，同一时段允许多名学生一起上（1v2、1v3 都正常），只有超过「⚙️ 设置 → 👥 同堂上课上限」（默认 3 人）才会提醒。</li>
+      <li>添加课程时选择<strong>「晚自习」</strong>形式，这类课可以与其他课程任意时间重叠，不会提示冲突。</li>
+      <li>选择<strong>「上课」</strong>形式时，同一时段允许多名学生一起上（1v2、1v3 都正常），只有超过「⚙️ 设置 → 👥 同堂上课上限」（默认 3 人）才会提醒。</li>
       <li>今日课程里，同一时段的多人会显示「<strong>1v2 同堂</strong>」标记，方便一眼看出这个时段带了几个人。</li>
       <li>时薪按<strong>实际占用时长</strong>去重计算：同堂 3 人上 2 小时，时长只算 2 小时，不会算成 6 小时。</li>
     </ul>
@@ -6360,16 +7347,16 @@ function renderHelp() {
     </ol>
     <h3>3. 消课（按课时，支持半节）</h3>
     <ol>
-      <li>点课包上的「✅ 消课记录」，系统会列出<strong>购买日到今天的所有排课</strong>。</li>
+      <li>点课包上的「✅ 消课记录」，系统会列出<strong>购买日到今天需要扣课时的排课</strong>。</li>
       <li>第一次打开会自动把已上过的课<strong>全部勾选</strong>，实际没上的取消勾选即可。</li>
-      <li>每节课右侧可以选消 <strong>1 节</strong> 或 <strong>0.5 节</strong>：完整一节课消 1 节，晚上作业/自习一般消 0.5 节。课程本身也带默认课时（作业/自习课默认 0.5 节）。</li>
+      <li>可逐节修改扣减课时。单独月付的晚自习不会被自动勾选，也不会占用普通课时。</li>
       <li>同一天的多次课分别勾选。排课有误时可在该行点「删除课程」，已保存的消课记录可另外核对和修改。</li>
       <li>课外的加课用「补充消课日期」手动添加，同样可选消耗课时。</li>
       <li>课包卡片上如果出现「有 N 节课时还没登记消课」，点「去补登」即可。</li>
     </ol>
     <h3>4. 预计能排到什么时候</h3>
     <ul>
-      <li>系统按学生已排的固定课和单次课推算，遇到请假或删除的课会顺延。</li>
+      <li>系统只按需要扣课时的固定课和单次课推算，遇到请假或删除的课会顺延。</li>
       <li>已排课不足时，会沿用最后一周的固定时段继续推算。打开「查看全部排课」可看到已排日期和待排的推算日期。</li>
       <li>剩余 ≤ 3 次时卡片会橙色提醒续费。</li>
     </ul>
@@ -6387,7 +7374,7 @@ function renderHelp() {
     <p>给每个学生单独生成一份详细信息表，适合自己备课备查或打印留存。入口有两个：</p>
     <ul>
       <li>「👨‍🎓 学生课表」选中学生后，点右下角「👤 学生信息表」；</li>
-      <li>「✏️ 课程编辑 → 学生管理」里每个学生的「👤 档案」按钮。</li>
+      <li>「✏️ 课程管理 → 学生管理」里每个学生的「👤 档案」按钮。</li>
     </ul>
     <p>档案内容包括：<strong>基本信息</strong>（生日自动算周岁、性别、学校、班级、班主任、年级）、<strong>联系方式</strong>（家长称呼、电话）、<strong>喜好</strong>（喜欢 / 不喜欢、介意的）、<strong>学习情况</strong>（知识点薄弱项，每行一条）、<strong>当前课程</strong>（固定课 + 未来单次加课，标注未开始 / 已结束 / 已冲掉次数）、<strong>课包剩余</strong>、<strong>备注补充</strong>。没有填的信息会显示「待补充」。</p>
     <p>信息在「添加 / 编辑学生」弹窗下方的<strong>「📋 详细档案」</strong>区域填写；档案预览页里也能直接点「✏️ 编辑这份档案」，保存后档案自动刷新。支持「🖼️ 导出长图」和「🖨️ 打印 / 保存PDF」。</p>
@@ -6423,13 +7410,13 @@ function renderHelp() {
     <h3>课表里看不到课？</h3>
     <p>检查三个地方：课程是否设置了「课程开始/结束日期」且包含今天；该课是否被标记为请假/冲课；学生是否选对。</p>
     <h3>为什么剩余课时不会自动减？</h3>
-    <p>进入课包的「消课记录」，逐节勾选已上过的课并保存。第一次打开会自动勾选购买日以来的排课。</p>
+    <p>进入课包的「消课记录」，逐节勾选已上过的课并保存。第一次打开会自动勾选购买日以来需要扣课时的排课。</p>
     <h3>请假了要改课表吗？</h3>
-    <p>不用删课。最快的方式：在「📅 今日课程」里对着那节课直接点「请假」，当天就会自动选好；也可以在「✏️ 课程编辑」里对这门课点「请假/冲课」，选原因（请假 / 调课 / 节假日 / 其他）。那天就不会出现在课表和统计里，也会从课包推算中顺延。</p>
+    <p>不用删课。最快的方式：在「📅 今日课程」里对着那节课直接点「请假」，当天就会自动选好；也可以在「✏️ 课程管理」里对这门课点「请假/冲课」，选原因（请假 / 调课 / 节假日 / 其他）。那天就不会出现在课表和统计里，也会从课包推算中顺延。</p>
     <h3>晚上带好几个学生写作业，时间重叠会报冲突吗？</h3>
-    <p>不会。把课程形式设为「✍️ 作业 / 自习」就完全不参与冲突检测；上课类课程同一时段最多到「同堂上限」（默认 1v3）才提醒。若你把上限改成别的值，提醒阈值会跟着变。</p>
+    <p>不会。把课程形式设为「晚自习」就完全不参与冲突检测；上课类课程同一时段最多到「同堂上限」（默认 1v3）才提醒。若你把上限改成别的值，提醒阈值会跟着变。</p>
     <h3>临时加一节课怎么弄？</h3>
-    <p>「➕ 添加课程」→ 切到「单次加课」→ 在日历上点一个或多个日期（可识别法定节假日）→ 保存。</p>
+    <p>在学生月课表选好日期，点「＋ 当天加课」，填好内容和时间后保存。一次加多个日期时，从「课程管理」点「添加课程」，选「单次加课」再多选日期。</p>
     <div class="help-ver">${cfg.productName} v${APP_VERSION} · 公开演示</div>
   `;
 }
