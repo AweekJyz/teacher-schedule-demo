@@ -1975,12 +1975,58 @@ body:has(#modalOverlay.show) .toast { visibility:hidden; }
 
 /* 预览内课程操作弹窗 */
 #exportActionOverlay { z-index: 3000; }
+#exportActionBox { min-width: 0; max-width: 100%; }
+.lesson-note-text {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.lesson-note-preview {
+  margin-top: 3px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.lesson-note-panel {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.lesson-note-panel .lesson-note-text { margin-top: 6px; max-height: 9em; overflow-y: auto; }
+.lesson-note-header { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; }
+.lesson-note-dialog {
+  position: fixed;
+  inset: 0;
+  padding: 14px;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: rgba(0,0,0,.4);
+  border: 0;
+  z-index: 3500;
+}
+.lesson-note-dialog[open] { display: flex; align-items: center; justify-content: center; }
+.lesson-note-dialog::backdrop { background: transparent; }
+.lesson-note-dialog .modal { overflow-wrap: anywhere; }
+.lesson-note-dialog h3 { margin-bottom: 6px; }
+.lesson-note-dialog .form-group { margin: 16px 0 6px; }
+.lesson-note-dialog textarea { min-height: 108px; font-size: 16px; }
+.lesson-note-dialog .btn { min-height: 42px; }
 .expa-box {
   background: var(--card-bg, #fff);
   border-radius: 14px;
   padding: 22px;
   width: 100%;
   max-width: 380px;
+  max-height: 88vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
   box-shadow: 0 8px 40px rgba(0,0,0,0.18);
 }
 .expa-title { font-size: 16px; font-weight: 700; color: var(--text-primary, #1f2d3d); }
@@ -2214,6 +2260,74 @@ body.exporting .confirm-overlay { z-index: 3000; }
   color: var(--text-secondary);
   font-size: 12px;
 }
+.record-note { font-size:13px; color:var(--text-secondary); line-height:1.5; overflow-wrap:anywhere; white-space:pre-wrap; }
+.settlement-actions,.consume-actions,.unit-picker { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.settlement-actions { margin:12px 0; }
+.settlement-row { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; border-top:1px solid var(--border); padding:12px 0; }
+.settlement-row strong { overflow-wrap:anywhere; }
+.settlement-row small { display:block; margin-top:5px; color:var(--text-secondary); font-size:13px; }
+.settlement-row .btn { flex:none; }
+.settlement-card .ledger-line>b { color:var(--primary-dark); }
+.opening-hint { margin:0 0 14px; }
+#modalContent:has(#pkgMode),#modalContent:has(#consumeListWrap) {max-width:560px;}
+#modalContent:has(#pkgMode) .form-group,.consume-extra .form-group { min-width:0; }
+#modalContent .form-group[hidden],.unit-picker input[hidden] { display:none; }
+#modalClassForm .class-units { display:grid; grid-template-columns:minmax(60px,1.4fr) repeat(4,1fr); gap:5px; }
+#modalClassForm .class-units .btn { padding:7px 3px; min-height:38px; }
+#modalClassForm .class-units input { width:100%; padding-inline:6px; }
+#consumeListWrap .consume-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 10px; padding:12px; }
+#consumeListWrap .record-note { grid-column:1/-1; padding:5px 8px; border-left:3px solid var(--primary); background:rgba(255,255,255,.65); }
+.manual-entry {display:grid;grid-template-columns:110px minmax(0,1fr);gap:7px;}
+.manual-entry input {display:block;background:white;color:var(--text);width:100%;min-width:0;padding:7px 4px;border-radius:6px;border:1px solid var(--border);font:inherit;}
+.manual-entry label {min-width:0;}
+@media(max-width:400px){.manual-entry {grid-template-columns:1fr;}}
+.consume-actions { grid-column:1/-1; justify-content:flex-end; }
+.consume-actions:empty { display:none; }
+.consume-actions .btn { min-height:32px; }
+.consume-lesson { line-height:1.55; overflow-wrap:anywhere; cursor:pointer; }
+.consume-lesson input { width:17px; height:17px; accent-color:var(--primary); }
+.unit-picker select,.unit-picker input { min-width:0; width:95px; font-size:14px; min-height:36px; padding:5px; border:1px solid var(--border); border-radius:7px; background:var(--card-bg); color:var(--text); }
+.unit-picker input:invalid { border-color:#c62828; }
+.consume-row .unit-picker { flex-direction:column; }
+.consume-extra { padding:10px 0; border-top:1px solid var(--border); margin-top:10px; }
+.consume-extra summary { cursor:pointer; color:var(--primary-dark); font-size:14px; font-weight:600; padding:5px 0; }
+.consume-extra[open] summary { margin-bottom:10px; }
+#modalContent:is(:has(#pkgMode),:has(#consumeListWrap)) .modal-actions { position:sticky; bottom:-28px; padding:12px 0; background:var(--card-bg); z-index:1; }
+@media(max-width:540px) {
+  #modalContent:is(:has(#pkgMode),:has(#consumeListWrap)) {padding:16px;}
+  #modalContent:is(:has(#pkgMode),:has(#consumeListWrap)) .modal-actions {bottom:-16px;}
+  #modalContent:is(:has(#pkgMode),:has(#consumeListWrap)) .modal-actions .btn {flex:1;min-height:42px;}
+  #modalClassForm .class-units { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #modalClassForm .class-units input {grid-column:1/-1;}
+  .unit-picker select,.unit-picker input { font-size:16px; min-height:42px; }
+  .consume-actions .btn {min-height:39px;}
+  #consumeListWrap .consume-row {padding:9px;gap:6px;}
+  .consume-lesson {align-items:flex-start;}
+  .consume-lesson input {margin-top:3px;}
+  .settlement-row {flex-wrap:wrap;}
+  .settlement-card .ledger-line {flex-wrap:wrap;}
+}
+@media screen and (max-width:599px) {
+  .app-header { padding:10px 12px; }
+  .app-header h1 { font-size:17px;flex-wrap:wrap; }
+  .app-header h1 .btn { white-space:nowrap; }
+  .app-header .term-badge { display:inline-block;white-space:nowrap;margin-left:3px; }
+  .tab-bar { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px;overflow:visible; }
+  .tab-bar button { min-width:0;min-height:39px;padding:5px 2px;font-size:clamp(11px,3.35vw,12px);white-space:normal; }
+  .stat-grid.package-stats {grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-bottom:10px;}
+  .package-stats .stat-card {padding:12px 2px;}
+  .package-stats .stat-value {font-size:19px;overflow-wrap:anywhere;}
+  .package-stats .stat-label {font-size:12px;}
+  .demo-notice {line-height:1.5;}
+  .settlement-actions .btn,.settlement-row .btn {min-height:38px;}
+  #modalContent:has(#pkgMode) .form-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  #modalContent:has(#pkgMode) .form-group input, #modalContent:has(#pkgMode) .form-group select {min-width:0;max-width:100%;padding-inline:6px; font-size:16px;}
+}
+@media screen and (max-width:380px) {
+  #modalContent:has(#pkgMode) .form-row {display:flex;flex-direction:column;gap:0;}
+  .app-header h1 .term-badge {display:none;}
+}
+
 .consume-checked {
   background: var(--primary-light);
 }
@@ -2456,7 +2570,7 @@ function ensurePackages(data) {
     if (!Array.isArray(p.consumptions)) {
       if (Array.isArray(p.consumedDates)) {
         p.consumptions = p.consumedDates.map(d =>
-          typeof d === 'string' ? { date: d, units: 1 } : { date: d.date, units: d.units != null ? d.units : 1 }
+          typeof d === 'string' ? { date: d, units: 1 } : { ...d, units: d.units ?? 1 }
         );
       } else {
         p.consumptions = [];
@@ -2758,6 +2872,83 @@ function courseText(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => chars[char]);
 }
 
+// 固定课沿用旧版 notes 作为默认内容，每个日期可以单独改写（包括清空）。
+function lessonNoteTarget(cls, date) {
+  if (cls && cls.type !== 'once' && date && getSkipEntry(cls, date)?.reason === '调课') {
+    return findRescheduledOccurrence(cls, date) || cls;
+  }
+  return cls;
+}
+
+function courseNote(cls, date) {
+  const target = lessonNoteTarget(cls, date);
+  if (!target) return '';
+  const override = target.type !== 'once' && date ? target.lessonNotes?.[date] : null;
+  return typeof override === 'string' ? override : String(target.notes ?? '');
+}
+
+function lessonNotePreview(cls, date) {
+  const note = courseNote(cls, date);
+  return note ? `<span class="lesson-note-text lesson-note-preview">${courseText(note)}</span>` : '';
+}
+
+function setLessonNote(cls, date, value) {
+  const target = lessonNoteTarget(cls, date);
+  if (!target) return;
+  if (target.type === 'once' || !date) {
+    target.notes = value;
+    return;
+  }
+  const notes = { ...target.lessonNotes };
+  if (value === courseNote(target)) delete notes[date];
+  else notes[date] = value;
+  if (Object.keys(notes).length) target.lessonNotes = notes;
+  else delete target.lessonNotes;
+}
+
+// 独立弹窗保留消课草稿，保存后只刷新原来的列表。
+function openLessonNote(classId, date, onSaved) {
+  const cls = lessonNoteTarget(state.classes.find(c => c.id === classId), date);
+  if (!cls || document.querySelector('.lesson-note-dialog')) return;
+  const once = cls.type === 'once';
+  const day = once ? cls.date : date;
+  if (!day) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'lesson-note-dialog';
+  dialog.setAttribute('aria-labelledby', 'lessonNoteTitle');
+  dialog.innerHTML = `<form class="modal">
+    <h3 id="lessonNoteTitle">本节课备注</h3>
+    <p class="schedule-meta">${courseText(getStudentName(cls.studentId))} · ${courseText(scheduleSubject(cls))}<br>
+      ${courseText(day)}　${courseText(cls.startTime)}–${getEndTime(cls.startTime, cls.duration)}</p>
+    <div class="form-group">
+      <label for="lessonNoteInput">上课内容</label>
+      <textarea id="lessonNoteInput" rows="4" autofocus placeholder="例如，一次函数图像与本周错题讲解"></textarea>
+    </div>
+    ${once ? '' : '<div class="lesson-note-header"><span class="class-form-hint">只改本次，其他日期不变。</span><button type="button" class="btn btn-outline btn-sm" data-reset>恢复默认</button></div>'}
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" data-cancel>取消</button>
+      <button type="submit" class="btn btn-primary">保存备注</button>
+    </div>
+  </form>`;
+  const input = dialog.querySelector('textarea');
+  input.value = courseNote(cls, day);
+  if (!once) dialog.querySelector('[data-reset]').onclick = () => { input.value = courseNote(cls); };
+  const dismiss = () => { dialog.close?.(); dialog.remove(); };
+  dialog.onclose = () => dialog.remove();
+  dialog.querySelector('[data-cancel]').onclick = dismiss;
+  dialog.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    setLessonNote(cls, day, input.value.trim());
+    saveState();
+    dismiss();
+    render();
+    onSaved?.(courseNote(cls, day));
+  };
+  document.body.appendChild(dialog);
+  if (dialog.showModal) dialog.showModal();
+  else { dialog.setAttribute('open', ''); input.focus(); }
+}
+
 function isClassActiveToday(cls) {
   const todayStr = getTodayStr();
   // 单次课：只在指定日期当天有效
@@ -2886,10 +3077,10 @@ function getClassCreditUnits(cls) {
   return cls.mode === 'homework' ? 0.5 : 1;
 }
 
-// 课时数显示（支持 0.25，去掉多余小数位）
+// 课时数显示（保留两位小数）
 function formatUnits(n) {
   const v = Math.round((Number(n) || 0) * 100) / 100;
-  return Number.isInteger(v) ? String(v) : String(v);
+  return String(v);
 }
 
 // 两节课时间是否重叠
@@ -3135,7 +3326,7 @@ function renderToday() {
             <span class="subject-badge" style="background:${sc.bg};color:${sc.text}">${courseText(scheduleSubject(c))}</span>
             ${c.type === 'once' ? `<span class="subject-badge" style="background:#E3F2FD;color:#1565C0">${isMovedCourse(c) ? '调课' : '单次加课'}</span>` : ''}
             ${modeTag}${concurrTag}
-            ${c.notes ? `<div class="class-meta">${c.notes}</div>` : `<div class="class-meta">${student && student.parentName ? student.parentName : ''}${student && student.phone ? ' · ' + student.phone : ''}</div>`}
+            <div class="class-meta">${lessonNotePreview(c, todayDate) || courseText([student?.parentName, student?.phone].filter(Boolean).join(' · '))}</div>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <div class="class-duration">${formatDuration(c.duration)}</div>
@@ -3492,7 +3683,8 @@ function renderWeekEvent(event, date, origin, minutes, studentId, colors) {
   if (cls.mode === 'homework') tags.push(studyBillingLabel(cls));
   const name = studentId ? subject : (cls.duration < 60 ? `${who} · ${subject}` : who);
   const meta = studentId ? tags : [subject, ...tags];
-  const label = courseText([date, `${cls.startTime}–${endTime}`, who, subject, ...tags].join(' · '));
+  const note = courseNote(cls, date);
+  const label = courseText([date, `${cls.startTime}–${endTime}`, who, subject, ...tags, note].filter(Boolean).join(' · '));
   return `<button type="button" class="week-event${cls.duration < 60 ? ' short' : ''}${cls.duration < 30 ? ' tiny' : ''}"
     data-date="${date}" data-class-id="${courseText(cls.id)}" title="${label}" aria-label="${label}"
     style="top:${(start - origin) * 100 / minutes}%;height:${(end - start) * 100 / minutes}%;
@@ -3502,6 +3694,7 @@ function renderWeekEvent(event, date, origin, minutes, studentId, colors) {
     <span class="week-name">${courseText(name)}</span>
     <span class="week-event-time">${cls.startTime}<span class="week-event-end">–${endTime}</span></span>
     ${meta.length ? `<span class="week-meta">${courseText(meta.join(' · '))}</span>` : ''}
+    ${note && cls.duration >= 75 ? `<span class="week-meta">${courseText(note)}</span>` : ''}
   </button>`;
 }
 
@@ -3605,7 +3798,7 @@ function renderAllSchedules() {
   const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
   allSchedulePage = Math.max(0, Math.min(allSchedulePage, pageCount - 1));
   const visibleRows = rows.slice(allSchedulePage * pageSize, (allSchedulePage + 1) * pageSize);
-  const packages = state.packages.filter(p => !filter.studentId || p.studentId === filter.studentId);
+  const packages = state.packages.filter(p => !isSettlement(p) && (!filter.studentId || p.studentId === filter.studentId));
   return `<div class="card">
     <div class="section-header"><div class="card-title">全部排课</div><button class="btn btn-primary btn-sm" onclick="openClassModal(undefined, { studentId: allScheduleFilter?.studentId })">添加课程</button></div>
     <form class="schedule-filter" onsubmit="applyAllScheduleFilter(event)">
@@ -3619,6 +3812,7 @@ function renderAllSchedules() {
     ${visibleRows.length ? visibleRows.map(({ cls, date }) => `<div class="list-item"><div class="list-item-info">
       <div class="li-title">${date} ${cls.startTime}–${getEndTime(cls.startTime, cls.duration)}</div>
       <div class="li-subtitle">${courseText(getStudentName(cls.studentId))} · ${courseText(scheduleSubject(cls))}${cls.mode === 'homework' ? ' · ' + studyBillingLabel(cls) : ''}${isMovedCourse(cls) ? ' · 调课' : ''}</div>
+      ${lessonNotePreview(cls, date)}
     </div><button class="btn btn-outline btn-sm" onclick="showExportActions('${cls.id}','${date}')">管理</button></div>`).join('') : '<div class="empty-state">所选日期内没有课程</div>'}
     ${pageCount > 1 ? `<div class="schedule-pagination"><button class="btn btn-outline btn-sm" onclick="changeAllSchedulePage(-1)" ${allSchedulePage === 0 ? 'disabled' : ''}>上一页</button>
       <span>${allSchedulePage + 1} / ${pageCount}</span><button class="btn btn-outline btn-sm" onclick="changeAllSchedulePage(1)" ${allSchedulePage + 1 === pageCount ? 'disabled' : ''}>下一页</button></div>` : ''}
@@ -3878,7 +4072,7 @@ function renderStudentCalendar(studentClasses, showStudent = false) {
       const sc = calendarColors.get(c.studentId) || STUDENT_PALETTES[0];
       return `<button class="day-agenda-row" style="--event-dot:${sc.border};background:${sc.bg};color:${sc.text}" onclick="showExportActions('${c.id}','${day}')">
         <span class="day-agenda-time">${c.startTime}–${getEndTime(c.startTime, c.duration)}</span>
-        <span>${showStudent ? `${courseText(getStudentName(c.studentId))} · ` : ''}${courseText(scheduleSubject(c))}${c.mode === 'homework' ? ' · ' + studyBillingLabel(c) : ''}${isMovedCourse(c) ? ' · 调课' : ''}</span><span class="day-agenda-edit">管理 ›</span></button>`;
+        <span>${showStudent ? `${courseText(getStudentName(c.studentId))} · ` : ''}${courseText(scheduleSubject(c))}${c.mode === 'homework' ? ' · ' + studyBillingLabel(c) : ''}${isMovedCourse(c) ? ' · 调课' : ''}${lessonNotePreview(c, day)}</span><span class="day-agenda-edit">管理 ›</span></button>`;
     }).join('')}
     ${skipped.map(({ cls, entry }) => `<button class="day-agenda-row day-agenda-skip" style="--event-dot:${calendarColors.get(cls.studentId)?.border || 'var(--border)'}" onclick="showExportActions('${cls.id}','${day}')">
       <span class="day-agenda-time">${cls.startTime}</span><span>${showStudent ? `${courseText(getStudentName(cls.studentId))} · ` : ''}${courseText(scheduleSubject(cls))} · ${courseText(entry.reason)}</span><span class="day-agenda-edit">详情 ›</span></button>`).join('')}
@@ -4012,6 +4206,7 @@ function buildStudentProfile(student) {
     pkgHtml = `<span class="prof-empty">暂未登记课包</span>`;
   } else {
     pkgHtml = pkgs.map(p => {
+      if (isSettlement(p)) return `<div><strong>${settlementName(p)}</strong> · 每课时 ${money(toCents(p.unitPrice))} · 已上 ${formatUnits(getPackageConsumed(p))} 节</div>`;
       const total = getPackageTotal(p);
       const remaining = Math.round((total - getPackageConsumed(p)) * 100) / 100;
       return `<div style="margin-bottom:6px">
@@ -4419,11 +4614,19 @@ function showExportActions(classId, dateStr) {
   const history = (state.reschedules || []).filter(move =>
     move.classId === classId || (move.sourceClassId === classId && move.from.date === dateStr));
   const movedClass = findRescheduledOccurrence(cls, dateStr);
+  const noteDay = isOnce ? cls.date : dateStr;
+  const note = courseNote(cls, noteDay);
 
   let html = `
     <div class="expa-box">
       <div class="expa-title">${courseText(scheduleSubject(cls))} · ${cls.startTime}-${endTime}</div>
       <div class="expa-sub">${student ? courseText(student.name) + ' · ' : ''}${when}${cls.mode === 'homework' ? ' · ' + studyBillingLabel(cls) : ''}</div>
+      ${noteDay && !entry ? `<div class="lesson-note-panel">
+        <div class="lesson-note-header"><strong>本节上课内容</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="editLessonNote">${note ? '编辑备注' : '添加备注'}</button>
+        </div>
+        ${note ? `<div class="lesson-note-text">${courseText(note)}</div>` : ''}
+      </div>` : ''}
       ${history.length ? `<div class="move-history">${history.map(renderMoveRecord).join('')}</div>` : ''}
   `;
 
@@ -4460,6 +4663,8 @@ function showExportActions(classId, dateStr) {
   `;
 
   document.getElementById('exportActionBox').innerHTML = html;
+  const editNote = document.getElementById('editLessonNote');
+  if (editNote) editNote.onclick = () => openLessonNote(classId, noteDay, () => showExportActions(classId, dateStr));
   document.getElementById('exportActionOverlay').classList.add('show');
 }
 
@@ -4534,6 +4739,8 @@ function saveReschedule(event, classId) {
     Object.assign(target, dateFields);
   } else {
     target = { ...cls, ...dateFields, id: genId('c'), rescheduledFrom: { classId: cls.id, date: from.date } };
+    target.notes = courseNote(cls, from.date);
+    delete target.lessonNotes;
     delete target.skipDates;
     cls.skipDates = [...getSkipEntries(cls).filter(entry => entry.date !== from.date), { date: from.date, reason: '调课' }];
     state.classes.push(target);
@@ -4702,6 +4909,15 @@ function incomeReport(month = getTodayStr().slice(0, 7), today = getTodayStr()) 
   const students = state.students.map(student => {
     const plan = student.eveningCare;
     const courses = byStudent.get(student.id);
+    const plans = (state.packages || []).filter(p => p.studentId === student.id);
+    const charges = new Map();
+    for (const p of plans.filter(isSettlement)) {
+      for (const item of getPkgConsumptions(p)) {
+        if (!item.classId) continue;
+        const key = currentLesson(item);
+        charges.set(packageOccurrenceKey(key.id,key.date), {plan:p,entry:item});
+      }
+    }
     const rate = toCents(getStudentRate(student));
     const cycles = new Map();
     const monthly = courses.filter(isMonthlyStudy);
@@ -4717,9 +4933,11 @@ function incomeReport(month = getTodayStr().slice(0, 7), today = getTodayStr()) 
       }
     }
     const receipt = student.monthlyReceipts?.[month] || {};
+    const collected = lessonPayments(student.id, month);
     const paid = key => Number.isSafeInteger(receipt[key]) && receipt[key] >= 0 ? receipt[key] : null;
     const row = { student, rate, lessons: [], cycles: [...cycles.values()], tutoring: 0, credits: 0, monthly: 0, amount: 0, elapsed: 0, done: 0, minutes: 0,
-      paidTutoring: paid('tutoring'), paidStudy: paid('study'), note: typeof receipt.note === 'string' ? receipt.note : '' };
+      collected, manualTutoring: paid('tutoring'), manualStudy: paid('study'),
+      paidTutoring: paid('tutoring') ?? collected.tutoring, paidStudy: paid('study') ?? collected.study, note: typeof receipt.note === 'string' ? receipt.note : '' };
     row.recorded = row.paidTutoring !== null || row.paidStudy !== null;
     row.bought = (state.packages || []).filter(p => p.studentId === student.id && p.purchaseDate?.slice(0,7) === month)
       .reduce((sum, p) => sum + toCents(getPackagePrice(p)), 0);
@@ -4734,7 +4952,17 @@ function incomeReport(month = getTodayStr().slice(0, 7), today = getTodayStr()) 
         // 除不尽的尾分按日期顺序补入前几次，整期合计精确等于月费。
         cents = Math.floor(cycle.fee / cycle.count) + Number(index < cycle.fee % cycle.count);
       }
-      const lesson = { cls, date, kind, cents, units, cycle, elapsed: date <= today };
+      // 已登记的后付费按本节实际课时。仅有一种后付费方案时，待上课也按该方案估算。
+      let charge;
+      if (kind !== 'monthly') {
+        charge = charges.get(packageOccurrenceKey(cls.id,date));
+        if (!charge && plans.length === 1 && isSettlement(plans[0]) && date >= (plans[0].trackingStart || plans[0].purchaseDate)) {
+          charge = {plan:plans[0], entry:{units}};
+        }
+        if (charge) cents = settlementAmount(charge.plan,charge.entry);
+      }
+      const lesson = { cls, date, kind, cents, units:charge?.entry.units ?? units, cycle, elapsed: date <= today,
+        settlement:charge ? settlementName(charge.plan) : '' };
       row.lessons.push(lesson);
       row[kind] += cents;
       row.amount += cents;
@@ -4760,6 +4988,13 @@ function changeIncomeMonth(delta) {
   render();
 }
 
+function receiptBreakdown(row) {
+  const sources = [['上课',row.collected.tutoring,row.manualTutoring], ['晚自习',row.collected.study,row.manualStudy]]
+    .filter(([,n]) => n != null);
+  if (!sources.length) return '';
+  return `<p class="ledger-note">逐笔收款 · ${sources.map(([title,n,v]) => title+' '+money(n)+(v != null ? '（已用手填合计）' : '')).join(' · ')}。手填月度合计会覆盖对应的逐笔合计，留空自动汇总。</p>`;
+}
+
 function editReceipt(id) {
   const report = incomeReport(incomeMonth || getTodayStr().slice(0, 7));
   const row = report.students.find(r => r.student.id === id);
@@ -4770,8 +5005,9 @@ function editReceipt(id) {
   modal.innerHTML = `<h3>登记实收 · ${courseText(row.student.name)}</h3>
     <p class="ledger-note">${report.month} 实际收到的月度合计，含预收款。留空表示未登记，填 0 表示已核对未收款。</p>
     <form id="receiptForm">
-      ${field('tutoring','上课实收',row.paidTutoring)}
-      ${field('study','晚自习实收',row.paidStudy)}
+      ${receiptBreakdown(row)}
+      ${field('tutoring','上课实收',row.manualTutoring)}
+      ${field('study','晚自习实收',row.manualStudy)}
       <p class="ledger-note">本月登记的课包应付 ${money(row.bought)}，本月起算的晚自习月费 ${money(row.billed)}。请按到账情况填写。</p>
       <div class="form-group"><label for="payment-note">备注</label><input id="payment-note" name="note" maxlength="240" placeholder="例如转账日期或分次付款情况" value="${courseText(row.note)}"></div>
       <div class="modal-actions"><button class="btn btn-outline" type="button" onclick="closeModal()">取消</button>
@@ -4793,7 +5029,7 @@ function editReceipt(id) {
       render();
       showToast('实收记录已更新');
     };
-    if (row.recorded && (row.paidTutoring !== null && record.tutoring == null || row.paidStudy !== null && record.study == null)) {
+    if (row.recorded && (row.manualTutoring !== null && record.tutoring == null || row.manualStudy !== null && record.study == null)) {
       showConfirm('有一项已登记的实收被清空。确认更新本月记录吗？', save);
     } else save();
   };
@@ -4823,18 +5059,19 @@ function renderIncomeStudent(row, colors = studentColorMap()) {
       <div class="ledger-col ledger-total"><span>全月合计</span><b>${money(row.amount)}</b><small>实收 ${row.recorded ? money((row.paidTutoring || 0) + (row.paidStudy || 0)) : '未登记'}</small></div>
     </div>
     ${missing ? '<p class="ledger-note ledger-alert">月费方案未设置，相关晚自习金额暂未计入。请在学生档案核对。</p>' : ''}
+    ${receiptBreakdown(row)}
     ${row.note ? `<p class="ledger-note">收款备注 · ${courseText(row.note)}</p>` : ''}
     <details class="ledger-details">
       <summary>${lessons.length ? `截至今日 ${money(row.elapsed)} · ${row.done} 次` : '费用明细'}<span>查看明细</span></summary>
       <div class="ledger-detail-body">
-        <p>上课 ${regular.length} 次 × ${money(row.rate)}　${money(row.tutoring)}</p>
+        <p>上课 ${regular.length} 次${regular.some(x=>x.settlement) ? ' · 按课时结算' : ' × '+money(row.rate)}　${money(row.tutoring)}</p>
         ${credit.length ? `<p>晚自习扣课时 ${credit.length} 次 · 共 ${formatUnits(credit.reduce((n, e) => n + e.units, 0))} 课时　${money(row.credits)}</p>` : ''}
         ${row.cycles.map(cycle => `<p>晚自习 · ${cycle.start} 至 ${cycle.end}<br>${student.eveningCare ? `${money(cycle.fee)} ÷ ${cycle.count} 次 ≈ ${money(Math.round(cycle.fee / cycle.count))}/次` : '月费待设置'} · 当月分摊 ${money(study.filter(x => x.cycle === cycle).reduce((s,x) => s + x.cents, 0))}</p>`).join('')}
         ${row.bought ? `<p>本月购课包应付 ${money(row.bought)} · 预收款不重复计入排课收入</p>` : ''}
         <p>全月时长 ${formatDuration(row.minutes)}${row.minutes ? ' · 平均每小时 ' + money(Math.round(row.amount * 60 / row.minutes)) : ''}</p>
-        ${lessons.map(({cls,date,cents,kind,elapsed,units}) => `<div class="ledger-event">
+        ${lessons.map(({cls,date,cents,kind,elapsed,units,settlement}) => `<div class="ledger-event">
           <time>${date.slice(5)} ${cls.startTime}</time>
-          <div>${courseText(scheduleSubject(cls))}<small>${kind === 'monthly' ? '月费分摊' : kind === 'credits' ? '扣 ' + formatUnits(units) + ' 课时' : '按次'} · ${formatDuration(cls.duration)}${elapsed ? '' : ' · 待上'}</small></div>
+          <div>${courseText(scheduleSubject(cls))}${courseNote(cls,date) ? `<small class="record-note">${courseText(courseNote(cls,date))}</small>` : ''}<small>${settlement ? settlement+' '+formatUnits(units)+' 节' : kind === 'monthly' ? '月费分摊' : kind === 'credits' ? '扣 ' + formatUnits(units) + ' 课时' : '按次'} · ${formatDuration(cls.duration)}${elapsed ? '' : ' · 待上'}</small></div>
           <b>${kind === 'monthly' && missing ? '待核对' : money(cents)}</b></div>`).join('')}
       </div>
     </details>
@@ -4916,7 +5153,23 @@ function getPkgActivities(pkg) {
 }
 
 // 课包总课时（含赠送 + 活动送课）
+const settlementLabels = { lesson: '次结', week: '周结', month: '月结' };
+function isSettlement(pkg) {
+  return !!pkg && Object.hasOwn(settlementLabels, pkg.settlement);
+}
+function settlementName(pkg) {
+  return isSettlement(pkg) ? settlementLabels[pkg.settlement] : '预付课包';
+}
+function openingUnits(pkg) {
+  return Number(pkg?.openingUnits) || 0;
+}
+function validUnits(n, allowZero = false) {
+  return Number.isFinite(n) && (allowZero ? n >= 0 : n > 0) && Number.isSafeInteger(Math.round(n * 100))
+    && Math.abs(n * 100 - Math.round(n * 100)) < 1e-7;
+}
+
 function getPackageTotal(pkg) {
+  if (isSettlement(pkg)) return 0;
   const s = getPkgSpecs().find(x => x.spec === pkg.spec);
   const specBonus = s ? (s.bonus || 0) : 0;
   const actBonus = getPkgActivities(pkg)
@@ -4927,6 +5180,7 @@ function getPackageTotal(pkg) {
 
 // 课包应付总价 = 单价 × 购买课时 → 最优折扣 → 立减
 function getPackagePrice(pkg) {
+  if (isSettlement(pkg)) return 0;
   let price = (pkg.unitPrice || 0) * pkg.spec;
   const acts = getPkgActivities(pkg);
   // 折扣类：取最优惠的一个
@@ -4958,7 +5212,7 @@ function getPkgConsumptions(pkg) {
 
 // 已消课时（可能带 0.5）
 function getPackageConsumed(pkg) {
-  return getPkgConsumptions(pkg).reduce((sum, x) => sum + (Number(x.units) || 0), 0);
+  return openingUnits(pkg) + getPkgConsumptions(pkg).reduce((sum, x) => sum + (Number(x.units) || 0), 0);
 }
 
 // 全部排课视图也复用日期展开逻辑，课包在展开前筛掉月付和零课时的课程。
@@ -5012,7 +5266,7 @@ function listScheduledOccurrences(classes, fromDate, toDate) {
 
 function getPackageScheduleStart(pkg, classes) {
   const starts = classes.map(cls => cls.type === 'once' ? cls.date : cls.startDate).filter(Boolean).sort();
-  return pkg.purchaseDate || starts[0] || shiftPackageDate(getTodayStr(), -29);
+  return pkg.trackingStart || pkg.purchaseDate || starts[0] || shiftPackageDate(getTodayStr(), -29);
 }
 
 function packageOccurrenceKey(classId, date) {
@@ -5033,6 +5287,11 @@ function packageLinkedCredits(records) {
 // 旧的按日期消课记录按上课时间顺序抵扣当天的课程。
 function packageCreditCoverage(pkg) {
   const records = getPkgConsumptions(pkg);
+  if (pkg.studentId) {
+    for (const other of state.packages || []) {
+      if (other.studentId === pkg.studentId && other.id !== pkg.id) records.push(...getPkgConsumptions(other));
+    }
+  }
   const linked = packageLinkedCredits(records);
   const byDate = new Map();
   for (const item of records) {
@@ -5079,7 +5338,7 @@ function projectPackageEnd(pkg) {
   const remaining = Math.max(0, getPackageTotal(pkg) - getPackageConsumed(pkg));
   const result = { type: 'usedUp', date: null, remaining, occurrences: [], scheduledUnits: 0, unplannedUnits: 0 };
   if (remaining <= 0.0001) return result;
-  const start = [getTodayStr(), pkg.purchaseDate || ''].sort().pop();
+  const start = [getTodayStr(), pkg.trackingStart || pkg.purchaseDate || ''].sort().pop();
   const classes = getStudentPackageClasses(pkg.studentId);
   const actual = collectPackageProjection(iteratePackageOccurrences(classes, start), remaining, packageCreditCoverage(pkg));
   if (actual.unplannedUnits <= 0.0001) {
@@ -5167,7 +5426,8 @@ function packageScheduleRow({ cls, date, units, appliedUnits }, status) {
   return `
     <div class="package-schedule-row">
       <div><strong>${formatDate(date)} ${DAY_NAMES[getDowFromDateStr(date)]}</strong><br>
-      <span>${courseText(time)} ${courseText(scheduleSubject(cls))}</span></div>
+      <span>${courseText(time)} ${courseText(scheduleSubject(cls))}</span>
+      ${courseNote(cls,date) ? `<div class="record-note">${courseText(courseNote(cls,date))}</div>` : ''}</div>
       <span>${status} · ${formatUnits(units)} 节${applied}</span>
     </div>
   `;
@@ -5178,22 +5438,26 @@ function renderPackages() {
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
         <div class="card-title">📦 课包消课</div>
-        <button class="btn btn-primary btn-sm" onclick="openPackageModal()">➕ 登记课包</button>
+        <button class="btn btn-primary btn-sm" onclick="openPackageModal()">＋ 登记收费</button>
       </div>
       <div style="font-size:13px;color:var(--text-secondary)">
-        课包 = 家长购买的课时（买十送一等）。<strong>按课时消课</strong>：晚自习可选择扣课时，默认每次扣 0.5 节。选择单独月付后，课包只按其他扣课课程推算结束日。
+        预付课包可补录期初已消课时。没有课包可选次结、周结或月结，按实际登记的课时结算。月付晚自习不扣课时。
       </div>
     </div>
   `;
 
-  const pkgs = state.packages || [];
+  const plans = state.packages || [];
+  const pkgs = plans.filter(p => !isSettlement(p));
+  const flexible = plans.filter(isSettlement);
+  if (flexible.length) html += flexible.map(renderSettlement).join('');
   if (pkgs.length === 0) {
+    if (flexible.length) return html;
     html += `
       <div class="card">
         <div class="empty-state">
           <div class="emoji">📦</div>
-          <div class="text">还没有登记课包</div>
-          <button class="btn btn-primary" onclick="openPackageModal()">登记第一个课包</button>
+          <div class="text">还没有登记收费方式</div>
+          <button class="btn btn-primary" onclick="openPackageModal()">登记收费方式</button>
         </div>
       </div>
     `;
@@ -5205,7 +5469,7 @@ function renderPackages() {
   const totalConsumed = pkgs.reduce((sum, p) => sum + getPackageConsumed(p), 0);
   const totalRevenue = pkgs.reduce((sum, p) => sum + getPackagePrice(p), 0);
   html += `
-    <div class="stat-grid">
+    <div class="stat-grid package-stats">
       <div class="stat-card">
         <div class="stat-value">${pkgs.length}</div>
         <div class="stat-label">课包数</div>
@@ -5216,7 +5480,7 @@ function renderPackages() {
       </div>
       <div class="stat-card">
         <div class="stat-value">¥${totalRevenue.toFixed(0)}</div>
-        <div class="stat-label">课包总收入</div>
+        <div class="stat-label">课包应付总额</div>
       </div>
     </div>
   `;
@@ -5229,7 +5493,7 @@ function renderPackages() {
     const studentPkgs = pkgs.filter(p => p.studentId === sid);
     html += `
       <div class="card">
-        <div class="card-title">👨‍🎓 ${student ? student.name + (student.grade ? ` · ${student.grade}` : '') : '未知学生'}</div>
+        <div class="card-title">👨‍🎓 ${student ? courseText(student.name) + (student.grade ? ` · ${courseText(student.grade)}` : '') : '未知学生'}</div>
     `;
     studentPkgs.forEach(pkg => {
       const total = getPackageTotal(pkg);
@@ -5265,17 +5529,18 @@ function renderPackages() {
                 应付 <strong style="color:#E65100">¥${finalPrice.toFixed(0)}</strong>${finalPrice < rawPrice ? `（原价¥${rawPrice.toFixed(0)}）` : ''}
                 · 购买于 ${pkg.purchaseDate ? formatDate(pkg.purchaseDate) : '—'}
               </div>
-              ${pkg.notes ? `<div style="font-size:12px;color:var(--text-light);margin-top:2px">${pkg.notes}</div>` : ''}
+              ${pkg.notes ? `<div style="font-size:12px;color:var(--text-light);margin-top:2px">${courseText(pkg.notes)}</div>` : ''}
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
               <button class="btn btn-primary btn-sm" onclick="openConsumeModal('${pkg.id}')">✅ 消课记录</button>
               <button class="btn btn-outline btn-sm" onclick="openPackageSchedule('${pkg.id}')">查看全部排课</button>
+              <button class="btn btn-outline btn-sm" onclick="openPackageModal('${pkg.id}')">编辑课包</button>
               <button class="btn btn-danger btn-sm" onclick="deletePackage('${pkg.id}')">删除</button>
             </div>
           </div>
           <div style="margin-top:10px">
             <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-bottom:4px">
-              <span>已消 ${formatUnits(consumed)} / 共 ${formatUnits(total)} 节课时</span>
+              <span>已消 ${formatUnits(consumed)}${openingUnits(pkg) ? `（含期初 ${formatUnits(openingUnits(pkg))}）` : ''} / 共 ${formatUnits(total)} 节课时</span>
               <span>剩余 <strong style="color:${remaining <= 3 ? '#E65100' : 'var(--success)'}">${formatUnits(remaining)}</strong> 节</span>
             </div>
             <div style="height:8px;background:var(--bg);border-radius:6px;overflow:hidden">
@@ -5295,6 +5560,90 @@ function renderPackages() {
   return html;
 }
 
+// 次结按记录，周结从周一到周日，月结按自然月。期初数不生成应付款。
+function settlementGroups(plan) {
+  const groups = new Map();
+  getPkgConsumptions(plan).forEach((entry, index) => {
+    const first = shiftPackageDate(entry.date, 1 - getDowFromDateStr(entry.date));
+    const period = plan.settlement === 'week' ? `${first} 至 ${shiftPackageDate(first, 6)}`
+      : plan.settlement === 'month' ? entry.date.slice(0,7) : [entry.date,entry.time,entry.subject].filter(Boolean).join(' ');
+    const key = plan.settlement === 'lesson' ? index : period + '/' + (entry.paidOn || '');
+    if (!groups.has(key)) groups.set(key, {period, paidOn:entry.paidOn, indices:[], units:0, cents:0});
+    const group = groups.get(key);
+    group.indices.push(index);
+    group.units += entry.units;
+    group.cents += settlementAmount(plan, entry);
+  });
+  return [...groups.values()].reverse();
+}
+
+function settlementAmount(plan, entry) {
+  return entry.paidCents ?? Math.round(toCents(plan.unitPrice) * entry.units);
+}
+
+function renderSettlement(plan) {
+  const groups = settlementGroups(plan);
+  const outstanding = groups.reduce((sum,g) => sum + (g.paidOn ? 0 : g.cents),0);
+  const coverage = packageCreditCoverage(plan);
+  const pending = getConsumeCandidateDates(plan).filter(c => !coverage(c.classId,c.date,c.units,c.original)).length;
+  return `<div class="card settlement-card">
+    <div class="ledger-line"><strong>${courseText(getStudentName(plan.studentId))} · ${settlementName(plan)}</strong>
+      <b>待收 ${money(outstanding)}</b></div>
+    <p class="ledger-note">每课时 ${money(toCents(plan.unitPrice))} · 已上 ${formatUnits(getPackageConsumed(plan))} 节${openingUnits(plan) ? `（含期初 ${formatUnits(openingUnits(plan))} 节）` : ''}
+      · 从 ${courseText(plan.trackingStart || plan.purchaseDate)} 开始登记</p>
+    ${plan.notes ? `<p class="record-note">${courseText(plan.notes)}</p>` : ''}
+    <div class="settlement-actions">
+      <button class="btn btn-primary btn-sm" onclick="openConsumeModal('${plan.id}')">消课记录${pending ? ` · ${pending} 次待登记` : ''}</button>
+      <button class="btn btn-outline btn-sm" onclick="openPackageModal('${plan.id}')">编辑结算</button>
+      <button class="btn btn-danger btn-sm" onclick="deletePackage('${plan.id}')">删除</button>
+    </div>
+    ${groups.length ? groups.map((g,i) => `<div class="settlement-row">
+      <div><strong>${courseText(g.period)}</strong>
+        <small>${g.indices.length} 次 · ${formatUnits(g.units)} 节 · ${g.paidOn ? courseText(g.paidOn)+' 已收' : '待收'} ${money(g.cents)}</small></div>
+      <button class="btn btn-outline btn-sm" onclick="settleLessons('${plan.id}',${i})">${g.paidOn ? '撤销收款' : '确认收款'}</button>
+    </div>`).join('') : '<p class="ledger-note">在消课记录勾选已上课程并保存，这里会按结算方式列出待收款。</p>'}
+  </div>`;
+}
+
+function settleLessons(id, index) {
+  const plan = state.packages.find(p => p.id === id);
+  if (!isSettlement(plan)) return;
+  const group = settlementGroups(plan)[index];
+  if (!group) return;
+  const today = getTodayStr();
+  const prompt = group.paidOn ? '撤销这笔收款？上课记录会保留。' : `确认已收到这笔款项？到账日期为 ${today}。`;
+  showConfirm(`${courseText(getStudentName(plan.studentId))} · ${courseText(group.period)}<br>${formatUnits(group.units)} 节 · ${money(group.cents)}<br>${prompt}`, () => {
+    for (const i of group.indices) {
+      const entry = plan.consumptions[i];
+      if (group.paidOn) {
+        delete entry.paidCents;
+        delete entry.paidOn;
+      } else {
+        entry.paidCents = settlementAmount(plan,entry);
+        entry.paidOn = today;
+      }
+    }
+    saveState();
+    render();
+    showToast(group.paidOn ? '已撤销收款' : '已登记实收');
+  });
+}
+
+// 月度手填实收是当月合计，优先于逐笔合计，避免同一笔款重复入账。
+function lessonPayments(studentId, month) {
+  const result = {tutoring:null, study:null};
+  for (const plan of state.packages || []) {
+    if (plan.studentId !== studentId || !isSettlement(plan)) continue;
+    for (const item of getPkgConsumptions(plan)) {
+      if (item.paidOn?.slice(0,7) !== month) continue;
+      const key = item.study ? 'study' : 'tutoring';
+      result[key] = (result[key] || 0) + settlementAmount(plan,item);
+    }
+  }
+  return result;
+}
+
+
 function openPackageModal(id) {
   if (state.students.length === 0) {
     showAlert('请先添加学生');
@@ -5308,14 +5657,24 @@ function openPackageModal(id) {
   const todayStr = getTodayStr();
   const selStudent = pkg ? getStudent(pkg.studentId) : state.students[0];
   const selType = pkg ? pkg.courseType : (selStudent ? (selStudent.courseType || '1v3') : '1v3');
-  const selGrade = selStudent ? selStudent.grade : '';
-  const defPrice = pkg ? pkg.unitPrice : getDefaultRate(selGrade, selType);
+  const defPrice = pkg ? pkg.unitPrice : getStudentRate(selStudent);
+  const mode = isSettlement(pkg) ? pkg.settlement : 'package';
+  const specs = getPkgSpecs().slice();
+  if (pkg && !isSettlement(pkg) && !specs.some(x => x.spec === pkg.spec)) specs.unshift({spec:pkg.spec});
 
   modal.innerHTML = `
-    <h3>${pkg ? '编辑课包' : '登记课包'}</h3>
+    <h3>${pkg ? isSettlement(pkg) ? '编辑结算' : '编辑课包' : '登记收费'}</h3>
+    <div class="form-group">
+      <label for="pkgMode">收费方式</label>
+      <select id="pkgMode" onchange="updatePkgPreview()">
+        ${Object.entries({package:'预付课包', ...settlementLabels}).map(([key,name]) =>
+          `<option value="${key}" ${key === mode ? 'selected' : ''}>${name}${key === 'package' ? '' : ' · 无需课包'}</option>`).join('')}
+      </select>
+      <div class="class-form-hint" id="pkgModeHint"></div>
+    </div>
     <div class="form-group">
       <label>学生 *</label>
-      <select id="pkgStudent" onchange="onPkgStudentChange()">${studentOptions}</select>
+      <select id="pkgStudent" ${pkg ? 'disabled' : ''} onchange="onPkgStudentChange()">${studentOptions}</select>
     </div>
     <div class="form-row">
       <div class="form-group">
@@ -5325,24 +5684,35 @@ function openPackageModal(id) {
           <option value="1v1" ${selType === '1v1' ? 'selected' : ''}>1v1 一对一</option>
         </select>
       </div>
-      <div class="form-group">
+      <div class="form-group" id="pkgSpecGroup">
         <label>课包规格 *</label>
-        <select id="pkgSpec" onchange="onPkgSpecChange()">
-          ${getPkgSpecs().map(s => `<option value="${s.spec}" ${pkg && pkg.spec === s.spec ? 'selected' : ''}>${s.spec}次${s.bonus > 0 ? `（${s.spec}+${s.bonus}赠，共${s.spec + s.bonus}次）` : ''}</option>`).join('')}
+        <select id="pkgSpec" onchange="updatePkgPreview()">
+          ${specs.map(s => `<option value="${s.spec}" ${pkg && pkg.spec === s.spec ? 'selected' : ''}>${s.spec} 节${s.bonus > 0 ? ` + 赠 ${s.bonus} 节` : ''}</option>`).join('')}
         </select>
       </div>
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label>单价（元/次）*</label>
-        <input type="number" id="pkgUnitPrice" value="${defPrice}" min="0" step="10" oninput="updatePkgPreview()">
+        <label>单价（元/课时）*</label>
+        <input type="number" id="pkgUnitPrice" value="${defPrice}" min="0" step="0.01" inputmode="decimal" oninput="updatePkgPreview()">
       </div>
       <div class="form-group">
-        <label>购买日期</label>
+        <label id="pkgDateLabel" for="pkgPurchaseDate">购买日期</label>
         <input type="date" id="pkgPurchaseDate" value="${pkg && pkg.purchaseDate ? pkg.purchaseDate : todayStr}">
       </div>
     </div>
-    <div class="form-group">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="pkgOpening">期初已消课时（节）</label>
+        <input type="number" id="pkgOpening" value="${openingUnits(pkg)}" min="0" step="0.01" inputmode="decimal" oninput="updatePkgPreview()">
+      </div>
+      <div class="form-group" id="trackingGroup">
+        <label for="pkgTracking">从哪天起逐节登记</label>
+        <input type="date" id="pkgTracking" value="${courseText(pkg?.trackingStart || todayStr)}">
+      </div>
+    </div>
+    <p class="ledger-note opening-hint">期初只填还没逐节登记的课时，不会产生新收入。</p>
+    <div class="form-group" id="pkgActs">
       <label>🎁 应用活动 <span style="font-weight:400;color:var(--text-light)">(可多选；折扣类取最优惠，送课/立减可叠加)</span></label>
       ${getActivities().length > 0 ? getActivities().map(a => `
         <label style="display:flex;align-items:center;font-weight:400;font-size:14px;color:var(--text);margin-bottom:8px;cursor:pointer">
@@ -5364,6 +5734,7 @@ function openPackageModal(id) {
     </div>
   `;
   document.getElementById('modalOverlay').classList.add('show');
+  modal.scrollTop = 0;
   updatePkgPreview();
 }
 
@@ -5382,7 +5753,7 @@ function onPkgSpecChange() {
   const s = getStudent(sid);
   const grade = s ? s.grade : '';
   const type = document.getElementById('pkgCourseType').value;
-  document.getElementById('pkgUnitPrice').value = getDefaultRate(grade, type);
+  document.getElementById('pkgUnitPrice').value = s?.courseType === type ? getStudentRate(s) : getDefaultRate(grade, type);
   updatePkgPreview();
 }
 
@@ -5397,6 +5768,20 @@ function updatePkgPreview() {
   const spec = parseInt(document.getElementById('pkgSpec').value);
   const price = parseFloat(document.getElementById('pkgUnitPrice').value) || 0;
   const activityIds = getSelectedPkgActivityIds();
+  const mode = document.getElementById('pkgMode').value;
+  const flexible = mode !== 'package';
+  const opening = Number(document.getElementById('pkgOpening').value);
+  document.getElementById('pkgSpecGroup').hidden = flexible;
+  document.getElementById('pkgActs').hidden = flexible;
+  document.getElementById('trackingGroup').hidden = !(opening > 0);
+  document.getElementById('pkgDateLabel').textContent = flexible ? '开始日期' : '购买日期';
+  document.getElementById('pkgModeHint').textContent = ({
+    package:'从课包余额中扣除已上课时，含赠课。',lesson:'每次上课单独收款。',week:'周一至周日的课时合并收款。',month:'每个自然月的课时合并收款。'
+  })[mode];
+  if (flexible) {
+    box.textContent = `${settlementLabels[mode]} · 每课时 ${money(toCents(price))}。勾选消课后计算待收金额，确认收款后计入实收。`;
+    return;
+  }
   // 用临时对象复用课包计算逻辑
   const tmp = { spec, unitPrice: price, activityIds };
   const total = getPackageTotal(tmp);
@@ -5404,7 +5789,7 @@ function updatePkgPreview() {
   const final = getPackagePrice(tmp);
   const acts = getPkgActivities(tmp);
   const actBonus = acts.filter(a => a.type === 'bonus').reduce((s, a) => s + (Number(a.value) || 0), 0);
-  box.innerHTML = `共 <strong>${formatUnits(total)}</strong> 节课时（含赠送${actBonus > 0 ? `，含活动送 ${formatUnits(actBonus)} 节` : ''}） · 应付 <strong style="color:#E65100;font-size:16px">¥${final.toFixed(0)}</strong>${final < raw ? ` <span style="text-decoration:line-through;color:var(--text-light)">¥${raw.toFixed(0)}</span>` : ''}`;
+  box.innerHTML = `${opening > 0 ? `期初已消 ${formatUnits(opening)} 节 · ` : ''}共 <strong>${formatUnits(total)}</strong> 节课时（含赠送${actBonus > 0 ? `，含活动送 ${formatUnits(actBonus)} 节` : ''}） · 应付 <strong style="color:#E65100;font-size:16px">¥${final.toFixed(0)}</strong>${final < raw ? ` <span style="text-decoration:line-through;color:var(--text-light)">¥${raw.toFixed(0)}</span>` : ''}`;
 }
 
 function savePackage(id) {
@@ -5417,33 +5802,51 @@ function savePackage(id) {
   const notes = document.getElementById('pkgNotes').value.trim();
 
   if (!studentId) { showAlert('请选择学生'); return; }
-  if (!unitPrice || unitPrice <= 0) { showAlert('请填写正确的单价'); return; }
-
-  if (id) {
-    const pkg = state.packages.find(p => p.id === id);
-    Object.assign(pkg, { studentId, courseType, spec, unitPrice, activityIds, purchaseDate, notes });
-    delete pkg.discount90;
+  const mode = document.getElementById('pkgMode').value;
+  const flexible = mode !== 'package';
+  const opening = Number(document.getElementById('pkgOpening').value);
+  const trackingStart = opening ? document.getElementById('pkgTracking').value : '';
+  const pkg = id ? state.packages.find(p => p.id === id) : null;
+  const existing = getPkgConsumptions(pkg);
+  if (id && (!pkg || studentId !== pkg.studentId)) return showAlert('请核对学生。');
+  if (!(unitPrice > 0) || !validUnits(unitPrice)) return showAlert('请填写正确的单价，最多两位小数。');
+  if (!validUnits(opening,true)) return showAlert('期初课时不能为负，最多两位小数。');
+  if (!flexible && !(spec > 0)) return showAlert('请选择课包规格。');
+  if (!purchaseDate || (opening && (!trackingStart || trackingStart < purchaseDate))) return showAlert('请检查日期，逐节登记日期不能早于购买或开始日期。');
+  if (existing.length && isSettlement(pkg) !== flexible) return showAlert('已有逐节记录，请单独新增收费方式，以保留原有记录。');
+  const fields = {studentId, courseType, settlement:mode, spec:flexible ? 0 : spec, unitPrice,
+    activityIds:flexible ? [] : activityIds, purchaseDate, notes, openingUnits:opening, trackingStart};
+  if (!flexible && opening > getPackageTotal(fields)) return showAlert('期初课时不能超过课包总课时。');
+  const save = () => {
+    if (pkg) {
+      Object.assign(pkg,fields);
+      delete pkg.discount90;
+    } else {
+      state.packages.push({ id:genId('p'), ...fields, consumptions:[] });
+    }
     saveState();
     closeModal();
     render();
-    showToast('课包已更新');
-  } else {
-    state.packages.push({ id: genId('p'), studentId, courseType, spec, unitPrice, activityIds, purchaseDate, notes, consumptions: [] });
-    saveState();
-    closeModal();
-    render();
-    showToast('课包已登记');
+    showToast(pkg ? '收费设置已更新' : '收费方式已登记');
+  };
+  if (existing.length && !flexible && getPackageConsumed({...fields,consumptions:existing}) > getPackageTotal(fields) + 0.0001) {
+    return showConfirm('期初加上已有记录将超出课包总额，请确认没有重复录入。仍要保存吗？',save);
   }
+  if (existing.length && flexible && (pkg.unitPrice !== unitPrice || pkg.settlement !== mode)) {
+    return showConfirm('已有课次将按新方式分组，未收款按新单价计算，已收金额保持不变。确认修改？',save);
+  }
+  save();
 }
 
 function deletePackage(id) {
   const pkg = state.packages.find(p => p.id === id);
   if (!pkg) return;
-  showConfirm(`确定删除这个课包吗？\n\n${getStudentName(pkg.studentId)} · ${pkg.spec}次课包\n已消 ${formatUnits(getPackageConsumed(pkg))} 节课时记录将一并删除。`, () => {
+  if (isSettlement(pkg) && getPkgConsumptions(pkg).some(item => item.paidOn)) return showAlert('请先撤销已确认的收款。');
+  showConfirm(isSettlement(pkg) ? `确定删除 ${courseText(getStudentName(pkg.studentId))} 的${settlementName(pkg)}及其上课记录吗？` : `确定删除这个课包吗？\n\n${courseText(getStudentName(pkg.studentId))} · ${pkg.spec}次课包\n已消 ${formatUnits(getPackageConsumed(pkg))} 节课时记录将一并删除。`, () => {
     state.packages = state.packages.filter(p => p.id !== id);
     saveState();
     render();
-    showToast('课包已删除');
+    showToast('已删除收费记录');
   }, true);
 }
 
@@ -5453,68 +5856,58 @@ function openConsumeModal(pkgId) {
   const pkg = state.packages.find(p => p.id === pkgId);
   if (!pkg) return;
   consumeModalPkgId = pkgId;
-  // 首次打开（还没有任何消课记录）时，默认勾选购买日以来已上过的全部课
+  // 只有全新、无期初的预付课包默认预选。主动清空后不再预选。
   const existing = getPkgConsumptions(pkg);
-  const hasRecord = existing.length > 0;
+  const hasRecord = existing.length > 0 || pkg.consumptionSaved || openingUnits(pkg) > 0 || isSettlement(pkg);
   if (hasRecord) {
     consumeSelected = existing.map((record, i) => ({
       ...record,
-      key: record.classId ? packageOccurrenceKey(record.classId, record.date) : `stored:${i}`
+      key: record.classId ? packageOccurrenceKey(record.classId, record.date) : record.recordId ? `manual:${record.recordId}` : `stored:${i}`
     }));
   } else {
-    consumeSelected = getConsumeCandidateDates(pkg).map(consumeSelectionFromLesson);
+    const covered = packageCreditCoverage(pkg);
+    consumeSelected = getConsumeCandidateDates(pkg)
+      .filter(c => !covered(c.classId,c.date,c.units,c.original)).map(consumeSelectionFromLesson);
   }
   const autoFilled = !hasRecord && consumeSelected.length > 0;
-
-  const total = getPackageTotal(pkg);
-  const selectedUnits = consumeSelected.reduce((s, x) => s + x.units, 0);
-  const remaining = Math.round((total - selectedUnits) * 100) / 100;
-  const headMsg = remaining <= 0
-    ? '✅ 课包已全部消完'
-    : `剩余 <strong style="color:${remaining <= 3 ? '#E65100' : 'var(--success)'}">${formatUnits(remaining)}</strong> / ${formatUnits(total)} 节课时`;
 
   const modal = document.getElementById('modalContent');
   modal.innerHTML = `
     <h3>✅ 消课记录</h3>
     <div style="padding:10px 14px;background:var(--bg);border-radius:8px;font-size:13px;color:var(--text-secondary);margin-bottom:10px">
-      ${getStudentName(pkg.studentId)} · ${COURSE_TYPE_LABELS[pkg.courseType] || pkg.courseType} · ${pkg.spec}次课包（共 ${formatUnits(total)} 节课时）<br>
-      <span id="consumeRemainMsg">${headMsg}</span>
+      <strong>${courseText(getStudentName(pkg.studentId))}</strong> · ${isSettlement(pkg) ? settlementName(pkg) : pkg.spec+' 次课包'} · ${money(toCents(pkg.unitPrice))}/课时<br>
+      ${openingUnits(pkg) ? `期初已消 ${formatUnits(openingUnits(pkg))} 节 · 从 ${courseText(pkg.trackingStart)} 登记<br>` : ''}
+      <span id="consumeRemainMsg"></span>
     </div>
     ${autoFilled ? `<div style="padding:9px 14px;background:var(--primary-light);border-radius:8px;font-size:12px;color:var(--primary-dark);margin-bottom:10px">
       💡 已默认勾选购买日以来上过的 <strong>${consumeSelected.length}</strong> 节课，如有实际未上的请取消勾选，然后点「保存」
     </div>` : ''}
     <div id="consumeDateLabel" style="font-size:13px;color:var(--text-secondary);margin-bottom:8px"></div>
     <div id="consumeListWrap" style="max-height:300px;overflow-y:auto;border:1px solid var(--border);border-radius:8px"></div>
-    <div style="font-size:12px;color:var(--text-light);margin-top:6px">同一天的多节课可分别勾选和调整课时。删除课程会立即从有效课表移除该次排课。</div>
+    <div style="font-size:12px;color:var(--text-light);margin-top:6px">排课备注和删除操作即时生效，手动补登请点保存。${isSettlement(pkg) ? '已收款课次请先撤销收款再修改。' : ''}</div>
     <div class="day-quick-select" style="margin-top:10px">
       <button type="button" class="quick-btn" onclick="consumeSelectAll()">全选</button>
       <button type="button" class="quick-btn" onclick="consumeClearAll()">清空</button>
     </div>
-    <div class="form-row" style="margin-top:10px">
-      <div class="form-group">
-        <label>补充消课日期（课外加课等）</label>
-        <input type="date" id="consumeExtraDate">
+    <details class="consume-extra">
+      <summary>＋ 手动补登课次</summary>
+      <div class="form-row">
+        <div class="form-group"><label for="consumeExtraDate">上课日期</label>
+          <input type="date" id="consumeExtraDate" value="${getTodayStr()}" max="${getTodayStr()}"></div>
+        <div class="form-group"><label for="consumeExtraTime">时间（可选）</label><input type="time" id="consumeExtraTime"></div>
       </div>
-      <div class="form-group">
-        <label>消耗课时</label>
-        <select id="consumeExtraUnits">
-          <option value="1">1 节</option>
-          <option value="0.25">0.25 节</option>
-          <option value="0.5">0.5 节</option>
-          <option value="1.5">1.5 节</option>
-          <option value="2">2 节</option>
-        </select>
-      </div>
-      <div class="form-group" style="display:flex;align-items:flex-end">
-        <button type="button" class="btn btn-outline" onclick="addConsumeExtra()" style="width:100%">➕ 添加</button>
-      </div>
-    </div>
+      <div class="form-group"><label for="consumeExtraNote">上课内容（可选）</label>
+        <input id="consumeExtraNote" placeholder="例如，补讲期中错题"></div>
+      <div class="settlement-actions">${unitPicker(1)}
+        <button type="button" class="btn btn-outline btn-sm" onclick="addConsumeExtra()">添加到记录</button></div>
+    </details>
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeModal()">取消</button>
       <button class="btn btn-primary" onclick="saveConsumeDates()">保存</button>
     </div>
   `;
   document.getElementById('modalOverlay').classList.add('show');
+  modal.scrollTop = 0;
   renderConsumeList();
 }
 
@@ -5522,17 +5915,60 @@ function getConsumeCandidateDates(pkg) {
   const classes = getStudentPackageClasses(pkg.studentId);
   const start = getPackageScheduleStart(pkg, classes);
   return listScheduledOccurrences(classes, start, getTodayStr()).map(({ cls, date, units }) => ({
-    classId: cls.id, date, subject: scheduleSubject(cls), time: cls.startTime, units,
+    classId: cls.id, date, subject: scheduleSubject(cls), time: cls.startTime, units, study: !isTutoringClass(cls),
     key: packageOccurrenceKey(cls.id, date), original: cls.rescheduledFrom
   }));
 }
 
-function consumeSelectionFromLesson({ classId, date, units, subject, time, key }) {
-  return { classId, date, units, subject, time, key };
+function consumeSelectionFromLesson({ classId, date, units, subject, time, key, study }) {
+  return { classId, date, units, subject, time, key, study };
 }
 
 function consumeFind(key) {
   return consumeSelected.find(x => x.key === key) || null;
+}
+
+const unitChoices = [1, 0.5, 1.5, 2];
+function unitPicker(value, key = '', disabled = false) {
+  const custom = !unitChoices.includes(Number(value));
+  const lock = disabled ? 'disabled' : '';
+  return `<div class="unit-picker" data-key="${courseText(key)}">
+    <select aria-label="消耗课时" ${key ? '' : 'id="consumeExtraUnits"'} onchange="chooseUnit(this)" ${lock}>
+      ${unitChoices.map(n => `<option value="${n}" ${n === Number(value) ? 'selected' : ''}>${n} 节</option>`).join('')}
+      <option value="custom" ${custom ? 'selected' : ''}>自定义</option>
+    </select>
+    <input aria-label="自定义课时" type="number" step="0.01" min="0.01" inputmode="decimal" value="${custom ? Number(value) : ''}" placeholder="节数"
+      ${custom ? '' : 'hidden'} ${lock} oninput="editCustomUnit(this)">
+  </div>`;
+}
+
+function chooseUnit(select) {
+  const field = select.nextElementSibling;
+  const key = select.parentElement.dataset.key;
+  field.hidden = select.value !== 'custom';
+  if (!field.hidden) {
+    editCustomUnit(field);
+    field.focus();
+    field.select();
+  } else if (key) setConsumeUnits(key,select.value);
+}
+
+function editCustomUnit(field) {
+  const key = field.parentElement.dataset.key;
+  field.setCustomValidity(validUnits(field.valueAsNumber) ? '' : '请输入正数，最多两位小数');
+  if (key) setConsumeUnits(key,field.valueAsNumber);
+}
+
+// 调课后只改变展示所关联的课次，已保存的课时和历史日期保持不变。
+function currentLesson(record) {
+  let id = record.classId, date = record.date;
+  for (const move of state.reschedules || []) {
+    if (move.sourceClassId === id && move.from?.date === date && move.to) {
+      id = move.classId;
+      date = move.to.date;
+    }
+  }
+  return {id,date};
 }
 
 function renderConsumeList() {
@@ -5541,61 +5977,46 @@ function renderConsumeList() {
   if (!pkg || !wrap) return;
   const candidates = getConsumeCandidateDates(pkg);
   const candidateKeys = new Set(candidates.map(c => c.key));
-  const extras = consumeSelected
-    .filter(x => !candidateKeys.has(x.key))
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const draftCoverage = packageCreditCoverage({ consumptions: consumeSelected });
-  let html = '';
-  if (candidates.length === 0 && extras.length === 0) {
-    html += `<div style="padding:16px;text-align:center;font-size:13px;color:var(--text-light)">购买日以来暂无可扣课时的课程，可手动添加消课日期</div>`;
-  }
-  const unitOptions = (cur) => {
-    const list = [0.25, 0.5, 1, 1.5, 2];
-    if (!list.includes(Number(cur))) list.push(Number(cur));
-    return list.sort((a, b) => a - b)
-      .map(u => `<option value="${u}" ${Number(u) === Number(cur) ? 'selected' : ''}>${formatUnits(u)} 节</option>`)
-      .join('');
-  };
-  candidates.forEach(c => {
-    const sel = consumeFind(c.key);
-    const checked = !!sel;
-    const covered = !checked && draftCoverage(c.classId, c.date, c.units, c.original);
-    const units = sel ? sel.units : c.units;
-    const key = courseText(c.key);
-    const dateLabel = `${formatDate(c.date)} ${DAY_NAMES[getDowFromDateStr(c.date)]}`;
-    html += `
-      <div class="consume-row ${checked ? 'consume-checked' : ''}">
-        <label class="consume-lesson">
-          <input type="checkbox" ${checked ? 'checked' : ''} ${covered ? 'disabled' : ''} data-key="${key}" onchange="toggleConsumeDate(this.dataset.key, this.checked)">
-          <span>${dateLabel}<small>${courseText(c.time)} ${courseText(c.subject)}${covered ? ' · 已有消课记录' : ''}</small></span>
-        </label>
-        <select aria-label="消耗课时" data-key="${key}" onchange="setConsumeUnits(this.dataset.key, this.value)" ${checked ? '' : 'disabled'}>${unitOptions(units)}</select>
-        <button type="button" class="btn btn-danger btn-sm" data-class-id="${courseText(c.classId)}" data-date="${c.date}"
-          onclick="deleteConsumeLesson(this.dataset.classId, this.dataset.date)">删除课程</button>
-      </div>
-    `;
-  });
-  extras.forEach(item => {
-    const cls = item.classId && state.classes.find(c => c.id === item.classId);
-    const caption = isMonthlyStudy(cls)
-      ? `${item.time || cls.startTime} ${scheduleSubject(cls)} · 历史消课已保留，现为单独月付。取消勾选并保存可退回课时。`
-      : item.classId ? `${item.time || ''} ${item.subject || '课程'} · 原排课已变更`
-      : item.source === 'manual' ? '手动补充' : '按日期登记';
+  const extras = consumeSelected.filter(x => !candidateKeys.has(x.key)).sort((a,b) => a.date.localeCompare(b.date));
+  const coveredByRecord = packageCreditCoverage({...pkg,consumptions:consumeSelected});
+  const row = (item, sel, extra) => {
+    const {id,date} = currentLesson(item);
+    const cls = id && state.classes.find(c => c.id === id);
+    const paid = !!sel?.paidOn;
+    const covered = !extra && !sel && coveredByRecord(item.classId,item.date,item.units,item.original);
+    const note = cls ? courseNote(cls,date) : item.note;
     const key = courseText(item.key);
-    html += `
-      <div class="consume-row consume-checked">
-        <label class="consume-lesson">
-          <input type="checkbox" checked data-key="${key}" onchange="toggleConsumeDate(this.dataset.key, this.checked)">
-          <span>${formatDate(item.date)} ${DAY_NAMES[getDowFromDateStr(item.date)]}<small>${courseText(caption)}</small></span>
-        </label>
-        ${isMonthlyStudy(cls) ? `<span>${formatUnits(item.units)} 节</span>` :
-          `<select aria-label="消耗课时" data-key="${key}" onchange="setConsumeUnits(this.dataset.key, this.value)">${unitOptions(item.units)}</select>`}
+    const who = [item.time, item.subject].filter(Boolean).join(' ');
+    const detail = !extra ? who + (covered ? ' · 已有消课记录' : '')
+      : isMonthlyStudy(cls) ? `${who} · 历史消课已保留，现为单独月付。取消勾选并保存可退回课时。`
+      : item.classId ? `${who || '课程'} · ${item.date < pkg.trackingStart ? '早于逐节登记起点，已保留' : '原排课已变更'}`
+      : item.source === 'manual' ? `${item.time || ''} 手动补登` : '旧版按日登记';
+    return `<div class="consume-row ${sel ? 'consume-checked' : ''}">
+      <label class="consume-lesson">
+        <input type="checkbox" ${sel ? 'checked' : ''} ${paid || covered ? 'disabled' : ''} data-key="${key}" onchange="toggleConsumeDate(this.dataset.key, this.checked)">
+        <span><strong>${formatDate(item.date)} ${DAY_NAMES[getDowFromDateStr(item.date)]}</strong>
+          <small>${courseText(detail)}${paid ? ' · 已收款' : ''}</small></span>
+      </label>
+      ${isMonthlyStudy(cls) || paid ? `<span>${formatUnits(item.units)} 节</span>` : unitPicker(sel ? sel.units : item.units,item.key,!sel)}
+      ${item.source === 'manual' ? `<div class="record-note manual-entry"><label>补登时间<input type="time" value="${courseText(item.time || '')}" data-key="${key}" oninput="consumeFind(this.dataset.key).time=this.value"></label>
+        <label>上课内容<input type="text" value="${courseText(note || '')}" placeholder="可选" data-key="${key}" oninput="consumeFind(this.dataset.key).note=this.value"></label></div>`
+        : note ? `<div class="record-note">${courseText(note)}</div>` : ''}
+      <div class="consume-actions">
+        ${cls ? `<button type="button" class="btn btn-outline btn-sm" data-id="${courseText(id)}" data-date="${courseText(date)}"
+          onclick="openLessonNote(this.dataset.id,this.dataset.date,renderConsumeList)">${note ? '编辑备注' : '添加备注'}</button>` : ''}
+        ${!extra && !paid ? `<button type="button" class="btn btn-danger btn-sm" data-class-id="${courseText(item.classId)}" data-date="${courseText(item.date)}"
+          onclick="deleteConsumeLesson(this.dataset.classId,this.dataset.date)">删除课程</button>` : ''}
       </div>
-    `;
-  });
-  wrap.innerHTML = html;
+    </div>`;
+  };
+  const position = wrap.scrollTop;
+  wrap.innerHTML = candidates.map(c => row(c,consumeFind(c.key),false)).join('') +
+    extras.map(item => row(item,item,true)).join('') ||
+    '<p class="ledger-note" style="padding:12px">暂无可登记的课程，可手动补登。</p>';
+  wrap.scrollTop = position;
   updateConsumeLabel();
 }
+
 
 function toggleConsumeDate(key, checked) {
   const idx = consumeSelected.findIndex(x => x.key === key);
@@ -5604,7 +6025,7 @@ function toggleConsumeDate(key, checked) {
     const candidate = pkg ? getConsumeCandidateDates(pkg).find(c => c.key === key) : null;
     if (candidate) consumeSelected.push(consumeSelectionFromLesson(candidate));
   }
-  if (!checked && idx >= 0) consumeSelected.splice(idx, 1);
+  if (!checked && idx >= 0 && !consumeSelected[idx].paidOn) consumeSelected.splice(idx, 1);
   consumeSelected.sort((a, b) => a.date.localeCompare(b.date));
   renderConsumeList();
 }
@@ -5613,17 +6034,16 @@ function toggleConsumeDate(key, checked) {
 function setConsumeUnits(key, val) {
   const item = consumeFind(key);
   const u = parseFloat(val);
-  if (!item || isNaN(u) || u <= 0) return;
+  if (!item || item.paidOn) return;
   item.units = u;
-  if (!item.classId && item.source !== 'manual') renderConsumeList();
-  else updateConsumeLabel();
+  updateConsumeLabel();
 }
 
 function consumeSelectAll() {
   const pkg = state.packages.find(p => p.id === consumeModalPkgId);
   if (!pkg) return;
   const map = new Map(consumeSelected.map(x => [x.key, x]));
-  const draftCoverage = packageCreditCoverage({ consumptions: consumeSelected });
+  const draftCoverage = packageCreditCoverage({ ...pkg, consumptions:consumeSelected });
   getConsumeCandidateDates(pkg).forEach(c => {
     if (!map.has(c.key) && !draftCoverage(c.classId, c.date, c.units, c.original)) map.set(c.key, consumeSelectionFromLesson(c));
   });
@@ -5632,7 +6052,7 @@ function consumeSelectAll() {
 }
 
 function consumeClearAll() {
-  consumeSelected = [];
+  consumeSelected = consumeSelected.filter(entry => entry.paidOn);
   renderConsumeList();
 }
 
@@ -5640,15 +6060,23 @@ function addConsumeExtra() {
   const input = document.getElementById('consumeExtraDate');
   const unitsSel = document.getElementById('consumeExtraUnits');
   if (!input || !input.value) { showAlert('请选择日期'); return; }
-  const units = unitsSel ? (parseFloat(unitsSel.value) || 1) : 1;
-  const manual = consumeSelected.find(item => item.date === input.value && item.source === 'manual');
-  if (manual) {
-    manual.units = units;
-  } else {
-    consumeSelected.push({ date: input.value, units, source: 'manual', key: `manual:${input.value}` });
-    consumeSelected.sort((a, b) => a.date.localeCompare(b.date));
-  }
+  const pkg = state.packages.find(p => p.id === consumeModalPkgId);
+  if (pkg?.trackingStart && input.value < pkg.trackingStart) return showAlert('补登日期早于逐节登记起点，请先核对期初已消课时。');
+  if (input.value > getTodayStr()) return showAlert('不能补登未来的课程。');
+  const units = unitsSel.value === 'custom' ? unitsSel.nextElementSibling.valueAsNumber : Number(unitsSel.value);
+  if (!validUnits(units)) return showAlert('请输入正数，最多两位小数。');
+  const recordId = genId('r');
+  const time = document.getElementById('consumeExtraTime');
+  const note = document.getElementById('consumeExtraNote');
+  consumeSelected.push({date:input.value, time:time.value, note:note.value.trim(), units, source:'manual',
+    recordId, key:`manual:${recordId}`});
+  time.value = '';
+  note.value = '';
+  consumeSelected.sort((a,b) => a.date.localeCompare(b.date));
   renderConsumeList();
+  const wrap = document.getElementById('consumeListWrap');
+  wrap.scrollTop = wrap.scrollHeight;
+  showToast('已添加，请保存消课记录');
 }
 
 function deleteConsumeLesson(classId, date) {
@@ -5681,16 +6109,37 @@ function deleteConsumeLesson(classId, date) {
   }, true);
 }
 
+function validConsumptionDraft(pkg) {
+  // 旧版允许更高精度，其他课次的编辑不应阻断原记录保存。
+  const unusual = consumeSelected.filter(x => !validUnits(x.units));
+  if (!unusual.length) return true;
+  const old = getPkgConsumptions(pkg);
+  return unusual.every(x => x.units > 0 && old.some((y,i) => {
+    const key = y.classId ? packageOccurrenceKey(y.classId,y.date) : y.recordId ? `manual:${y.recordId}` : `stored:${i}`;
+    return key === x.key && y.units === x.units;
+  }));
+}
+
 function updateConsumeLabel() {
   const label = document.getElementById('consumeDateLabel');
   if (!label) return;
   const totalUnits = consumeSelected.reduce((s, x) => s + (Number(x.units) || 0), 0);
   const pkg = state.packages.find(p => p.id === consumeModalPkgId);
   const total = pkg ? getPackageTotal(pkg) : 0;
-  const remain = Math.round((total - totalUnits) * 100) / 100;
+  const remain = Math.round((total - openingUnits(pkg) - totalUnits) * 100) / 100;
   label.innerHTML = `已勾选 <strong>${consumeSelected.length}</strong> 次课，共 <strong style="color:var(--primary)">${formatUnits(totalUnits)}</strong> 节课时`;
   const msg = document.getElementById('consumeRemainMsg');
   if (msg) {
+    if (!validConsumptionDraft(pkg)) {
+      msg.textContent = '请检查课时数，支持正数和两位小数';
+      return;
+    }
+    if (isSettlement(pkg)) {
+      const due = consumeSelected.filter(x => !x.paidOn).reduce((n,x) => n+settlementAmount(pkg,x),0);
+      msg.textContent = `待收 ${money(due)} · 累计上课 ${formatUnits(totalUnits + openingUnits(pkg))} 节`;
+      return;
+    }
+    if (remain < 0) { msg.textContent = `超出课包 ${formatUnits(-remain)} 节，请核对`; return; }
     msg.innerHTML = remain <= 0
       ? '✅ 课包已全部消完'
       : `剩余 <strong style="color:${remain <= 3 ? '#E65100' : 'var(--success)'}">${formatUnits(remain)}</strong> / ${formatUnits(total)} 节课时${remain < 0 ? '（超出课包）' : ''}`;
@@ -5700,6 +6149,15 @@ function updateConsumeLabel() {
 function saveConsumeDates() {
   const pkg = state.packages.find(p => p.id === consumeModalPkgId);
   if (!pkg) return;
+  if (!validConsumptionDraft(pkg)) return showAlert('请检查消耗课时，输入大于零的数字，最多两位小数。');
+  const keys = new Set(getPkgConsumptions(pkg).filter(x => x.classId).map(x => packageOccurrenceKey(x.classId,x.date)));
+  const covered = packageCreditCoverage({...pkg,consumptions:consumeSelected.filter(x => !x.classId)});
+  for (const c of getConsumeCandidateDates(pkg)) {
+    if (covered(c.classId,c.date,c.units,c.original) && consumeFind(c.key) && !keys.has(c.key)) {
+      return showAlert('这次课已有记录，请核对同日记录后保存。');
+    }
+  }
+  pkg.consumptionSaved = true;
   pkg.consumptions = consumeSelected
     .map(({ key, ...record }) => record)
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -5708,6 +6166,7 @@ function saveConsumeDates() {
   closeModal();
   render();
   const remaining = Math.round((getPackageTotal(pkg) - getPackageConsumed(pkg)) * 100) / 100;
+  if (isSettlement(pkg)) { showToast('课次已登记，可在结算明细中确认收款'); return; }
   showToast(remaining > 0 ? `已保存，剩余 ${formatUnits(remaining)} 节课时` : '课包已全部消完');
 }
 
@@ -5793,7 +6252,7 @@ function renderEditCourse(cls, today) {
   meta.push(studyBillingLabel(cls));
   if (!once && dateRange) meta.push(dateRange);
   if (skipCount) meta.push(`已冲掉 ${skipCount} 次`);
-  if (cls.notes) meta.push(cls.notes);
+  if (!once && Object.keys(cls.lessonNotes || {}).length) meta.push('含单节备注');
   return `<div class="list-item">
     <div class="list-item-info">
       <div class="li-title">
@@ -5802,6 +6261,7 @@ function renderEditCourse(cls, today) {
         ${status !== '进行中' ? `<span class="edit-count">${status}</span>` : ''}
       </div>
       <div class="li-subtitle">${meta.map(courseText).join(' · ')}</div>
+      ${lessonNotePreview(cls)}
     </div>
     <div class="list-item-actions">
       ${once ? '' : editAction('请假/冲课', 'openSkipModal', cls.id)}
@@ -6528,9 +6988,11 @@ function openClassModal(id, options = {}) {
     <div class="form-group" id="modalClassUnitsGroup">
       <label for="modalClassUnits">每次扣课时（节）</label>
       <div class="class-units">
-        <input type="number" id="modalClassUnits" min="0" step="any" inputmode="decimal">
+        <input type="number" id="modalClassUnits" min="0" step="0.01" placeholder="自定义" inputmode="decimal">
         <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalClassUnits').value=1">1 节</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalClassUnits').value=0.5">0.5 节</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalClassUnits').value=1.5">1.5 节</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalClassUnits').value=2">2 节</button>
       </div>
       <div class="class-form-hint" id="modalClassUnitsHint"></div>
     </div>
@@ -6567,8 +7029,9 @@ function openClassModal(id, options = {}) {
       ${!isEdit && presetDate ? '</details>' : ''}
     </div>
     <div class="form-group">
-      <label for="modalClassNotes">备注</label>
-      <input type="text" id="modalClassNotes" placeholder="选填">
+      <label for="modalClassNotes">上课内容 / 备注（选填）</label>
+      <textarea id="modalClassNotes" rows="2" placeholder="例如，一次函数图像与错题讲解"></textarea>
+      <div class="class-form-hint" id="classNotesHint">这是每周的默认内容。可在课表或消课中单独编辑某一节。</div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeModal()">取消</button>
@@ -6674,6 +7137,7 @@ function switchClassType(type) {
   if (!rec || !once) return;
   rec.style.display = type === 'recurring' ? '' : 'none';
   once.style.display = type === 'once' ? '' : 'none';
+  document.getElementById('classNotesHint').hidden = type === 'once';
   if (btnR) btnR.setAttribute('aria-pressed', String(type === 'recurring'));
   if (btnO) btnO.setAttribute('aria-pressed', String(type === 'once'));
   if (btnR) btnR.classList.toggle('active', type === 'recurring');
@@ -7067,6 +7531,27 @@ function classHasPostedCredits(cls) {
   });
 }
 
+// 同一个学生发生重叠时提醒；同日不同时段可以正常排课。
+function studentTimeConflict(entries, editing) {
+  for (const entry of entries) {
+    const lesson = {...editing, ...entry};
+    for (const other of state.classes) {
+      if (other.id === editing?.id || other.studentId !== lesson.studentId || !timeOverlap(lesson,other)) continue;
+      if (lesson.type === 'once' || other.type === 'once') {
+        const date = lesson.type === 'once' ? lesson.date : other.date;
+        if (isClassOnDate(lesson,date) && isClassOnDate(other,date)) return {date,other};
+        continue;
+      }
+      if (lesson.dayOfWeek !== other.dayOfWeek) continue;
+      const start = [lesson.startDate,other.startDate].filter(Boolean).sort().pop() || getTodayStr();
+      const end = [lesson.endDate,other.endDate].filter(Boolean).sort()[0];
+      const merged = {...lesson,endDate:end,skipDates:[...getSkipEntries(lesson),...getSkipEntries(other)]};
+      const date = nextPackageClassDate(merged,start);
+      if (date) return {date,other};
+    }
+  }
+}
+
 function saveClass(id) {
   const cls = id ? state.classes.find(c => c.id === id) : null;
   if (id && !cls) { showAlert('课程已变更，请重新打开课表'); return; }
@@ -7081,8 +7566,8 @@ function saveClass(id) {
   const plan = classStudyPlan();
   const creditUnits = plan ? 0 : document.getElementById('modalClassUnits').valueAsNumber;
   const keepLegacyZero = cls && !isMonthlyStudy(cls) && (cls.mode || 'tutoring') === mode && getClassCreditUnits(cls) === 0;
-  if (!plan && (!Number.isFinite(creditUnits) || creditUnits < 0 || (creditUnits === 0 && !keepLegacyZero))) {
-    showAlert('请填写大于 0 的课时数');
+  if (!plan && !validUnits(creditUnits,keepLegacyZero) && !(cls && creditUnits === getClassCreditUnits(cls))) {
+    showAlert('请填写大于 0 的课时数，最多两位小数。');
     return;
   }
 
@@ -7137,6 +7622,12 @@ function saveClass(id) {
   };
 
   const notices = [];
+  const changesSlot = !cls || ['studentId','startTime','duration','type','date','dayOfWeek','startDate','endDate']
+    .some(k => (cls[k] || '') !== (entries[0][k] || ''));
+  if (changesSlot) {
+    const conflict = studentTimeConflict(entries,cls);
+    if (conflict) notices.push(`这位学生在 ${courseText(conflict.date)} ${courseText(conflict.other.startTime)} 已排了${courseText(scheduleSubject(conflict.other))}，时间有重叠。仍要保存为两节独立课程吗？`);
+  }
   const existingPlan = student.eveningCare;
   if (plan && existingPlan && (plan.lunch !== !!existingPlan.lunch || plan.dinner !== !!existingPlan.dinner || billingDay(plan) !== billingDay(existingPlan))) {
     notices.push(`同步更新该学生的晚自习月费方案？原为每月 ${billingDay(existingPlan)} 日交 ¥${getEveningCareMonthlyFee(existingPlan)}，调整为每月 ${billingDay(plan)} 日交 ¥${getEveningCareMonthlyFee(plan)}。排课收入会重新分摊，登记实收不变。`);
@@ -7258,7 +7749,7 @@ function showToast(msg) {
 }
 
 // ========== 使用说明 ==========
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 
 function openHelp() {
   const el = document.getElementById('helpOverlay');
@@ -7304,7 +7795,7 @@ function renderHelp() {
         <tr><td>👨‍🎓 学生课表</td><td>选学生后可以直接加课、编辑周课表或月课表，或导出课表发给家长。</td></tr>
         <tr><td>👤 学生信息表</td><td>每个学生的详细档案：生日、学校班级、喜好、薄弱项、课包剩余，可打印 / 导出长图</td></tr>
         <tr><td>💰 收入统计</td><td>按月查看学生的上课与晚自习收入，核对每次的分摊费用，分别登记实际收款</td></tr>
-        <tr><td>📦 课包消课</td><td>登记课包、按课时消课（1 节 / 0.5 节）、剩余课时、预计排到什么时候</td></tr>
+        <tr><td>📦 课包消课</td><td>登记课包或次结、周结、月结，按课时消课、剩余课时、预计排到什么时候</td></tr>
         <tr><td>⚙️ 设置</td><td>教师信息、学期、价格表、课包规则、活动管理、同堂上限、恢复演示数据</td></tr>
       </tbody>
     </table>
@@ -7328,7 +7819,7 @@ function renderHelp() {
     <h2>👥 同时段多人上课与晚自习</h2>
     <p>晚上写作业、自习常常同时带好几个学生，所以时间重叠<strong>不算冲突</strong>：</p>
     <ul>
-      <li>添加课程时选择<strong>「晚自习」</strong>形式，这类课可以与其他课程任意时间重叠，不会提示冲突。</li>
+      <li>添加课程时选择<strong>「晚自习」</strong>形式，不同学生可以同时上晚自习。同一学生的两节课时间有重叠时，保存前会提醒。</li>
       <li>选择<strong>「上课」</strong>形式时，同一时段允许多名学生一起上（1v2、1v3 都正常），只有超过「⚙️ 设置 → 👥 同堂上课上限」（默认 3 人）才会提醒。</li>
       <li>今日课程里，同一时段的多人会显示「<strong>1v2 同堂</strong>」标记，方便一眼看出这个时段带了几个人。</li>
       <li>时薪按<strong>实际占用时长</strong>去重计算：同堂 3 人上 2 小时，时长只算 2 小时，不会算成 6 小时。</li>
@@ -7338,20 +7829,21 @@ function renderHelp() {
     <h3>1. 什么是课包</h3>
     <p>家长一次性购买多节课时，通常有赠送，比如买 10 次送 1 次。当前配置的课包规格：</p>
     <ul>${specList}</ul>
-    <h3>2. 登记课包</h3>
+    <h3>2. 登记收费</h3>
     <ol>
-      <li>进入「📦 课包消课」，点「➕ 登记课包」。</li>
+      <li>进入「📦 课包消课」，点「＋ 登记收费」。没有课包可以选次结、周结（周一到周日）或月结（自然月），保存消课后在结算明细中确认收款。</li>
       <li>选择学生，课程类型（1v3 / 1v1）会跟着学生信息带出，也可以改。</li>
-      <li>选课包规格，<strong>总课时会自动算上赠送</strong>；单价按价格表自动填充，可手动改。</li>
+      <li>中途使用可填「期初已消课时」，选好开始逐节登记的日期，避免重复。点「编辑课包」可修改。</li>
+      <li>预付时选课包规格，<strong>总课时会自动算上赠送</strong>；单价按价格表自动填充，可手动改。</li>
       <li>有优惠活动就勾选「🎁 应用活动」（如老学员 9 折、拉新送课、立减），下方会实时显示折后价与总课时。</li>
     </ol>
     <h3>3. 消课（按课时，支持半节）</h3>
     <ol>
       <li>点课包上的「✅ 消课记录」，系统会列出<strong>购买日到今天需要扣课时的排课</strong>。</li>
-      <li>第一次打开会自动把已上过的课<strong>全部勾选</strong>，实际没上的取消勾选即可。</li>
+      <li>没有期初记录的新课包首次会预选已排课次，实际没上的取消勾选。次结、周结、月结和有期初记录的课包请手动勾选。</li>
       <li>可逐节修改扣减课时。单独月付的晚自习不会被自动勾选，也不会占用普通课时。</li>
-      <li>同一天的多次课分别勾选。排课有误时可在该行点「删除课程」，已保存的消课记录可另外核对和修改。</li>
-      <li>课外的加课用「补充消课日期」手动添加，同样可选消耗课时。</li>
+      <li>同一天的多次课分别勾选。「编辑备注」可填写本节上课内容，调课后会保留。排课有误时可在该行点「删除课程」，已保存的消课记录可另外核对和修改。</li>
+      <li>课外加课用「手动补登课次」，同日每次分别添加。选择「自定义」可以输入 0.25 节等课时数。</li>
       <li>课包卡片上如果出现「有 N 节课时还没登记消课」，点「去补登」即可。</li>
     </ol>
     <h3>4. 预计能排到什么时候</h3>
@@ -7410,11 +7902,11 @@ function renderHelp() {
     <h3>课表里看不到课？</h3>
     <p>检查三个地方：课程是否设置了「课程开始/结束日期」且包含今天；该课是否被标记为请假/冲课；学生是否选对。</p>
     <h3>为什么剩余课时不会自动减？</h3>
-    <p>进入课包的「消课记录」，逐节勾选已上过的课并保存。第一次打开会自动勾选购买日以来需要扣课时的排课。</p>
+    <p>进入课包的「消课记录」，逐节勾选已上过的课并保存。未录入期初的新课包首次打开会预选可扣课次。</p>
     <h3>请假了要改课表吗？</h3>
     <p>不用删课。最快的方式：在「📅 今日课程」里对着那节课直接点「请假」，当天就会自动选好；也可以在「✏️ 课程管理」里对这门课点「请假/冲课」，选原因（请假 / 调课 / 节假日 / 其他）。那天就不会出现在课表和统计里，也会从课包推算中顺延。</p>
     <h3>晚上带好几个学生写作业，时间重叠会报冲突吗？</h3>
-    <p>不会。把课程形式设为「晚自习」就完全不参与冲突检测；上课类课程同一时段最多到「同堂上限」（默认 1v3）才提醒。若你把上限改成别的值，提醒阈值会跟着变。</p>
+    <p>不会。把课程形式设为「晚自习」时不同学生可同时参加。同一学生重复排在同一时段会有提醒。上课类课程同一时段最多到「同堂上限」（默认 1v3）才提醒。若你把上限改成别的值，提醒阈值会跟着变。</p>
     <h3>临时加一节课怎么弄？</h3>
     <p>在学生月课表选好日期，点「＋ 当天加课」，填好内容和时间后保存。一次加多个日期时，从「课程管理」点「添加课程」，选「单次加课」再多选日期。</p>
     <div class="help-ver">${cfg.productName} v${APP_VERSION} · 公开演示</div>
